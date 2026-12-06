@@ -5,5 +5,8 @@ cd "$(dirname "$0")"
 python3 tools/build_src.py build/private-chef2.html
 cp build/private-chef2.html /mnt/user-data/outputs/private-chef2.html 2>/dev/null || true
 python3 tools/build_web.py build/private-chef2.html "${WEB_OUT:-/home/claude/web}"
-cp -a "${WEB_OUT:-/home/claude/web}"/. ..
-echo "done: site files copied to repo root"
+# only generated files are copied; sw.js, config.js, _headers, robots.txt etc. are edited in the repo root itself
+for f in index.html splash.jpg bg.jpg kurutob.jpg dish-kurutob.jpg; do cp "${WEB_OUT:-/home/claude/web}/$f" ../$f; done
+# keep the test server copy in sync with the repo
+for f in sw.js _headers robots.txt config.js; do cp ../$f "${WEB_OUT:-/home/claude/web}/$f"; done
+echo "done: generated files copied to repo root"

@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /#admin
 Sitemap: https://oshpaz.pages.dev/sitemap.xml
+Disallow: /dev/

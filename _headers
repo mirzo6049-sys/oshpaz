@@ -36,6 +36,9 @@
 /kurutob.jpg
   Cache-Control: public, max-age=86400
 
+/dish-kurutob.jpg
+  Cache-Control: public, max-age=86400
+
 /.well-known/*
   Access-Control-Allow-Origin: *
   Content-Type: application/json
