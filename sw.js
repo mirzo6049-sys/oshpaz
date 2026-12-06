@@ -1,4 +1,4 @@
-const V='oshpaz-v5',IMG='oshpaz-img-v1',B=self.registration.scope,SHELL=[B,B+'index.html',B+'manifest.webmanifest',B+'splash.jpg',B+'icons/icon-192.png',B+'icons/icon-512.png'],CFG=new URL('config.js',B).href;
+const V='oshpaz-v6',IMG='oshpaz-img-v1',B=self.registration.scope,SHELL=[B,B+'index.html',B+'manifest.webmanifest',B+'splash.jpg',B+'icons/icon-192.png',B+'icons/icon-512.png'],CFG=new URL('config.js',B).href;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==IMG).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
