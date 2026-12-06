@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://wdojgpjfxxbropuilnwj.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Тестовый банк · OSHPAZ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#efe7d6;color:#2a1c17;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;padding:16px}
+main{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:24px 22px;box-shadow:0 18px 50px rgba(60,30,10,.18)}
+.tag{display:inline-block;background:#fde7b0;color:#4a2f2a;font-weight:700;font-size:12px;letter-spacing:.06em;padding:5px 12px;border-radius:99px}
+h1{font-size:22px;margin:14px 0 4px}.mut{color:#7a625a;font-size:14px}
+.amt{font-size:34px;font-weight:800;margin:14px 0 2px}
+button{display:block;width:100%;min-height:52px;margin-top:10px;border:0;border-radius:16px;font-size:16px;font-weight:700;cursor:pointer;background:#f0e8d8;color:#2a1c17}
+button.ok{background:#2f9e5f;color:#fff}button:disabled{opacity:.5;cursor:default}
+details{margin-top:16px;font-size:13px;color:#7a625a}summary{cursor:pointer}
+#msg{margin-top:14px;font-weight:600}.err{color:#b3261e}.good{color:#1f6b3f}
+a.back{display:block;text-align:center;margin-top:14px;color:#4a2f2a;font-weight:700}
+</style></head><body><main>
+<span class="tag">ТЕСТОВЫЙ БАНК · ПЕСОЧНИЦА</span>
+<h1 id="pn">Оплата заказа</h1><div class="mut">Деньги не списываются. Эта страница только для проверки оплаты внутри OSHPAZ.</div>
+<div class="amt" id="amt">…</div><div class="mut" id="ord"></div>
+<div id="act" hidden>
+<button class="ok" data-o="ok">Оплатить успешно</button>
+<button data-o="insufficient">Недостаточно средств</button>
+<button data-o="declined">Банк отклонил платёж</button>
+<button data-o="cancel">Отменить оплату</button>
+<details><summary>Проверка защиты</summary><button data-o="wrong_amount">Банк присылает неверную сумму</button></details>
+</div>
+<div id="msg" role="status"></div><a class="back" id="back" href="#" hidden>Вернуться в OSHPAZ</a>
+</main><script src="config.js"></script><script src="pay-sandbox.js"></script></body></html>

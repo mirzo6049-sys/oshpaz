@@ -39,3 +39,9 @@
 /.well-known/*
   Access-Control-Allow-Origin: *
   Content-Type: application/json
+
+/pay-sandbox.html
+  Cache-Control: no-cache
+
+/pay-sandbox.js
+  Cache-Control: no-cache
