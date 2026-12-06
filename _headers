@@ -27,6 +27,12 @@
 /icons/*
   Cache-Control: public, max-age=86400
 
+/bg.jpg
+  Cache-Control: public, max-age=86400
+
+/splash.jpg
+  Cache-Control: public, max-age=86400
+
 /.well-known/*
   Access-Control-Allow-Origin: *
   Content-Type: application/json

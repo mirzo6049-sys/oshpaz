@@ -11,7 +11,7 @@
 :root[data-theme="dark"]{--bg:#1c1411;--ink:#f6ead8;--mut:#c4a99a;--card:#2b1f1a;--soft:#3b2b24;--acc:#e8b93a;--onacc:#2b1b16}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{overflow-x:hidden}html{overflow-x:clip}@media(max-width:760px){#app{overflow-x:clip}}@media(min-width:761px){body .glow{right:0}}body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 'DM Sans',system-ui,sans-serif}
+html{overflow-x:hidden}html{overflow-x:clip}@media(max-width:760px){#app{overflow-x:clip}}@media(min-width:761px){body .glow{right:0}}body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 'DM Sans',system-ui,sans-serif}:root{--vl:252,249,240;--vo:.8}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vl:28,20,17;--vo:.86}}:root[data-theme="dark"]{--vl:28,20,17;--vo:.86}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(var(--vl),var(--vo)),rgba(var(--vl),var(--vo))),url(bg.jpg) center/cover no-repeat}
 button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #app{max-width:480px;margin:0 auto;padding:0 20px 110px;position:relative}
