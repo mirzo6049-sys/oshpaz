@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KCyHNH3wsf5+xVteikn8bJuglo7WdRB6OyqUwZuSNgA=' 'sha256-taIfmsVn/pdPhJp/Mk9XZ2OGhX7W4wESP0HsQK15Nhc=' 'sha256-IR4L+pTAjw8AURAvmm9PLJ0n3YQincZPue0C/LgnnGU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://wdojgpjfxxbropuilnwj.supabase.co wss://wdojgpjfxxbropuilnwj.supabase.co https://images.unsplash.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fcf9f0"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><title>oshpaz.tj — личный повар в Душанбе</title><script src="config.js"></script><script src="vendor/supabase.js"></script>
@@ -11,13 +11,13 @@
 :root[data-theme="dark"]{--bg:#1c1411;--ink:#f6ead8;--mut:#c4a99a;--card:#2b1f1a;--soft:#3b2b24;--acc:#e8b93a;--onacc:#2b1b16}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{overflow-x:hidden}body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 'DM Sans',system-ui,sans-serif}
+html{overflow-x:hidden}html{overflow-x:clip}@media(max-width:760px){#app{overflow-x:clip}}@media(min-width:761px){body .glow{right:0}}body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 'DM Sans',system-ui,sans-serif}
 button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #app{max-width:480px;margin:0 auto;padding:0 20px 110px;position:relative}
 .d{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.035em;line-height:1}
 .glow{position:absolute;top:-100px;right:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#f6dd8a,transparent 70%);opacity:.45;pointer-events:none}
-.top{position:relative;display:flex;justify-content:space-between;align-items:center;padding-top:18px}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:18px}.top>div:last-child{margin-left:auto}.logo{min-width:0}
 .logo{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
 .av{width:44px;height:44px;border-radius:50%;background:#f7c5c9;color:#2b1b16;display:grid;place-items:center;font-weight:700}
 h1{position:relative;font-size:38px;font-weight:700;margin:24px 0 0}
@@ -86,7 +86,7 @@ nav .in:empty{display:none}.seg{display:flex;background:var(--soft);border-radiu
 </style>
 </head>
 <body>
-<div id="splash" onclick="this.remove()" aria-hidden="true"><img alt="" src="https://images.unsplash.com/photo-1672477179695-7276b0602fa9?w=1000&q=70&auto=format&fit=crop"></div>
+<div id="splash" aria-hidden="true"><img alt="" src="https://images.unsplash.com/photo-1672477179695-7276b0602fa9?w=1000&q=70&auto=format&fit=crop"></div>
 <div id="app"></div>
 <nav><div class="in" id="nav"></div></nav>
 <div id="ov"></div>
@@ -492,7 +492,7 @@ const rvs=cid=>Object.values(D.orders).filter(o=>o.cid===cid&&o.rv&&!o.rvhide);
 const avg=c=>{const r=rvs(c.id);return r.length?Math.round(r.reduce((a,o)=>a+o.rv,0)/r.length*10)/10:(c.r||0)};
 const rat=c=>{const n=rvs(c.id).length,v=avg(c);return v?'★ '+v+(n?' ('+n+')':''):'Новый'};
 function revs(c){const r=rvs(c.id).sort((a,b)=>b.ts-a.ts).slice(0,5);return'<div class="lb">Отзывы клиентов</div>'+(r.map(o=>`<div class="oc" style="margin-top:8px;padding:12px 16px;border-radius:20px"><b>${esc(o.cname)}</b> <span style="color:#e8a317">${'★'.repeat(o.rv)}</span><div class="mut" style="font-size:14px;margin-top:2px">${esc(o.rtxt||'')}</div></div>`).join('')||'<div class="mut">Отзывов пока нет. Отзыв можно оставить только после выполненного заказа.</div>')}
-function stats(c,m){const done=m.filter(o=>o.st===3),sum=done.reduce((a,o)=>a+o.work*.88,0);return`<div style="display:flex;gap:10px;margin-top:16px">${[[nf(sum)+' TJS','Заработано'],[done.length,'Выполнено'],[rat(c).replace('Новый','—'),'Рейтинг']].map(([v,l])=>`<div style="flex:1;background:var(--card);border-radius:22px;padding:12px 14px"><b class="d" style="font-size:19px;display:block">${v}</b><span class="mut">${l}</span></div>`).join('')}</div>`}
+function stats(c,m){const done=m.filter(o=>o.st===3),sum=done.reduce((a,o)=>a+o.work*.88,0);return`<div style="display:flex;gap:10px;margin-top:16px">${[[nf(sum)+' TJS','Заработано'],[done.length,'Выполнено'],[rat(c).replace('Новый','—'),'Рейтинг']].map(([v,l])=>`<div style="flex:1 1 0;min-width:0;background:var(--card);border-radius:22px;padding:12px 10px"><b class="d" style="font-size:19px;display:block">${v}</b><span class="mut">${l}</span></div>`).join('')}</div>`}
 function filt(){return`<input class="fld" id="q" data-a="fq" value="${esc(F.q)}" placeholder="Поиск: имя или блюдо" style="margin-top:16px"><div class="chips" style="margin-top:8px">${['',...SP].map(k=>`<button class="chip ${F.sp===k&&!F.fav?'on':''}" data-a="fsp" data-id="${k}">${k||'Все'}</button>`).join('')}<button class="chip ${F.fav?'on':''}" data-a="ffav">♥ Избранные</button></div><select class="fld" data-a="fdist" aria-label="Район" style="margin-bottom:8px"><option value="">Все районы</option>${DISTR.map(x=>`<option value="${x}" ${F.d===x?'selected':''}>${x}</option>`).join('')}</select><select class="fld" data-a="fsort" aria-label="Сортировка"><option value="r" ${F.sort==='r'?'selected':''}>По рейтингу</option><option value="p" ${F.sort==='p'?'selected':''}>Сначала дешёвые</option><option value="h" ${F.sort==='h'?'selected':''}>Сначала дорогие</option></select>`}
 
 const LEGAL={
@@ -642,7 +642,7 @@ async function init(){attachPh();new MutationObserver(ms=>ms.forEach(r=>r.addedN
 /* ===== hosted mode: Supabase (phone SMS, Google, shared database) ===== */
 const SB=SBM?window.supabase.createClient(OSH_SB.url,OSH_SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}}):null;
 function sbErr(e){const m=String((e&&(e.message||e.error_description))||e||'');
- const t={busy:'Это время уже занято. Выберите другое',chef_unavailable:'Повар сейчас недоступен',active_orders:'Сначала завершите или отмените активные заказы',forbidden:'Нет доступа',exists:'Аккаунт уже существует',bad_name:'Введите имя',bad_tel:'Введите телефон для связи',bad_params:'Проверьте параметры заказа',bad_time:'Проверьте дату и время',past:'Эта дата уже прошла',bad_transition:'Действие сейчас недоступно',bad_review:'Отзыв уже оставлен или недоступен',immutable:'Заказ нельзя изменить',not_verified:'Вход не подтверждён. Войдите заново',bad_photo:'Фото не подходит',too_large:'Слишком большой объём данных'};
+ const t={busy:'Это время уже занято. Выберите другое',chef_unavailable:'Повар сейчас недоступен',active_orders:'Сначала завершите или отмените активные заказы',forbidden:'Нет доступа',exists:'Аккаунт уже существует',bad_name:'Введите имя',bad_tel:'Введите телефон для связи',bad_params:'Проверьте параметры заказа',bad_time:'Проверьте дату и время',past:'Эта дата уже прошла',bad_transition:'Действие сейчас недоступно',bad_review:'Отзыв уже оставлен или недоступен',immutable:'Заказ нельзя изменить',not_verified:'Вход не подтверждён. Войдите заново',bad_photo:'Фото не подходит',too_large:'Слишком большой объём данных',rate_limit:'Слишком часто. Подождите немного',only_gmail:'Вход только через Gmail',only_tj_phone:'Нужен номер Таджикистана (+992)'};
  for(const k in t)if(m.includes(k))return t[k];
  if(/rate limit|too many|security purposes|after \d+ seconds/i.test(m))return 'Слишком много попыток. Подождите минуту';
  if(/expired|invalid|token/i.test(m))return 'Неверный или просроченный код';
@@ -728,5 +728,5 @@ async function sbInit(){attachPh();new MutationObserver(ms=>ms.forEach(r=>r.adde
 SBM?sbInit():init();
 </script>
 <script>try{if(sessionStorage.getItem('pcs')){var e0=document.getElementById('splash');if(e0)e0.remove()}else sessionStorage.setItem('pcs','1')}catch(x){}setTimeout(function(){var e=document.getElementById('splash');if(e)e.remove()},2050)</script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body>
+<script>{const sp=document.getElementById('splash');if(sp)sp.addEventListener('click',()=>sp.remove())}if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body>
 </html>
