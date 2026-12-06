@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "tj.oshpaz.app",
+    "sha256_cert_fingerprints": ["D0:56:8E:F9:1F:1D:A1:F2:6D:99:E6:13:FC:53:A0:89:DF:8C:D9:C2:3C:F8:8C:90:10:07:76:40:9C:43:11:DA"]
+  }
+}]
