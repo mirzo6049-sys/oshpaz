@@ -1,0 +1,33 @@
+{
+ "css": [
+  "css/10-theme-base.css",
+  "css/20-cards.css",
+  "css/30-nav-sheet.css",
+  "css/40-controls.css",
+  "css/50-orders-calendar.css",
+  "css/60-splash-admin.css",
+  "css/70-payments.css"
+ ],
+ "js": [
+  "js/00-state.js",
+  "js/10-payments.js",
+  "js/12-push.js",
+  "js/20-availability.js",
+  "js/25-mascot.js",
+  "js/30-theme.js",
+  "js/31-glossary.js",
+  "js/32-translate.js",
+  "js/40-notify.js",
+  "js/41-dish-photos.js",
+  "js/42-time-feed.js",
+  "js/43-chat-sched.js",
+  "js/44-reviews.js",
+  "js/45-legal-account.js",
+  "js/50-admin.js",
+  "js/60-views.js",
+  "js/70-dom-sheet.js",
+  "js/75-booking.js",
+  "js/80-actions.js",
+  "js/90-init.js"
+ ]
+}

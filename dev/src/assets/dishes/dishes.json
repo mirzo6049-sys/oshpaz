@@ -1,0 +1,30 @@
+[
+ {
+  "name": "Плов",
+  "file": "plov.jpg"
+ },
+ {
+  "name": "Самбуса",
+  "file": "sambusa.jpg"
+ },
+ {
+  "name": "Шурпа",
+  "file": "shurpa.jpg"
+ },
+ {
+  "name": "Шашлык",
+  "file": "shashlyk.jpg"
+ },
+ {
+  "name": "Торт",
+  "file": "tort.jpg"
+ },
+ {
+  "name": "Манты",
+  "file": "manty.jpg"
+ },
+ {
+  "name": "Курутоб",
+  "file": "kurutob.jpg"
+ }
+]
