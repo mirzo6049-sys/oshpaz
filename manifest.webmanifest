@@ -1,6 +1,6 @@
 {
- "name": "Oshpaz — личный повар",
- "short_name": "Oshpaz",
+ "name": "oshpaz.tj — личный повар",
+ "short_name": "oshpaz.tj",
  "description": "Личный повар на дом в Душанбе",
  "start_url": "./?source=pwa",
  "scope": "./",
