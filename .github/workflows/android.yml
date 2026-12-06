@@ -1,0 +1,52 @@
+name: Build Android package (unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+      VERSION_NAME: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build release APK and AAB (unsigned)
+        working-directory: android
+        run: gradle assembleRelease bundleRelease --no-daemon --stacktrace
+
+      - name: Collect files
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/*.apk out/oshpaz-unsigned.apk
+          cp android/app/build/outputs/bundle/release/*.aab out/oshpaz-unsigned.aab
+          SIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/lib/apksigner.jar | sort -V | tail -1)
+          cp "$SIGNER" out/apksigner.jar
+          ls -la out
+
+      - name: Publish as release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android-latest --yes --cleanup-tag || true
+          gh release create android-latest out/* \
+            --title "Android build ${{ github.run_number }} (unsigned)" \
+            --notes "Unsigned TWA package for oshpaz.tj. Signed by the owner before distribution." \
+            --prerelease
