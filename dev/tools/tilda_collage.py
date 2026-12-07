@@ -554,7 +554,7 @@ var hs=document.getElementById('oszHs');if(!hs)return;var im=hs.querySelectorAll
 im.forEach(function(x){{x.onerror=function(){{x.dataset.bad=1}}}});
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 setInterval(function(){{if(document.hidden)return;var k=i;do{{k=(k+1)%im.length}}while(im[k].dataset.bad&&k!==i);if(k===i)return;
-im[i].classList.remove('on');im[k].classList.add('on');if(im[k].loading)im[k].loading='eager';n.textContent=im[k].dataset.n;t.textContent=im[k].dataset.t;i=k}},2200)}})();</script>
+im[i].classList.remove('on');im[k].classList.add('on');if(im[k].loading)im[k].loading='eager';var kk=k;setTimeout(function(){{n.textContent=im[kk].dataset.n;t.textContent=im[kk].dataset.t}},450);i=k}},2200)}})();</script>
 '''
 
 open(f'{OUT}/oshpaz-collage.html', 'w').write(HTML)
