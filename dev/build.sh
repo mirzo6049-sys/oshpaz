@@ -9,4 +9,6 @@ python3 tools/build_web.py build/private-chef2.html "${WEB_OUT:-/home/claude/web
 for f in index.html splash.jpg bg.jpg kurutob.jpg dish-kurutob.jpg; do cp "${WEB_OUT:-/home/claude/web}/$f" ../$f; done
 # keep the test server copy in sync with the repo
 for f in sw.js _headers robots.txt config.js; do cp ../$f "${WEB_OUT:-/home/claude/web}/$f"; done
+# landing page (Tilda block + /about on our domain)
+python3 tools/tilda_collage.py >/dev/null
 echo "done: generated files copied to repo root"

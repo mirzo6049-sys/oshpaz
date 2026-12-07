@@ -560,4 +560,16 @@ im[i].classList.remove('on');im[k].classList.add('on');if(im[k].loading)im[k].lo
 open(f'{OUT}/oshpaz-collage.html', 'w').write(HTML)
 open(f'{OUT}/collage-preview.html', 'w').write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                                                '<title>oshpaz.tj — личный повар в Таджикистане</title><meta name="robots" content="noindex"><style>body{margin:0}</style></head><body>' + HTML + '</body></html>')
+ABOUT_HEAD = ('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    '<title>oshpaz.tj — личный повар в Таджикистане</title>'
+    '<meta name="description" content="Личный повар таджикской кухни у вас дома: плов, курутоб, манты, самбуса, шурпа, шашлык. Выберите повара и дату — он приготовит у вас на кухне.">'
+    '<link rel="canonical" href="https://oshpaz.pages.dev/about"><meta name="theme-color" content="#4a0d18">'
+    '<link rel="icon" href="/icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">'
+    '<meta property="og:type" content="website"><meta property="og:url" content="https://oshpaz.pages.dev/about">'
+    '<meta property="og:title" content="oshpaz.tj — личный повар в Таджикистане">'
+    '<meta property="og:description" content="Таджикская кухня у вас дома: выберите повара, назовите дату — он приготовит у вас на кухне.">'
+    '<meta property="og:image" content="https://oshpaz.pages.dev/icons/feature-graphic-1024x500.png">'
+    '<style>html,body{margin:0;background:#4a0d18}</style></head><body>')
+ROOT = os.path.join(OUT, '..')
+open(os.path.join(ROOT, 'about.html'), 'w').write(ABOUT_HEAD + HTML.replace('?source=tilda', '?source=about') + '</body></html>')
 print(len(HTML))

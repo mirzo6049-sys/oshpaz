@@ -53,3 +53,6 @@
   Access-Control-Allow-Origin: https://tilda.cc
   Cache-Control: no-cache
   X-Robots-Tag: noindex
+
+/about
+  Cache-Control: no-cache

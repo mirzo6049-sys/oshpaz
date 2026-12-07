@@ -7,6 +7,7 @@
 - `dev/src/css/*.css` — стили; `dev/src/index.template.html` — каркас; `dev/src/assets/` — фото (блюда: `dishes/` + `dishes.json`).
 - `dev/tools/build_src.py` — собирает однофайловую версию; `dev/tools/build_web.py` — делает из неё сайт (вход через Supabase, PAYAPI, PUSHAPI, CSP).
 - `dev/backend/` — SQL-миграции и edge-функции `pay`, `push` (копии того, что развёрнуто).
+- Лендинг: `dev/tools/tilda_collage.py` → `tilda/oshpaz-collage.html` (блок T123 в Тильде, страница 449646203 — главная) и `about.html` (oshpaz.pages.dev/about).
 - В корне: `index.html` (сгенерирован, руками не править), `sw.js`, `config.js`, `_headers` — правятся руками.
 
 ## Сборка и выкладка
