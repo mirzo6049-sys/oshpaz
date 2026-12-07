@@ -13,5 +13,7 @@ adb shell dumpsys activity activities | grep -E "ResumedActivity|mFocusedApp" > 
 adb logcat -d > "$OUT/logcat.txt"
 grep -n -A 40 "FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/crash.txt" || echo "no crash" > "$OUT/crash.txt"
 grep -iE "oshpaz|androidbrowserhelper|TwaLauncher|LauncherActivity|CustomTabs" "$OUT/logcat.txt" | tail -80 > "$OUT/app-log.txt" || true
-cat "$OUT/crash.txt" | head -20
+echo "== RESULT $N"; echo "browsers: $(tr '\n' ' ' < "$OUT/browsers.txt")"; echo "top:"; cat "$OUT/top.txt"
+echo "crash:"; head -30 "$OUT/crash.txt"; echo "app log:"; tail -25 "$OUT/app-log.txt"
+cp "$OUT/screen.png" "out/screen-$N.png"
 exit 0
