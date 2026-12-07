@@ -229,7 +229,7 @@ async function sbAfter(){if(sbBusy||SBID)return;sbBusy=true;
  finally{sbBusy=false}}
 /* bot protection: Cloudflare Turnstile token for code requests (Supabase Auth checks it when CAPTCHA is on) */
 const TS_KEY='0x4AAAAAAGkKm5YTsID4ixk4';let TSW=null,TSP=null;
-const tsSkip=()=>location.protocol!=='https:'||(/; wv\)/.test(navigator.userAgent)&&!/OshpazApp\//.test(navigator.userAgent));
+const tsSkip=()=>location.protocol!=='https:'||(/; wv\)/.test(navigator.userAgent)&&!/OshpazApp\/[2-9]/.test(navigator.userAgent));
 function tsLoad(){if(TSP)return TSP;TSP=new Promise(res=>{if(tsSkip())return res(null);if(window.turnstile)return res(window.turnstile);const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=()=>res(window.turnstile||null);sc.onerror=()=>{TSP=null;res(null)};document.head.appendChild(sc);setTimeout(()=>res(window.turnstile||null),9000)});return TSP}
 async function tsToken(){const ts=await tsLoad();if(!ts)return null;let box=document.getElementById('tsbox');if(!box){box=document.createElement('div');box.id='tsbox';box.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999';document.body.appendChild(box)}
  return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};
