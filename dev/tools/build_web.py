@@ -237,15 +237,18 @@ async function tsToken(){const ts=await tsLoad();if(!ts)return null;let box=docu
    TSW=ts.render(box,{sitekey:TS_KEY,appearance:'interaction-only',language:LANG==='en'?'en':'ru',callback:t=>fin(t),'error-callback':()=>fin(null),'expired-callback':()=>fin(null),'timeout-callback':()=>fin(null)})}catch(_){fin(null)}
   setTimeout(()=>fin(null),25000)})}
 const tsOpt=ct=>ct?{captchaToken:ct}:{};
+let TSQ=null,TSQT=0;function tsPre(){if(tsSkip())return;TSQT=Date.now();TSQ=tsToken()}
+async function tsGet(){if(!TSQ||Date.now()-TSQT>240000)tsPre();const q=TSQ;TSQ=null;return q?await q:null}
+addEventListener('load',()=>setTimeout(()=>{try{if(SB&&!ses)tsPre()}catch(_){}},1200));
 async function sbSend(){if(A.mode==='gm'||OSH_SB.phone===false){return sbSendMail()}const raw=val('ph'),p=norm(raw);if(!p){A.err='Введите 9 цифр номера после +992';render();if($('#ph'))$('#ph').value=raw;return}
  const b=$('[data-a=sendcode]');if(b){b.disabled=true;b.textContent='…'}
- const ct=await tsToken();const{error}=await SB.auth.signInWithOtp({phone:'+'+p,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
- if(error){A={step:1,mode:'ph',err:sbErr(error)};render();if($('#ph'))$('#ph').value=raw;return}
+ const ct=await tsGet();const{error}=await SB.auth.signInWithOtp({phone:'+'+p,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
+ if(error){tsPre();A={step:1,mode:'ph',err:sbErr(error)};render();if($('#ph'))$('#ph').value=raw;return}
  A={step:2,mode:'ph',phone:p,err:''};render()}
 async function sbSendMail(){const raw=val('gm'),g=normG(raw);if(!g){A.err='Введите адрес Gmail, например name@gmail.com';render();if($('#gm'))$('#gm').value=raw;return}
  const b=$('[data-a=sendcode]');if(b){b.disabled=true;b.textContent='…'}
- const ct=await tsToken();const{error}=await SB.auth.signInWithOtp({email:g.email,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
- if(error){A={step:1,mode:'gm',err:sbErr(error)};render();if($('#gm'))$('#gm').value=raw;return}
+ const ct=await tsGet();const{error}=await SB.auth.signInWithOtp({email:g.email,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
+ if(error){tsPre();A={step:1,mode:'gm',err:sbErr(error)};render();if($('#gm'))$('#gm').value=raw;return}
  A={step:2,mode:'gm',phone:g.id,email:g.email,err:''};render()}
 async function sbVerify(){const t=val('cd').replace(/\s/g,'');if(!/^\d{4,10}$/.test(t)){A.err='Введите код из Telegram';render();return}
  const b=$('[data-a=verify]');if(b){b.disabled=true;b.textContent='…'}

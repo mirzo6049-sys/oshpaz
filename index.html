@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-6HgKN1q19lhVeRVEzwELUw99GwaYEQYPdjxDS1t/qLQ=' 'sha256-raF6Tj9n1dabWZcgxoVPue2w32KxuJ5pRcoBailA19Y=' 'sha256-IR4L+pTAjw8AURAvmm9PLJ0n3YQincZPue0C/LgnnGU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://wdojgpjfxxbropuilnwj.supabase.co wss://wdojgpjfxxbropuilnwj.supabase.co https://images.unsplash.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'"><link rel="preload" as="image" href="splash.jpg">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-yJ2y653ms68gVLr2s1OjLAoV3DAV//bnR0FxzlmJB2s=' 'sha256-raF6Tj9n1dabWZcgxoVPue2w32KxuJ5pRcoBailA19Y=' 'sha256-IR4L+pTAjw8AURAvmm9PLJ0n3YQincZPue0C/LgnnGU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://wdojgpjfxxbropuilnwj.supabase.co wss://wdojgpjfxxbropuilnwj.supabase.co https://images.unsplash.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'"><link rel="preload" as="image" href="splash.jpg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fcf9f0"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="Личный повар таджикской кухни у вас дома в Таджикистане: выберите повара, блюда и время — повар приедет и приготовит у вас на кухне."><link rel="canonical" href="https://oshpaz.pages.dev/"><meta property="og:type" content="website"><meta property="og:site_name" content="oshpaz.tj"><meta property="og:title" content="oshpaz.tj — личный повар в Таджикистане"><meta property="og:description" content="Выберите повара, блюда и время. Повар приедет к вам домой и приготовит."><meta property="og:url" content="https://oshpaz.pages.dev/"><meta property="og:image" content="https://oshpaz.pages.dev/icons/feature-graphic-1024x500.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image"><title>oshpaz.tj — личный повар в Таджикистане</title><script src="config.js"></script><script src="vendor/supabase.js"></script>
@@ -981,15 +981,18 @@ async function tsToken(){const ts=await tsLoad();if(!ts)return null;let box=docu
    TSW=ts.render(box,{sitekey:TS_KEY,appearance:'interaction-only',language:LANG==='en'?'en':'ru',callback:t=>fin(t),'error-callback':()=>fin(null),'expired-callback':()=>fin(null),'timeout-callback':()=>fin(null)})}catch(_){fin(null)}
   setTimeout(()=>fin(null),25000)})}
 const tsOpt=ct=>ct?{captchaToken:ct}:{};
+let TSQ=null,TSQT=0;function tsPre(){if(tsSkip())return;TSQT=Date.now();TSQ=tsToken()}
+async function tsGet(){if(!TSQ||Date.now()-TSQT>240000)tsPre();const q=TSQ;TSQ=null;return q?await q:null}
+addEventListener('load',()=>setTimeout(()=>{try{if(SB&&!ses)tsPre()}catch(_){}},1200));
 async function sbSend(){if(A.mode==='gm'||OSH_SB.phone===false){return sbSendMail()}const raw=val('ph'),p=norm(raw);if(!p){A.err='Введите 9 цифр номера после +992';render();if($('#ph'))$('#ph').value=raw;return}
  const b=$('[data-a=sendcode]');if(b){b.disabled=true;b.textContent='…'}
- const ct=await tsToken();const{error}=await SB.auth.signInWithOtp({phone:'+'+p,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
- if(error){A={step:1,mode:'ph',err:sbErr(error)};render();if($('#ph'))$('#ph').value=raw;return}
+ const ct=await tsGet();const{error}=await SB.auth.signInWithOtp({phone:'+'+p,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
+ if(error){tsPre();A={step:1,mode:'ph',err:sbErr(error)};render();if($('#ph'))$('#ph').value=raw;return}
  A={step:2,mode:'ph',phone:p,err:''};render()}
 async function sbSendMail(){const raw=val('gm'),g=normG(raw);if(!g){A.err='Введите адрес Gmail, например name@gmail.com';render();if($('#gm'))$('#gm').value=raw;return}
  const b=$('[data-a=sendcode]');if(b){b.disabled=true;b.textContent='…'}
- const ct=await tsToken();const{error}=await SB.auth.signInWithOtp({email:g.email,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
- if(error){A={step:1,mode:'gm',err:sbErr(error)};render();if($('#gm'))$('#gm').value=raw;return}
+ const ct=await tsGet();const{error}=await SB.auth.signInWithOtp({email:g.email,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
+ if(error){tsPre();A={step:1,mode:'gm',err:sbErr(error)};render();if($('#gm'))$('#gm').value=raw;return}
  A={step:2,mode:'gm',phone:g.id,email:g.email,err:''};render()}
 async function sbVerify(){const t=val('cd').replace(/\s/g,'');if(!/^\d{4,10}$/.test(t)){A.err='Введите код из Telegram';render();return}
  const b=$('[data-a=verify]');if(b){b.disabled=true;b.textContent='…'}
