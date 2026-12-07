@@ -413,7 +413,8 @@ CSS = r'''
  #osz .map .cap .cor{font-size:25px}
  #osz .map .mw{position:relative;width:100%}
  #osz .map svg.tj{width:100%}
- #osz .map .tt{font-size:40px}
+ #osz .map .mw{flex-direction:column;align-items:center}
+ #osz .map .tt{position:relative;left:auto;top:auto;transform:none;font-size:38px;margin-top:4px;text-shadow:none;color:var(--c)}
  #osz .map .som{position:relative;right:auto;bottom:auto;width:140px;height:190px;margin:-20px 0 0 8%;align-self:flex-start}
  #osz .map .pv{width:120px;height:120px;left:auto;right:7%;bottom:34px}
  #osz .map .kr{display:none}
