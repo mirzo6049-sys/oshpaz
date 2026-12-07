@@ -11,7 +11,7 @@ adb shell am set-debug-app --persistent com.android.chrome >/dev/null 2>&1 || tr
 adb shell am start -a android.intent.action.VIEW -d https://example.com -p com.android.chrome >/dev/null 2>&1 || true
 sleep 25; adb shell input keyevent KEYCODE_HOME; sleep 3
 adb logcat -c
-adb shell am start -W -n tj.oshpaz.app/com.google.androidbrowserhelper.trusted.LauncherActivity > "$OUT/start.txt" 2>&1
+adb shell am start -W -n tj.oshpaz.app/.MainActivity > "$OUT/start.txt" 2>&1
 sleep 45
 adb exec-out screencap -p > "$OUT/screen.png"
 adb shell dumpsys activity activities | grep -E "ResumedActivity|mFocusedApp" > "$OUT/top.txt" 2>&1 || true
