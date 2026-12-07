@@ -7,7 +7,7 @@ grep -iE "chrome|browser|webview" "$OUT/packages.txt" > "$OUT/browsers.txt" || t
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk > "$OUT/install.txt" 2>&1
 adb logcat -c
 adb shell am start -W -n tj.oshpaz.app/com.google.androidbrowserhelper.trusted.LauncherActivity > "$OUT/start.txt" 2>&1
-sleep 30
+sleep 50
 adb exec-out screencap -p > "$OUT/screen.png"
 adb shell dumpsys activity activities | grep -E "ResumedActivity|mFocusedApp" > "$OUT/top.txt" 2>&1 || true
 adb logcat -d > "$OUT/logcat.txt"

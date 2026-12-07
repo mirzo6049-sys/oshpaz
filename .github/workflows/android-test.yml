@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'android/**'
+      - 'android/app/**'
+      - 'android/ci-test.sh'
       - '.github/workflows/android-test.yml'
 
 permissions:
@@ -40,7 +41,7 @@ jobs:
           target: ${{ matrix.target }}
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -dns-server 8.8.8.8,1.1.1.1
           script: sh android/ci-test.sh ${{ matrix.target }}-${{ matrix.api }}
       - name: Publish screenshot
         if: always()
