@@ -172,7 +172,8 @@ LAYER = r"""
 /* ===== hosted mode: Supabase (phone SMS, Google, shared database) ===== */
 const SB=SBM?window.supabase.createClient(OSH_SB.url,OSH_SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}}):null;
 function sbErr(e){const m=String((e&&(e.message||e.error_description))||e||'');
- const t={pay_off:'Онлайн-оплата сейчас отключена',provider_unavailable:'Этот способ оплаты пока недоступен',provider_error:'Банк временно недоступен. Попробуйте позже или выберите другой способ',not_payable:'Этот заказ уже нельзя оплатить',already_paid:'Заказ уже оплачен',unauthorized:'Войдите заново',manual_refund_required:'Автоматический возврат недоступен: верните деньги вручную',no_provider:'Включите хотя бы один способ оплаты',bad_fee:'Комиссия от 0 до 40%',busy:'Это время уже занято. Выберите другое',chef_unavailable:'Повар сейчас недоступен',active_orders:'Сначала завершите или отмените активные заказы',forbidden:'Нет доступа',exists:'Аккаунт уже существует',bad_name:'Введите имя',bad_tel:'Введите телефон для связи',bad_params:'Проверьте параметры заказа',bad_time:'Проверьте дату и время',past:'Эта дата уже прошла',bad_transition:'Действие сейчас недоступно',bad_review:'Отзыв уже оставлен или недоступен',immutable:'Заказ нельзя изменить',not_verified:'Вход не подтверждён. Войдите заново',bad_photo:'Фото не подходит',too_large:'Слишком большой объём данных',rate_limit:'Слишком часто. Подождите немного',only_gmail:'Вход только через Gmail',only_tj_phone:'Нужен номер Таджикистана (+992)'};
+ if(/captcha/i.test(m))return 'Проверка «я не робот» не прошла. Обновите страницу и попробуйте ещё раз';
+ const t={exists_email:'Этот Gmail уже зарегистрирован. Войдите через него',pay_off:'Онлайн-оплата сейчас отключена',provider_unavailable:'Этот способ оплаты пока недоступен',provider_error:'Банк временно недоступен. Попробуйте позже или выберите другой способ',not_payable:'Этот заказ уже нельзя оплатить',already_paid:'Заказ уже оплачен',unauthorized:'Войдите заново',manual_refund_required:'Автоматический возврат недоступен: верните деньги вручную',no_provider:'Включите хотя бы один способ оплаты',bad_fee:'Комиссия от 0 до 40%',busy:'Это время уже занято. Выберите другое',chef_unavailable:'Повар сейчас недоступен',active_orders:'Сначала завершите или отмените активные заказы',forbidden:'Нет доступа',exists:'Аккаунт уже существует',bad_name:'Введите имя',bad_tel:'Введите телефон для связи',bad_params:'Проверьте параметры заказа',bad_time:'Проверьте дату и время',past:'Эта дата уже прошла',bad_transition:'Действие сейчас недоступно',bad_review:'Отзыв уже оставлен или недоступен',immutable:'Заказ нельзя изменить',not_verified:'Вход не подтверждён. Войдите заново',bad_photo:'Фото не подходит',too_large:'Слишком большой объём данных',rate_limit:'Слишком часто. Подождите немного',only_gmail:'Вход только через Gmail',only_tj_phone:'Нужен номер Таджикистана (+992)'};
  for(const k in t)if(m.includes(k))return t[k];
  if(/rate limit|too many|security purposes|after \d+ seconds/i.test(m))return 'Слишком много попыток. Подождите минуту';
  if(/expired|invalid|token/i.test(m))return 'Неверный или просроченный код';
@@ -226,14 +227,24 @@ async function sbAfter(){if(sbBusy||SBID)return;sbBusy=true;
   ready=true;render();payResume();payAuto();pushBoot()}
  catch(e){ready=true;A={step:1,err:sbErr(e)};render()}
  finally{sbBusy=false}}
+/* bot protection: Cloudflare Turnstile token for code requests (Supabase Auth checks it when CAPTCHA is on) */
+const TS_KEY='0x4AAAAAAGkKm5YTsID4ixk4';let TSW=null,TSP=null;
+const tsSkip=()=>location.protocol!=='https:'||(/; wv\)/.test(navigator.userAgent)&&!/OshpazApp\//.test(navigator.userAgent));
+function tsLoad(){if(TSP)return TSP;TSP=new Promise(res=>{if(tsSkip())return res(null);if(window.turnstile)return res(window.turnstile);const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=()=>res(window.turnstile||null);sc.onerror=()=>{TSP=null;res(null)};document.head.appendChild(sc);setTimeout(()=>res(window.turnstile||null),9000)});return TSP}
+async function tsToken(){const ts=await tsLoad();if(!ts)return null;let box=document.getElementById('tsbox');if(!box){box=document.createElement('div');box.id='tsbox';box.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999';document.body.appendChild(box)}
+ return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};
+  try{if(TSW!==null){try{ts.remove(TSW)}catch(_){}TSW=null}
+   TSW=ts.render(box,{sitekey:TS_KEY,appearance:'interaction-only',language:LANG==='en'?'en':'ru',callback:t=>fin(t),'error-callback':()=>fin(null),'expired-callback':()=>fin(null),'timeout-callback':()=>fin(null)})}catch(_){fin(null)}
+  setTimeout(()=>fin(null),25000)})}
+const tsOpt=ct=>ct?{captchaToken:ct}:{};
 async function sbSend(){if(A.mode==='gm'||OSH_SB.phone===false){return sbSendMail()}const raw=val('ph'),p=norm(raw);if(!p){A.err='Введите 9 цифр номера после +992';render();if($('#ph'))$('#ph').value=raw;return}
  const b=$('[data-a=sendcode]');if(b){b.disabled=true;b.textContent='…'}
- const{error}=await SB.auth.signInWithOtp({phone:'+'+p,options:{shouldCreateUser:true}});
+ const ct=await tsToken();const{error}=await SB.auth.signInWithOtp({phone:'+'+p,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
  if(error){A={step:1,mode:'ph',err:sbErr(error)};render();if($('#ph'))$('#ph').value=raw;return}
  A={step:2,mode:'ph',phone:p,err:''};render()}
 async function sbSendMail(){const raw=val('gm'),g=normG(raw);if(!g){A.err='Введите адрес Gmail, например name@gmail.com';render();if($('#gm'))$('#gm').value=raw;return}
  const b=$('[data-a=sendcode]');if(b){b.disabled=true;b.textContent='…'}
- const{error}=await SB.auth.signInWithOtp({email:g.email,options:{shouldCreateUser:true}});
+ const ct=await tsToken();const{error}=await SB.auth.signInWithOtp({email:g.email,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
  if(error){A={step:1,mode:'gm',err:sbErr(error)};render();if($('#gm'))$('#gm').value=raw;return}
  A={step:2,mode:'gm',phone:g.id,email:g.email,err:''};render()}
 async function sbVerify(){const t=val('cd').replace(/\s/g,'');if(!/^\d{4,10}$/.test(t)){A.err='Введите код из Telegram';render();return}
@@ -299,11 +310,11 @@ _hs = []
 for _m in re.finditer(r'<script>(.*?)</script>', s, re.S):
     _hs.append("'sha256-" + base64.b64encode(hashlib.sha256(_m.group(1).encode('utf8')).digest()).decode() + "'")
 SBH = 'wdojgpjfxxbropuilnwj.supabase.co'
-CSP = ("default-src 'self'; script-src 'self' " + ' '.join(_hs) + "; script-src-attr 'none'; "
+CSP = ("default-src 'self'; script-src 'self' https://challenges.cloudflare.com " + ' '.join(_hs) + "; script-src-attr 'none'; "
        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
        "img-src 'self' data: blob: https://images.unsplash.com; "
-       "connect-src 'self' https://" + SBH + " wss://" + SBH + " https://images.unsplash.com; "
-       "object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'")
+       "connect-src 'self' https://" + SBH + " wss://" + SBH + " https://images.unsplash.com https://challenges.cloudflare.com; "
+       "object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'")
 s = s.replace('<head>', '<head><meta http-equiv="Content-Security-Policy" content="' + CSP + '">', 1)
 assert 'Content-Security-Policy' in s
 
