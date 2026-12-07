@@ -136,13 +136,13 @@ rep_re(r'const BUILT=\{.*?\};\n',
        "document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'){const f=FB[t.src];if(f&&t.dataset.fb!=='1'){t.dataset.fb='1';t.src=f}}},true);\n")
 # 2) background photo; splash keeps the ORIGINAL "chef on a bike rides in" animation, its picture is served as a small separate file
 import base64 as _b64, io as _io
-_m = re.search(r'<div id="splash" onclick="this\.remove\(\)" aria-hidden="true"><img alt="" src="data:image/jpeg;base64,([A-Za-z0-9+/=]+)"></div>', s)
+_m = re.search(r'<div id="splash" onclick="this\.remove\(\)" aria-hidden="true"><img alt="" src="data:image/jpeg;base64,([A-Za-z0-9+/=]+)">', s)
 assert _m, 'splash not found'
 from PIL import Image as _Im
 _im = _Im.open(_io.BytesIO(_b64.b64decode(_m.group(1)))).convert('RGB'); _im.thumbnail((920, 1150), _Im.LANCZOS)
 os.makedirs(OUT, exist_ok=True); _im.save(os.path.join(OUT, 'splash.jpg'), 'JPEG', quality=82, optimize=True, progressive=True)
-rep_re(r'<div id="splash" onclick="this\.remove\(\)" aria-hidden="true"><img alt="" src="data:image/jpeg;base64,[A-Za-z0-9+/=]+"></div>',
-       '<div id="splash" aria-hidden="true"><img alt="" src="splash.jpg" width="%d" height="%d" fetchpriority="high"></div>' % _im.size)
+rep_re(r'<div id="splash" onclick="this\.remove\(\)" aria-hidden="true"><img alt="" src="data:image/jpeg;base64,[A-Za-z0-9+/=]+">',
+       '<div id="splash" aria-hidden="true"><img alt="" src="splash.jpg" width="%d" height="%d" fetchpriority="high">' % _im.size)
 _kb = _Im.open(os.path.join(ASSETS, 'kurutob-src.jpg')).convert('RGB'); _kb.thumbnail((840, 1120), _Im.LANCZOS)
 _kb.save(os.path.join(OUT, 'kurutob.jpg'), 'JPEG', quality=68, optimize=True, progressive=True)
 _Im.open(os.path.join(ASSETS, 'kurutob-src.jpg')).convert('RGB').crop((0, 142, 960, 1102)).resize((560, 560), _Im.LANCZOS).save(os.path.join(OUT, 'dish-kurutob.jpg'), 'JPEG', quality=66, optimize=True, progressive=True)
