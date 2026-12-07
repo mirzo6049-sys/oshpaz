@@ -27,18 +27,18 @@ def rep_re(pat, new, flags=re.S):
 
 
 # ---------- head: manifest, icons, config, supabase ----------
-rep('<title>Oshpaz — личный повар в Душанбе</title>',
+rep('<title>oshpaz.tj — личный повар в Таджикистане</title>',
     '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fcf9f0">'
     '<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">'
     '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">'
-    '<meta name="description" content="Личный повар на дом в Душанбе: выберите повара, блюда и время. Заказ за минуту, оплата поваром напрямую.">'
+    '<meta name="description" content="Личный повар таджикской кухни у вас дома в Таджикистане: выберите повара, блюда и время — повар приедет и приготовит у вас на кухне.">'
     '<link rel="canonical" href="https://oshpaz.pages.dev/">'
     '<meta property="og:type" content="website"><meta property="og:site_name" content="oshpaz.tj">'
-    '<meta property="og:title" content="oshpaz.tj — личный повар в Душанбе">'
+    '<meta property="og:title" content="oshpaz.tj — личный повар в Таджикистане">'
     '<meta property="og:description" content="Выберите повара, блюда и время. Повар приедет к вам домой и приготовит.">'
     '<meta property="og:url" content="https://oshpaz.pages.dev/"><meta property="og:image" content="https://oshpaz.pages.dev/icons/feature-graphic-1024x500.png">'
     '<meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image">'
-    '<title>Oshpaz — личный повар в Душанбе</title>'
+    '<title>oshpaz.tj — личный повар в Таджикистане</title>'
     '<script src="config.js"></script><script src="vendor/supabase.js"></script>')
 
 # ---------- globals ----------

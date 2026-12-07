@@ -1,7 +1,7 @@
 {
  "name": "oshpaz.tj — личный повар",
  "short_name": "oshpaz.tj",
- "description": "Личный повар на дом в Душанбе",
+ "description": "Личный повар на дом в Таджикистане",
  "start_url": "./?source=pwa",
  "scope": "./",
  "display": "standalone",
