@@ -48,3 +48,8 @@
 
 /pay-sandbox.js
   Cache-Control: no-cache
+
+/tilda/*
+  Access-Control-Allow-Origin: https://tilda.cc
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
