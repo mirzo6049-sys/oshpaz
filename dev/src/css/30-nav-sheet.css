@@ -3,7 +3,7 @@ nav .in{pointer-events:auto;display:flex;gap:4px;padding:8px;border-radius:34px;
 nav button{height:48px;padding:0 14px;border-radius:24px;color:#d9c3b4;font-weight:700;position:relative}
 nav button.on{background:#e8b93a;color:#4a2f2a}
 .bd{position:absolute;top:2px;right:2px;min-width:20px;height:20px;border-radius:10px;background:#d9480f;color:#fff;font-size:11px;display:grid;place-items:center}
-.ov{position:fixed;inset:0;background:rgba(30,15,8,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;animation:f .2s}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(30,15,8,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;animation:f .2s}
 .sheet{background:var(--bg);width:100%;max-width:480px;max-height:94vh;overflow:auto;border-radius:36px 36px 0 0;padding:0 20px calc(26px + env(safe-area-inset-bottom,0px));animation:u .3s cubic-bezier(.2,.8,.2,1)}
 .cover{position:relative;margin:0 -20px;height:180px;border-radius:36px 36px 0 0;background:linear-gradient(150deg,#f9e29a,#ecbc3c);overflow:hidden}
 .cover .pl{position:absolute;right:-40px;top:20px}
