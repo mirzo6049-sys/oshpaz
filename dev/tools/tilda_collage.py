@@ -238,7 +238,7 @@ CSS = r'''
 #osz .brand b{font-family:'Yeseva One',Georgia,serif;font-weight:400;font-size:30px;letter-spacing:.02em}
 #osz .brand b span{color:var(--g)}
 #osz .kick{font-size:23px;color:var(--g)}
-#osz .hero h1{font-size:64px;font-weight:400}
+#osz .hero h1{font-size:60px;font-weight:400}
 #osz .hero h1 .cor{display:block;font-size:.82em;color:var(--p);margin-top:.1em;font-weight:600}
 #osz .hero p{max-width:470px;font-size:16px;color:rgba(244,231,207,.86)}
 #osz .hero p.tj{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:21px;color:var(--p)}
@@ -335,7 +335,7 @@ CSS = r'''
 #osz .map .pv img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 #osz .map .kr{position:absolute;right:9%;top:7%;width:140px;height:140px;border-radius:50%;background:var(--c);padding:6px;box-shadow:0 14px 22px rgba(0,0,0,.5);z-index:3}
 #osz .map .kr img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-#osz .map .cap{position:absolute;left:4%;top:7%;z-index:3;max-width:330px}
+#osz .map .cap{position:absolute;left:3%;top:6%;z-index:5;max-width:320px;background:rgba(74,13,24,.9);padding:14px 20px 16px;transform:rotate(-2deg);box-shadow:0 10px 20px rgba(0,0,0,.35);border-left:4px solid var(--g)}
 #osz .map .cap .cor{font-size:30px;color:var(--c);line-height:1.1}
 #osz .map .cap p{font-size:14.5px;color:rgba(244,231,207,.88);margin-top:8px}
 #osz .flag{width:54px;height:27px;box-shadow:0 3px 6px rgba(0,0,0,.4)}
@@ -409,7 +409,7 @@ CSS = r'''
  #osz .who .gr{grid-template-columns:1fr}
  #osz .rug{padding:12px}
  #osz .map{min-height:0;flex-direction:column;padding:26px 12px 20px}
- #osz .map .cap{position:relative;left:auto;top:auto;max-width:none;text-align:center;margin-bottom:12px}
+ #osz .map .cap{position:relative;left:auto;top:auto;max-width:none;text-align:center;margin-bottom:12px;transform:none;border-left:0}
  #osz .map .cap .cor{font-size:25px}
  #osz .map .mw{position:relative;width:100%}
  #osz .map svg.tj{width:100%}
