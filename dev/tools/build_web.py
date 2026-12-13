@@ -64,8 +64,8 @@ rep("mid='m'+Date.now();", "mid='m'+Date.now()+Math.random().toString(36).slice(
 # ---------- auth screen ----------
 rep_re(r'<div class="lb">Ваш Gmail</div><input class="fld" id="gm".*?по адресу Gmail\. Клиенты и повара входят одинаково\.</div>',
        '<div class="lb">Ваш Gmail</div><input class="fld" id="gm" type="email" inputmode="email" placeholder="name@gmail.com" maxlength="60" autocomplete="email">'
-       '<button class="btn" data-a="sendcode">ПОЛУЧИТЬ КОД</button><div class="mut" style="margin:14px 0 4px;text-align:center">или</div>'
-       '<button class="btn alt" data-a="gsign">Войти через Google</button><div class="mut" style="margin-top:12px">'
+       '<button class="btn" data-a="sendcode">ПОЛУЧИТЬ КОД</button>${(window.OSH_SB&&OSH_SB.google)?`<div class="mut" style="margin:14px 0 4px;text-align:center">или</div>'
+       '<button class="btn alt" data-a="gsign">Войти через Google</button>`:\'\'}<div class="mut" style="margin-top:12px">'
        'Код придёт на почту. Подходит только адрес gmail.com. Клиенты и повара входят одинаково.</div>')
 rep_re(r'<div class="note">\$\{gm\?\'Письмо пока не отправляется\. Демо-код для\':\'SMS-шлюз пока не подключён\. Демо-код для\'\} \$\{esc\(gm\?A\.email:A\.phone\)\}: <b>\$\{A\.code\}</b></div>',
        '<div class="note">${gm?\'Код отправлен на почту\':\'Код отправлен в Telegram на\'} <b>${gm?esc(A.email):\'+\'+esc(A.phone)}</b></div>')
