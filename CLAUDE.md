@@ -20,10 +20,10 @@
 - Не трогать проекты zabondonn/choy/ibtido/ibtido-eu.
 
 ## Состояние (13.12.2026) — чтобы новый чат не начинал с нуля
-- Сайт oshpaz.pages.dev, страница /about, Android 1.0.8 (`downloads/oshpaz.apk`; ключ подписи `/home/claude/keys/`). Пакет для Google Play и инструкция: https://claude.ai/artifact/Hu4c8SNuPWkws3f3dkdEsE
+- Сайт oshpaz.pages.dev, страница /about, Android 1.0.8 (`downloads/oshpaz.apk`). Ключ подписи хранится у владельца (резервная копия отправлена 13.12) — в новом чате попросить прислать файл .jks. Пакет для Google Play и инструкция: https://claude.ai/artifact/Hu4c8SNuPWkws3f3dkdEsE
 - Антиспам: капча Turnstile на входе (секрет в Supabase ещё не вставлен владельцем), лимит регистраций и проверка дублей Gmail в `osh_register`.
 - В базе только 2 аккаунта (g_mirzo6049 — админ, Alijo), поваров и заказов нет.
-- Instagram @oshpaztj: профиль и 6 постов готовы (исходники `/home/claude/ig`). Чужой аккаунт oshpaz.tj — не наш.
+- Instagram @oshpaztj: профиль и 6 постов готовы (исходники `dev/ig`). Чужой аккаунт oshpaz.tj — не наш.
 - Маркетинговая стратегия: https://claude.ai/artifact/TK2aGeFb7EvwivSezJFm1Y
 - Ждём от владельца: повара (лично), ключи Alif и ответ про карты из России, правила возврата и комиссия, Telegram Gateway для SMS, домен oshpaz.tj, аккаунт Google Play.
 - Следующие задачи в коде (по команде «делай»): учёт источника заказа `?src=` и «Откуда узнали?», лист ожидания по городам, анкета «Стать поваром», подарочный сертификат.
