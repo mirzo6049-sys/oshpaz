@@ -26,7 +26,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '8.13'
 
       - name: Build release APK and AAB (unsigned)
         working-directory: android
@@ -48,5 +48,5 @@ jobs:
           gh release delete android-latest --yes --cleanup-tag || true
           gh release create android-latest out/* \
             --title "Android build ${{ github.run_number }} (unsigned)" \
-            --notes "Unsigned TWA package for oshpaz.tj. Signed by the owner before distribution." \
+            --notes "Unsigned WebView app for oshpaz.tj (APK + AAB). Signed before distribution." \
             --prerelease

@@ -9,6 +9,9 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import android.webkit.CookieManager;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -38,7 +41,20 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         web = new WebView(this);
         web.setBackgroundColor(0xFFFCF9F0);
-        setContentView(web);
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(0xFFFCF9F0);
+        root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+        if (Build.VERSION.SDK_INT >= 35) {
+            // Android 15+ draws apps edge to edge: keep the page clear of the status bar, the navigation bar,
+            // the camera cutout and the keyboard (adjustResize no longer shrinks the window there)
+            root.setOnApplyWindowInsetsListener((v, ins) -> {
+                android.graphics.Insets b = ins.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                android.graphics.Insets k = ins.getInsets(WindowInsets.Type.ime());
+                v.setPadding(b.left, b.top, b.right, Math.max(b.bottom, k.bottom));
+                return WindowInsets.CONSUMED;
+            });
+        }
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -50,14 +66,21 @@ public class MainActivity extends Activity {
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(true);
-        s.setUserAgentString(s.getUserAgentString() + " OshpazApp/1");
+        s.setUserAgentString(s.getUserAgentString() + " OshpazApp/2");
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
 
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                // frames inside the page (bot check, maps, video) always load in place
+                if (!r.isForMainFrame()) return false;
                 return route(r.getUrl());
+            }
+
+            @Override
+            public void doUpdateVisitedHistory(WebView v, String url, boolean reload) {
+                syncBack();
             }
 
             @Override
@@ -175,6 +198,26 @@ public class MainActivity extends Activity {
             return;
         }
         super.onActivityResult(req, res, data);
+    }
+
+    /** Android 13+ back gesture: step back inside the app while there is page history, otherwise leave as usual */
+    private Object backCb;
+    private boolean backOn;
+
+    private void syncBack() {
+        if (Build.VERSION.SDK_INT < 33 || web == null) return;
+        boolean want = web.canGoBack();
+        if (want == backOn) return;
+        if (backCb == null) {
+            backCb = (android.window.OnBackInvokedCallback) () -> {
+                if (web != null && web.canGoBack()) web.goBack();
+                syncBack();
+            };
+        }
+        if (want) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, (android.window.OnBackInvokedCallback) backCb);
+        else getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback((android.window.OnBackInvokedCallback) backCb);
+        backOn = want;
     }
 
     @Override
