@@ -3,7 +3,8 @@
 import json, os, subprocess, sys, time, urllib.request, datetime, tempfile, re
 from playwright.sync_api import sync_playwright
 H = os.path.dirname(os.path.abspath(__file__)); PORT = 8766; U = f'http://localhost:{PORT}/'; SH = os.path.join(H, 'shots'); os.makedirs(SH, exist_ok=True)
-srv = subprocess.Popen(['node', os.path.join(H, 'server.mjs'), str(PORT)], stdout=subprocess.PIPE, text=True); srv.stdout.readline()
+import atexit
+srv = subprocess.Popen(['node', os.path.join(H, 'server.mjs'), str(PORT)], stdout=subprocess.PIPE, text=True); srv.stdout.readline(); atexit.register(srv.terminate)
 def sql(q, p=()):
     r = json.load(urllib.request.urlopen(urllib.request.Request(U + 'mock/sql', json.dumps({'q': q, 'p': list(p)}).encode(), {'content-type': 'application/json'})))
     if r.get('error'): raise Exception(r['error'])
@@ -75,23 +76,24 @@ with sync_playwright() as pw:
 
     print('Клиент: до одобрения никого не видно')
     cl = page(br); click(cl, 'gocat', 'clean'); click(cl, 'svi', 'clean_windows'); shot(cl, 'svc-sheet', False); cl.locator('.sheet [data-a=login]').click(); check('на входе видна выбранная услуга', 'Мытьё окон' in cl.inner_text('.wnt')); shot(cl, 'login'); login(cl, 'alisher.client@gmail.com'); signup(cl, 'Алишер Рахимов', '918 11 22 33'); click(cl, 'register'); toast(cl, 'Добро пожаловать')
-    check('после входа открылась выбранная категория', 'Уборка' in cl.inner_text('h1')); check('непроверенных нет', cl.locator('.spc').count() == 0); click(cl, 'svi', 'clean_flat'); check('услуга открывается и после входа', 'пока нет' in cl.inner_text('.sheet')); click(cl, 'closex')
+    check('после входа открылась выбранная категория', 'Уборка' in cl.inner_text('h1')); check('непроверенных нет', cl.locator('.spc').count() == 0); click(cl, 'svi', 'clean_flat'); check('услуга открывается и после входа', 'набираем' in cl.inner_text('.sheet')); check('WhatsApp с названием услуги', 'wa.me/' in cl.locator('.sheet .nb a').get_attribute('href') and '%D0%A3%D0%B1%D0%BE%D1%80%D0%BA%D0%B0' in cl.locator('.sheet .nb a').get_attribute('href'))
+    shot(cl, 'wait-sheet', False); cl.locator('.sheet [data-a=wt]').click(); toast(cl, 'Мы сообщим вам'); w = sql('select doc from public.osh_wait')[0]['doc']; check('лист ожидания записан', (w['cat'], w['svc']) == ('clean', 'clean_flat'), w); check('видно, что вы в списке', cl.locator('.nbk').count() == 1); shot(cl, 'wait')
 
     print('Админ')
     ad = page(br); click(ad, 'login'); login(ad, 'boss.admin@gmail.com'); signup(ad, 'Мирзо', '900 00 00 01'); click(ad, 'register'); toast(ad, 'Добро пожаловать')
     sql("update public.osh_accounts set adm=true, doc=doc||'{\"adm\":true}' where doc->>'name'='Мирзо'"); ad.reload(); ad.wait_for_timeout(1500); ad.evaluate("document.getElementById('splash')?.remove()"); ad.set_viewport_size({'width': 1200, 'height': 900})
-    ad.evaluate("location.hash='admin'"); ad.wait_for_timeout(500); check('ждут проверки четверо', '(4)' in ad.inner_text('#app')); shot(ad, 'adm-ov')
+    ad.evaluate("location.hash='admin'"); ad.wait_for_timeout(500); check('ждут проверки четверо', '(4)' in ad.inner_text('#app')); shot(ad, 'adm-ov'); check('админ видит, кто ждёт', 'Алишер Рахимов' in ad.inner_text('#app') and 'Ждут специалиста (1)' in ad.inner_text('#app'))
     click(ad, 'atab', 'ch'); A(ad, 'adok').click(); check('без принятых документов предупреждает', ad.locator('[data-a=adok2]').count() == 1); click(ad, 'closex')
     A(ad, 'fopen').click(); ad.wait_for_selector('.sheet a[download]'); check('документ открывается у админа', True); click(ad, 'closex')
     for i in range(4): A(ad, 'dcok').click(); ad.wait_for_timeout(500)
     for i in range(4): A(ad, 'adok').click(); ad.wait_for_timeout(500)
-    check('все одобрены', sql("select count(*)::int n from public.osh_chefs where (doc->>'ver')::boolean")[0]['n'] == 4); shot(ad, 'adm-ch')
+    check('все одобрены', sql("select count(*)::int n from public.osh_chefs where (doc->>'ver')::boolean")[0]['n'] == 4); shot(ad, 'adm-ch'); check('ждущему отправлено один раз', sql('select doc from public.osh_wait')[0]['doc'].get('sent') == 1)
 
     print('Клиент: заказ в каждой категории')
     cl.wait_for_selector('.spc'); check('специалист появился без перезагрузки', cl.locator('.spc').count() == 1); shot(cl, 'cat-clean')
     click(cl, 'open'); shot(cl, 'spec-clean', False); check('HTML в описании не исполняется', cl.locator('.bio b').count() == 0); check('цены услуг', '4,5 TJS / м²' in cl.inner_text('.pls'))
     cl.locator('[data-a=book][data-svc=clean_flat]').click(); cl.fill('[data-b=qty]', '60'); check('поле площади держит фокус', cl.evaluate("document.activeElement.dataset.b") == 'qty'); check('итог 270', '270 TJS' in cl.inner_text('.sum'))
-    check('без адреса кнопка выключена', A(cl, 'send').is_disabled()); click(cl, 'bst', 'rooms:1'); click(cl, 'bset', 'freq:week'); cl.fill('[data-a=ba]', 'Рудаки 10'); cl.fill('[data-a=bn]', 'Есть кошка'); shot(cl, 'book-clean', False); check('форма без горизонтальной прокрутки', not overflow(cl))
+    check('без адреса кнопка выключена', A(cl, 'send').is_disabled()); click(cl, 'bst', 'rooms:1'); click(cl, 'bset', 'freq:week'); cl.fill('[data-a=bd]', (datetime.date.fromisoformat(today()) + datetime.timedelta(1)).isoformat()); cl.wait_for_timeout(150); cl.fill('[data-a=ba]', 'Рудаки 10'); cl.fill('[data-a=bn]', 'Есть кошка'); shot(cl, 'book-clean', False); check('форма без горизонтальной прокрутки', not overflow(cl))
     click(cl, 'send'); toast(cl, 'Заявка отправлена'); o = order(); check('уборка в базе', (o['work'], o['qty'], o['rooms'], o['freq'], o['svc'], o['st']) == (270, 60, 3, 'week', 'clean_flat', 0), o); clean = o['id']
     def go(cat):
         click(cl, 'tab', 'home'); click(cl, 'gocat', cat)

@@ -698,4 +698,19 @@ TJS в час|TJS дар як соат|TJS per hour
 ВОЙТИ И ВЫБРАТЬ СПЕЦИАЛИСТА|ВОРИД ШУДАН ВА ИНТИХОБИ МУТАХАССИС|SIGN IN AND CHOOSE A SPECIALIST
 Проверенных специалистов по этой услуге пока нет. Мы добавим их после проверки документов.|Барои ин хизмат ҳоло мутахассиси санҷидашуда нест. Пас аз санҷиши ҳуҷҷатҳо илова мекунем.|There are no verified specialists for this service yet. We will add them after checking their documents.
 Отметить выполненным можно в день заказа|Иҷрошударо дар рӯзи фармоиш қайд кардан мумкин аст|You can mark it done on the day of the order
-Чат закрыт: заказ завершён|Чат баста шуд: фармоиш анҷом ёфт|The chat is closed: the order is finished`;
+Чат закрыт: заказ завершён|Чат баста шуд: фармоиш анҷом ёфт|The chat is closed: the order is finished
+Отменить|Бекор кардан|Cancel
+Цену, отзывы и свободное время вы видите до заказа|Нарх, шарҳҳо ва вақти холиро пеш аз фармоиш мебинед|You see the price, reviews and free time before ordering
+Повар, уборка, гид или переводчик. Документы каждого специалиста мы проверяем сами.|Ошпаз, тозакунӣ, роҳбалад ё тарҷумон. Ҳуҷҷатҳои ҳар мутахассисро худамон месанҷем.|Chef, cleaning, guide or translator. We check every specialist's documents ourselves.
+Есть вопрос?|Савол доред?|Any questions?
+Напишите нам, отвечает живой человек.|Ба мо нависед, одами зинда ҷавоб медиҳад.|Write to us, a real person answers.
+Помощь|Кӯмак|Help
+Сейчас набираем специалистов|Ҳоло мутахассисонро ҷамъ мекунем|We are gathering specialists now
+Напишите, что нужно и когда. Мы подберём человека и ответим вам лично.|Нависед, ки чӣ ва кай лозим аст. Мо шахсро меёбем ва худамон ҷавоб медиҳем.|Tell us what you need and when. We will look for a person and reply to you personally.
+НАПИСАТЬ В WHATSAPP|ДАР WHATSAPP НАВИШТАН|WRITE ON WHATSAPP
+Сообщить, когда появится|Вақте пайдо шавад, хабар диҳед|Tell me when one appears
+Сообщим, как только появится специалист|Ҳамин ки мутахассис пайдо шавад, хабар медиҳем|We will tell you as soon as a specialist appears
+Готово. Мы сообщим вам|Тайёр. Мо ба шумо хабар медиҳем|Done. We will let you know
+Что входит|Чӣ дохил мешавад|What is included
+Ждут специалиста|Мутахассисро интизоранд|Waiting for a specialist
+Пока никто не ждёт.|Ҳоло касе интизор нест.|Nobody is waiting yet.`;

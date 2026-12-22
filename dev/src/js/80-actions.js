@@ -5,7 +5,7 @@ function upd(id,fn){const o=D.orders[id];if(!o)return;fn(o);put('orders',id,o);r
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,id=el.dataset.id;
  if(a==='close'){if(e.target===el)$('#ov').innerHTML='';return}if(a==='closex'){$('#ov').innerHTML='';return}
  if(a==='bd'||a==='bt'||a==='bn')return;
- if(FACT.includes(a)){fileAct(a,id);return}if(CACT.includes(a)){catAct(a,id);return}
+ if(FACT.includes(a)){fileAct(a,id);return}if(CACT.includes(a)){catAct(a,id);return}if(a==='wt'||a==='wtx'){waitAct(a,id,el);return}
  if(a==='gocat'){F=Object.assign(F0(),{cat:id});try{history.pushState({cat:id},'')}catch(x){}render();scrollTo(0,0)}
  else if(a==='cback'){if(history.state&&history.state.cat)history.back();else{F=F0();render();scrollTo(0,0)}}
  else if(a==='login'||a==='join'){A={step:1,err:'',open:1,want:id||'',wsv:el.dataset.svc||'',join:a==='join'};$('#ov').innerHTML='';render();scrollTo(0,0)}

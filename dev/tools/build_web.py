@@ -36,7 +36,7 @@ rep('<title>oshpaz.tj — услуги проверенных специалис
     '<meta property="og:type" content="website"><meta property="og:site_name" content="oshpaz.tj">'
     '<meta property="og:title" content="oshpaz.tj — услуги проверенных специалистов в Таджикистане">'
     '<meta property="og:description" content="Повар на дом, уборка, гид и переводчик: выберите специалиста и удобное время.">'
-    '<meta property="og:url" content="https://oshpaz.pages.dev/"><meta property="og:image" content="https://oshpaz.pages.dev/icons/feature-graphic-1024x500.png">'
+    '<meta property="og:url" content="https://oshpaz.pages.dev/"><meta property="og:image" content="https://oshpaz.pages.dev/img/og.jpg">'
     '<meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image">'
     '<title>oshpaz.tj — услуги проверенных специалистов в Таджикистане</title>'
     '<script src="config.js"></script><script src="vendor/supabase.js"></script>')
@@ -140,16 +140,6 @@ rep("const PHOTO=(document.querySelector('#splash img')||{}).src||'';", "const P
 rep("'.phb{background:url('+PHOTO+') 50% 53%/100% auto no-repeat}'", "'.phb{background:#efe3cf url('+PHOTO+') 50% 46%/cover no-repeat}'")
 s = s.replace('<head>', '<head><link rel="preload" as="image" href="splash.jpg">', 1)
 
-# 3) app background picture (user's painting) under a soft veil, so text stays readable in light and dark themes
-from PIL import Image as _Im2
-_bg = _Im2.open(os.path.join(ASSETS, 'app-bg-src.jpg')).convert('RGB'); _bg.thumbnail((720, 960), _Im2.LANCZOS)
-_bg.save(os.path.join(OUT, 'bg.jpg'), 'JPEG', quality=58, optimize=True, progressive=True)
-_BODY = "body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 'DM Sans',system-ui,sans-serif}"
-rep(_BODY, _BODY +
-    ":root{--vl:252,249,240;--vo:.8}@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){--vl:28,20,17;--vo:.86}}:root[data-theme=\"dark\"]{--vl:28,20,17;--vo:.86}"
-    "body::before{content:\"\";position:fixed;inset:0;z-index:-1;pointer-events:none;"
-    "background:linear-gradient(rgba(var(--vl),var(--vo)),rgba(var(--vl),var(--vo))),url(bg.jpg) center/cover no-repeat}")
-
 # ---------- phone codes arrive in Telegram (Telegram Gateway), not by SMS ----------
 rep("Код из SMS|Рамз аз SMS|Code from SMS", "Код из Telegram|Рамз аз Telegram|Code from Telegram")
 rep(":'Код из SMS'}</div>", ":'Код из Telegram'}</div>")
@@ -162,7 +152,7 @@ LAYER = r"""
 /* ===== hosted mode: Supabase (phone SMS, Google, shared database) ===== */
 const SB=SBM?window.supabase.createClient(OSH_SB.url,OSH_SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}}):null;
 function mkDB(){
- const T={accounts:'osh_accounts',chefs:'osh_chefs',orders:'osh_orders',msgs:'osh_msgs',dph:'osh_dph',busy:'osh_busy',cats:'osh_cats',svcs:'osh_svcs',rvw:'osh_reviews',docs:'osh_docs',files:'osh_files',addr:'osh_addr'},cache={},cbs={};
+ const T={accounts:'osh_accounts',chefs:'osh_chefs',orders:'osh_orders',msgs:'osh_msgs',dph:'osh_dph',busy:'osh_busy',cats:'osh_cats',svcs:'osh_svcs',rvw:'osh_reviews',docs:'osh_docs',files:'osh_files',addr:'osh_addr',wait:'osh_wait'},cache={},cbs={};
  Object.keys(T).forEach(c=>cache[c]={});
  const sel=c=>c==='busy'?'order_id,chef_id,d1,d2,s,e':'id,doc',dd=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
  const conv=(c,r)=>c==='busy'?[r.order_id,{id:r.order_id,cid:r.chef_id,date:r.d1,days:dd(r.d1,r.d2)+1,time:r.s+':00',hrs:r.e-r.s,st:0}]:[r.id,r.doc];
@@ -196,7 +186,7 @@ function mkDB(){
  };
  return api}
 function snap(c,s){const m={},old=D[c];s.docs.forEach(d=>m[d.id]=d.data());D[c]=m;persist();attachPh();if(NT[c])notify(c,old,m);NT[c]=1;if(c==='msgs'&&$('#msgs'))chat(CH.oid);later()}
-async function startData(){if(DB)return;const d=mkDB();await d.loadAll();DB=d;['cats','svcs','accounts','chefs','orders','msgs','busy','dph','rvw','docs','files','addr'].forEach(c=>DB.collection(c).onSnapshot(s=>snap(c,s)));DB.subscribe()}
+async function startData(){if(DB)return;const d=mkDB();await d.loadAll();DB=d;['cats','svcs','accounts','chefs','orders','msgs','busy','dph','rvw','docs','files','addr','wait'].forEach(c=>DB.collection(c).onSnapshot(s=>snap(c,s)));DB.subscribe()}
 function resetLocal(){if(DB){DB.close();DB=null}D={...EMPTY(),cats:D.cats,svcs:D.svcs};SBID=null;ses=null;NT={};A={step:1,err:''};SF=null;F=F0();tab='';CH={};ready=true;$('#ov').innerHTML='';render()}
 async function sbAfter(){if(sbBusy||SBID)return;sbBusy=true;
  try{const{data:{session}}=await SB.auth.getSession();if(!session){ready=true;render();return}
@@ -270,7 +260,7 @@ if(SBM)FILEAPI={
  async up(b,folder,blob,ext){const p=folder+'/'+crypto.randomUUID()+'.'+ext,{error}=await SB.storage.from(b).upload(p,blob,{upsert:false,contentType:{jpg:'image/jpeg',png:'image/png',webp:'image/webp',pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}[ext]});if(error)throw error;return p},
  async get(b,p){const{data,error}=await SB.storage.from(b).download(p);if(error)throw error;return data},
  async rm(b,L){if(!L.length)return;const{error}=await SB.storage.from(b).remove(L);if(error)throw error}};
-async function guestCat(){const[a,b]=await Promise.all([SB.from('osh_cats').select('id,doc'),SB.from('osh_svcs').select('id,doc')]);if(a.error||b.error||DB)return;D.cats=Object.fromEntries(a.data.map(r=>[r.id,r.doc]));D.svcs=Object.fromEntries(b.data.map(r=>[r.id,r.doc]));if(ready&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
+async function guestCat(){const[a,b,n]=await Promise.all([SB.from('osh_cats').select('id,doc'),SB.from('osh_svcs').select('id,doc'),SB.rpc('osh_counts')]);if(a.error||b.error||DB)return;CNT=n.error?null:n.data;D.cats=Object.fromEntries(a.data.map(r=>[r.id,r.doc]));D.svcs=Object.fromEntries(b.data.map(r=>[r.id,r.doc]));if(ready&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
 
 /* ===== push client: subscription is stored on the server; the public key comes from the database ===== */
 if(SBM)PUSHAPI=(()=>{
@@ -305,7 +295,7 @@ for _m in re.finditer(r'<script>(.*?)</script>', s, re.S):
     _hs.append("'sha256-" + base64.b64encode(hashlib.sha256(_m.group(1).encode('utf8')).digest()).decode() + "'")
 SBH = 'wdojgpjfxxbropuilnwj.supabase.co'
 CSP = ("default-src 'self'; script-src 'self' https://challenges.cloudflare.com " + ' '.join(_hs) + "; script-src-attr 'none'; "
-       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+       "style-src 'self' 'unsafe-inline' ; font-src 'self'; "
        "img-src 'self' data: blob: https://images.unsplash.com; "
        "connect-src 'self' https://" + SBH + " wss://" + SBH + " https://images.unsplash.com https://challenges.cloudflare.com; "
        "object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests")

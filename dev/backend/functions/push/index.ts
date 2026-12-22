@@ -18,6 +18,7 @@ const T: Record<string, Record<L, [string, string]>> = {
   declined: { ru: ["Специалист отклонил заявку", "Выберите другого специалиста"], tg: ["Мутахассис дархостро рад кард", "Мутахассиси дигарро интихоб кунед"], en: ["The specialist declined your request", "Choose another specialist"] },
   done: { ru: ["Заказ выполнен", "Оставьте отзыв о специалисте"], tg: ["Фармоиш иҷро шуд", "Дар бораи мутахассис шарҳ гузоред"], en: ["Order completed", "Leave a review"] },
   cancelled: { ru: ["Клиент отменил заказ", "{a}"], tg: ["Мизоҷ фармоишро бекор кард", "{a}"], en: ["The client cancelled the order", "{a}"] },
+  avail: { ru: ["Специалист уже на Oshpaz", "Откройте приложение и выберите время"], tg: ["Мутахассис аллакай дар Oshpaz", "Барномаро кушоед ва вақтро интихоб кунед"], en: ["A specialist is now on Oshpaz", "Open the app and choose a time"] },
   msg: { ru: ["Новое сообщение", "Откройте чат по заказу"], tg: ["Паёми нав", "Чати фармоишро кушоед"], en: ["New message", "Open the order chat"] },
 };
 

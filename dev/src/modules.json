@@ -25,6 +25,7 @@
   "js/42-time-feed.js",
   "js/43-chat-sched.js",
   "js/44-reviews.js",
+  "js/44-waitlist.js",
   "js/45-legal-account.js",
   "js/46-specialist-form.js",
   "js/47-files.js",

@@ -5,7 +5,7 @@ const PHOTO=(document.querySelector('#splash img')||{}).src||'';
 const SP=['Национальная кухня','Гриль','Выпечка','Европейская','Еда на неделю'];
 const DISTR=['Исмоили Сомони','Сино','Фирдавси','Шохмансур'];
 const BG=['#ffd9bf','#f9d0d6','#ffe0b8','#fbd9cc','#fde1c4','#f7cdd4'];
-const COL=['accounts','chefs','orders','msgs','dph','busy','cats','svcs','rvw','docs','files','addr'];
+const COL=['accounts','chefs','orders','msgs','dph','busy','cats','svcs','rvw','docs','files','addr','wait'];
 const EMPTY=()=>Object.fromEntries(COL.map(c=>[c,{}]));
 let D=EMPTY(),PD='',NT={},DB=null,ready=false,isAdmin=false,ADM=location.hash==='#admin',admTab='ov',admCf='all',admOs='all',adminChecked=false,CH={},ses=null,tab='',A={step:1,err:''},B={},selDay='',F0=()=>({q:'',sp:'',svc:'',sort:'r',fav:0,d:'',city:'',lng:'',cat:''}),F=F0(),SF=null,AC='',ACS='',R={};
 try{const x=JSON.parse(localStorage.getItem('pc2')||'null');if(x)D=Object.assign(D,x.D||{});ses=localStorage.getItem('pc2s')}catch(e){}
@@ -13,7 +13,9 @@ const $=s=>document.querySelector(s),nf=n=>{const[a,b]=String(Math.round(n*100)/
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hs=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0),pc=c=>'p'+(hs(c.id)%4+1),bgc=c=>BG[hs(c.id)%6];
 const rec=p=>p<=2?2:p<=4?3:p<=8?4:p<=12?5:6;
-const iso=d=>d.toISOString().slice(0,10),today=iso(new Date(Date.now()-new Date().getTimezoneOffset()*6e4));
+const iso=d=>d.toISOString().slice(0,10),tjNow=()=>new Date(Date.now()+18e6),hourNow=()=>tjNow().getUTCHours();
+/* "today" is the day in Tajikistan (UTC+5), whatever the phone says, and it moves on while the app stays open */
+let today=iso(tjNow());const dayTick=()=>{const d=iso(tjNow());if(d!==today){today=d;later()}};setInterval(dayTick,3e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayTick()});
 const addD=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return iso(d)};
 let LANG='ru';try{LANG=localStorage.getItem('pc2l')||'ru'}catch(e){}
 const TGM=['январ','феврал','март','апрел','май','июн','июл','август','сентябр','октябр','ноябр','декабр'],TGW=['Яш','Дш','Сш','Чш','Пш','Ҷм','Шн'];

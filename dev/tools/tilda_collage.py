@@ -571,5 +571,6 @@ ABOUT_HEAD = ('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta 
     '<meta property="og:image" content="https://oshpaz.pages.dev/icons/feature-graphic-1024x500.png">'
     '<style>html,body{margin:0;background:#4a0d18}</style></head><body>')
 ROOT = os.path.join(OUT, '..')
-open(os.path.join(ROOT, 'about.html'), 'w').write(ABOUT_HEAD + HTML.replace('?source=tilda', '?source=about') + '</body></html>')
+# /about is no longer made here, see tools/build_about.py
+# open(os.path.join(ROOT, 'about.html'), 'w').write(ABOUT_HEAD + HTML.replace('?source=tilda', '?source=about') + '</body></html>')
 print(len(HTML))
