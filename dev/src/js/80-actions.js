@@ -8,7 +8,9 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  if(FACT.includes(a)){fileAct(a,id);return}if(CACT.includes(a)){catAct(a,id);return}
  if(a==='gocat'){F=Object.assign(F0(),{cat:id});try{history.pushState({cat:id},'')}catch(x){}render();scrollTo(0,0)}
  else if(a==='cback'){if(history.state&&history.state.cat)history.back();else{F=F0();render();scrollTo(0,0)}}
- else if(a==='login'||a==='join'){A={step:1,err:'',open:1,want:id||'',join:a==='join'};render();scrollTo(0,0)}
+ else if(a==='login'||a==='join'){A={step:1,err:'',open:1,want:id||'',wsv:el.dataset.svc||'',join:a==='join'};$('#ov').innerHTML='';render();scrollTo(0,0)}
+ else if(a==='svi'){svSheet(id)}
+ else if(a==='svgo'){F.svc=id;F.fav=0;$('#ov').innerHTML='';render()}
  else if(a==='ahome'){A={step:1,err:''};render();scrollTo(0,0)}
  else if(a==='sfc'){const o=SF;SF=sfNew(id);if(o){SF.bio=o.bio;SF.city=o.city;SF.areas=o.areas;SF.langs=o.langs;SF.y=o.y}SF.dirty=1;render()}
  else if(a==='sfs'){SF.sv[id]?delete SF.sv[id]:SF.sv[id]=1;SF.dirty=1;render();const i=$(`[data-sfp="${id}"]`);if(i)i.focus()}
@@ -20,7 +22,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  else if(a==='bswap'){const x=B.lf;B.lf=B.lt;B.lt=x;bookView()}
  else if(a==='amode'){A={...A,step:1,err:'',mode:id};render()}
  else if(a==='sendcode'){const gm=A.mode==='gm',code=String(1000+Math.floor(Math.random()*9000));if(gm){const g=normG(val('gm'));if(!g){A.err='Введите адрес Gmail, например name@gmail.com';render();return}A={...A,step:2,mode:'gm',phone:g.id,email:g.email,code,err:''}}else{const p=norm(val('ph'));if(!p){A.err='Введите 9 цифр номера после +992';render();return}A={...A,step:2,mode:'ph',phone:p,code,err:''}}render()}
- else if(a==='back'){A={step:1,err:'',open:1,mode:A.mode,want:A.want,join:A.join};render()}
+ else if(a==='back'){A={step:1,err:'',open:1,mode:A.mode,want:A.want,wsv:A.wsv,join:A.join};render()}
  else if(a==='verify'){if(val('cd')!==A.code){A.err='Неверный код';render();return}if(D.accounts[A.phone]&&D.accounts[A.phone].ban){A.err='Аккаунт заблокирован';render();return}if(D.accounts[A.phone]){ses=A.phone;try{localStorage.setItem('pc2s',ses)}catch(x){}A={step:1,err:''};wantGo();render()}else{A.step=3;A.err='';A.role=A.join?'chef':'client';if(A.join)SF=sfNew(A.want||'');render()}}
  else if(a==='role'){A.role=id;A.err='';if(id==='chef'&&!SF)SF=sfNew('');render()}
  else if(a==='register'){if(A.busy)return;const name=(A.name||'').trim(),gm=A.mode==='gm',fail=m=>{A.err=m;A.busy=0;render()};
@@ -73,5 +75,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mt'){
 /* the phone's Back button returns from a category to the home page */
 addEventListener('popstate',e=>{if(ADM)return;const c=(e.state&&e.state.cat)||'';if(c!==F.cat){F=Object.assign(F0(),{cat:c});if(ses&&me()&&me().role==='client'&&c)tab='home';$('#ov').innerHTML='';render()}});
 /* after sign-in the client lands in the category that was chosen before it */
-function wantGo(){const w=A.want;A={step:1,err:''};SF=null;tab='';F=w&&catG(w)?Object.assign(F0(),{cat:w}):F0()}
+function wantGo(){const w=A.want,v=A.wsv;A={step:1,err:''};SF=null;tab='';F=w&&catG(w)?Object.assign(F0(),{cat:w,svc:v&&Object.values(D.chefs).some(c=>c.ver!==false&&(c.svcs||[]).includes(v))?v:''}):F0()}
 {const w=new URLSearchParams(location.search).get('cat');if(w&&/^[a-z][a-z0-9_]{1,30}$/.test(w))F.cat=w}

@@ -679,4 +679,21 @@ TJS в час|TJS дар як соат|TJS per hour
 вам, после комиссии|ба шумо, пас аз комиссия|for you, after commission
 Удалённый пользователь|Корбари нестшуда|Deleted user
 Удалённый специалист|Мутахассиси нестшуда|Deleted specialist
-Бронь|Банд шуд|Booked`;
+Бронь|Банд шуд|Booked
+Дни и часы работы|Рӯзҳо ва соатҳои кор|Days and working hours
+Число людей и блюда|Шумораи одамон ва таомҳо|Number of people and dishes
+Адрес и район|Суроға ва ноҳия|Address and district
+Как часто нужна уборка|Тозакунӣ чанд вақт як бор лозим|How often you need cleaning
+Дата и время|Сана ва вақт|Date and time
+Дни и часы экскурсии|Рӯзҳо ва соатҳои сайр|Tour days and hours
+Размер группы и язык|Андозаи гурӯҳ ва забон|Group size and language
+Личная встреча или онлайн|Вохӯрии шахсӣ ё онлайн|In person or online
+Цена за час|Нарх барои як соат|Price per hour
+Цена за м²|Нарх барои як м²|Price per m²
+Цена за окно|Нарх барои як тиреза|Price per window
+Цена за страницу|Нарх барои як саҳифа|Price per page
+Её назначает специалист.|Онро мутахассис муайян мекунад.|The specialist sets it.
+В заказе вы укажете|Дар фармоиш шумо менависед|In the order you will give
+ПОКАЗАТЬ СПЕЦИАЛИСТОВ|НИШОН ДОДАНИ МУТАХАССИСОН|SHOW SPECIALISTS
+ВОЙТИ И ВЫБРАТЬ СПЕЦИАЛИСТА|ВОРИД ШУДАН ВА ИНТИХОБИ МУТАХАССИС|SIGN IN AND CHOOSE A SPECIALIST
+Проверенных специалистов по этой услуге пока нет. Мы добавим их после проверки документов.|Барои ин хизмат ҳоло мутахассиси санҷидашуда нест. Пас аз санҷиши ҳуҷҷатҳо илова мекунем.|There are no verified specialists for this service yet. We will add them after checking their documents.`;

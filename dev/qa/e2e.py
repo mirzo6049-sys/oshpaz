@@ -43,7 +43,9 @@ with sync_playwright() as pw:
     g = page(br)
     check('четыре категории', g.locator('.ct').count() == 4); check('заголовок', 'Какая услуга вам нужна?' in g.inner_text('h1'))
     for c in ('chef', 'clean', 'guide', 'trans'):
-        click(g, 'gocat', c); n = g.locator('.sv1').count(); check(f'услуги {c} видны', n >= 5, n); g.go_back(); g.wait_for_timeout(150); check('кнопка «Назад» возвращает на главную', g.locator('.ct').count() == 4)
+        click(g, 'gocat', c); n = g.locator('.sv1').count(); check(f'услуги {c} видны', n >= 5, n); 
+        for i in range(n): g.locator('.sv1').nth(i).click(); g.wait_for_selector('.svq li'); click(g, 'closex')
+        check(f'каждая услуга {c} открывается по нажатию', True); g.go_back(); g.wait_for_timeout(150); check('кнопка «Назад» возвращает на главную', g.locator('.ct').count() == 4)
     click(g, 'gocat', 'clean'); shot(g, 'guest-cat'); g.go_back()
 
     print('Специалисты: регистрация во всех четырёх категориях')
@@ -70,8 +72,8 @@ with sync_playwright() as pw:
         shot(p, f'prof-{c}')
 
     print('Клиент: до одобрения никого не видно')
-    cl = page(br); click(cl, 'gocat', 'clean'); click(cl, 'login', 'clean'); shot(cl, 'login'); login(cl, 'alisher.client@gmail.com'); signup(cl, 'Алишер Рахимов', '918 11 22 33'); click(cl, 'register'); toast(cl, 'Добро пожаловать')
-    check('после входа открылась выбранная категория', 'Уборка' in cl.inner_text('h1')); check('непроверенных нет', cl.locator('.spc').count() == 0)
+    cl = page(br); click(cl, 'gocat', 'clean'); click(cl, 'svi', 'clean_windows'); shot(cl, 'svc-sheet', False); cl.locator('.sheet [data-a=login]').click(); check('на входе видна выбранная услуга', 'Мытьё окон' in cl.inner_text('.wnt')); shot(cl, 'login'); login(cl, 'alisher.client@gmail.com'); signup(cl, 'Алишер Рахимов', '918 11 22 33'); click(cl, 'register'); toast(cl, 'Добро пожаловать')
+    check('после входа открылась выбранная категория', 'Уборка' in cl.inner_text('h1')); check('непроверенных нет', cl.locator('.spc').count() == 0); click(cl, 'svi', 'clean_flat'); check('услуга открывается и после входа', 'пока нет' in cl.inner_text('.sheet')); click(cl, 'closex')
 
     print('Админ')
     ad = page(br); click(ad, 'login'); login(ad, 'boss.admin@gmail.com'); signup(ad, 'Мирзо', '900 00 00 01'); click(ad, 'register'); toast(ad, 'Добро пожаловать')
