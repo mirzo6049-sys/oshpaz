@@ -1,0 +1,101 @@
+// node sql.test.mjs — server rules for all four categories, roles and attacks
+import { makeDb } from './db.mjs';
+const { db, as, user } = await makeDb();
+let ok = 0, bad = 0;
+const t = async (name, fn) => { try { await fn(); ok++; console.log('  ok   ' + name) } catch (e) { bad++; console.log('  FAIL ' + name + ' :: ' + e.message) } };
+const eq = (a, b, m = '') => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${m} got ${JSON.stringify(a)}, expected ${JSON.stringify(b)}`) };
+const no = async (code, p) => { try { await p } catch (e) { if (code && !e.message.includes(code)) throw new Error(`refused with "${e.message}", expected "${code}"`); return } throw new Error('was allowed') };
+const reg = async (mail, role, name) => { const u = await user(mail); await as(u, 'select public.osh_register($1,$2)', [role, { name, tel: '992900000001' }]); return { u, id: (await as(u, 'select public.osh_my_id() id'))[0].id } };
+const D = n => new Date(Date.now() + 5 * 36e5 + n * 864e5).toISOString().slice(0, 10);
+const chefIns = (p, doc) => as(p.u, 'insert into public.osh_chefs(id,doc) values ($1,$2)', [p.id, doc]);
+let n = 0; const order = async (p, doc, id = 'ord_' + (++n)) => { await as(p.u, 'insert into public.osh_orders(id,doc) values ($1,$2)', [id, doc]); return (await db.query('select doc from public.osh_orders where id=$1', [id])).rows[0].doc };
+const setDoc = (p, tb, id, ch) => as(p.u, `update public.${tb} set doc = doc || $2::jsonb where id=$1 returning id`, [id, ch]);
+const verify = id => setDoc(adm, 'osh_chefs', id, { ver: true });
+
+const adm = await reg('adminadmin@gmail.com', 'client', 'Админ'); await db.query('update public.osh_accounts set adm=true where id=$1', [adm.id]);
+const cl = await reg('clientone@gmail.com', 'client', 'Алишер Рахимов'), cl2 = await reg('clienttwo@gmail.com', 'client', 'Мадина');
+const S = {}; for (const k of ['chef', 'clean', 'guide', 'trans']) S[k] = await reg(k + 'spec1@gmail.com', 'chef', 'Спец ' + k);
+const base = { city: 'Душанбе', areas: ['Сино'], y: 5, bio: 'Опыт' };
+
+console.log('Каталог');
+await t('4 категории и 23 услуги видны без входа', async () => { eq((await as(null, 'select id from public.osh_cats')).length, 4); eq((await as(null, 'select id from public.osh_svcs')).length, 23) });
+await t('клиент не может менять категории', () => no('', as(cl.u, "insert into public.osh_cats(id,doc) values ('hack','{\"ru\":\"x\"}')")));
+await t('клиент не меняет комиссию', async () => eq((await setDoc(cl, 'osh_cats', 'clean', { fee: 0 })).length, 0));
+await t('админ добавляет категорию и услугу', async () => { await as(adm.u, "insert into public.osh_cats(id,doc) values ('nanny', $1)", [{ ru: 'Няня<b>', kind: 'basic' }]); await as(adm.u, "insert into public.osh_svcs(id,doc) values ('nanny_day',$1)", [{ cat: 'nanny', ru: 'Няня на день', unit: 'hour' }]); const d = (await db.query("select doc from public.osh_cats where id='nanny'")).rows[0].doc; eq([d.ru, d.tg, d.on], ['Няняb', 'Няняb', 1]) });
+await t('категорию с услугами удалить нельзя, пустую можно', async () => { await no('in_use', as(adm.u, "delete from public.osh_cats where id='nanny'")); await as(adm.u, "delete from public.osh_svcs where id='nanny_day'"); await as(adm.u, "delete from public.osh_cats where id='nanny'") });
+await t('категорию «Повар» удалить нельзя', () => no('in_use', as(adm.u, "delete from public.osh_cats where id='chef'")));
+
+console.log('Специалисты');
+await t('старый формат анкеты повара принимается', () => chefIns(S.chef, { name: 'Повар Один', sp: 'Гриль', rate: 80, max: 10, y: 5, menu: ['Плов', 'Манты'], off: [], ver: true, r: 5 }));
+await t('повар не может сам стать проверенным или поставить рейтинг', async () => { const d = (await db.query('select doc from public.osh_chefs where id=$1', [S.chef.id])).rows[0].doc; eq([d.ver, d.r, d.cat, d.phone], [false, undefined, 'chef', undefined]); await setDoc(S.chef, 'osh_chefs', S.chef.id, { ver: true, r: 5, cat: 'guide' }); const e = (await db.query('select doc from public.osh_chefs where id=$1', [S.chef.id])).rows[0].doc; eq([e.ver, e.r, e.cat], [false, undefined, 'chef']) });
+await t('уборщик без цен отклонён', () => no('bad_prices', chefIns(S.clean, { ...base, name: 'Клин', cat: 'clean', svcs: ['clean_flat'], prices: {} })));
+await t('уборщик: цены по услугам, чужая услуга отброшена', async () => { await chefIns(S.clean, { ...base, name: 'Клин Сервис', cat: 'clean', svcs: ['clean_flat', 'clean_windows', 'guide_tj'], prices: { clean_flat: 4, clean_windows: 25, guide_tj: 1 } }); const d = (await db.query('select doc from public.osh_chefs where id=$1', [S.clean.id])).rows[0].doc; eq([d.svcs, d.rate], [['clean_flat', 'clean_windows'], 4]) });
+await t('гид регистрируется', () => chefIns(S.guide, { ...base, name: 'Гид', cat: 'guide', svcs: ['guide_dushanbe', 'guide_mountain'], prices: { guide_dushanbe: 100, guide_mountain: 150 }, langs: ['ru', 'en'], max: 8 }));
+await t('переводчик с одним языком отклонён', () => no('bad_langs', chefIns(S.trans, { ...base, name: 'Пер', cat: 'trans', svcs: ['trans_oral'], prices: { trans_oral: 120 }, langs: ['ru'] })));
+await t('переводчик регистрируется', () => chefIns(S.trans, { ...base, name: 'Переводчик', cat: 'trans', svcs: ['trans_oral', 'trans_docs'], prices: { trans_oral: 120, trans_docs: 60 }, langs: ['ru', 'en', 'tg'] }));
+await t('XSS в аватаре отклонён', () => no('bad_photo', setDoc(S.guide, 'osh_chefs', S.guide.id, { avatar: 'x" onerror="alert(1)' })));
+await t('HTML в районах вычищен', async () => { await setDoc(S.guide, 'osh_chefs', S.guide.id, { areas: ['"><img src=x>'] }); eq((await db.query('select doc from public.osh_chefs where id=$1', [S.guide.id])).rows[0].doc.areas, ['img src=x']) });
+await t('непроверенного специалиста клиент не видит', async () => eq((await as(cl.u, 'select id from public.osh_chefs')).length, 0));
+await t('чужую анкету изменить нельзя', async () => eq((await setDoc(S.guide, 'osh_chefs', S.trans.id, { name: 'X' })).length, 0));
+const C0 = { cid: S.clean.id, svc: 'clean_flat', qty: 60, rooms: 3, freq: 'week', date: D(3), time: '10:00', di: 'Сино', addr: 'Рудаки 1' };
+await t('заказ у непроверенного отклонён', () => no('chef_unavailable', order(cl, C0)));
+for (const k in S) await verify(S[k].id);
+await t('после одобрения видны все четыре', async () => eq((await as(cl.u, 'select id from public.osh_chefs')).length, 4));
+
+console.log('Заказы');
+let oC, oG, oT, oD, oP;
+await t('повар: старый формат заказа, цена с сервера', async () => { oP = await order(cl, { cid: S.chef.id, days: 2, hrs: 3, ppl: 4, date: D(2), time: '18:00', di: 'Сино', addr: 'Дом', gr: 1, dishes: ['Плов'], work: 1, groc: 0, st: 3, paid: 1 }); eq([oP.work, oP.groc, oP.st, oP.paid, oP.cat, oP.fee], [480, 360, 0, undefined, 'chef', 12]) });
+await t('уборка: 60 м² × 4 = 240, 3 часа', async () => { oC = await order(cl, { ...C0, work: 1 }); eq([oC.work, oC.hrs, oC.days, oC.qty, oC.rooms, oC.freq, oC.sn.ru], [240, 3, 1, 60, 3, 'week', 'Уборка квартиры']) });
+await t('большая площадь делится на дни', async () => { const o = await order(cl2, { ...C0, qty: 500, date: D(10), time: '9:00' }); eq([o.days, o.hrs], [3, 8]) });
+await t('площадь 0 и отрицательная отклонены', async () => { await no('bad_qty', order(cl, { ...C0, qty: 0 })); await no('bad_qty', order(cl, { ...C0, qty: -5 })) });
+await t('услуга, которой у специалиста нет, отклонена', () => no('svc_off', order(cl, { ...C0, svc: 'clean_office' })));
+await t('занятое время отклонено', () => no('busy', order(cl2, { ...C0, time: '11:00' })));
+await t('без адреса отклонено', () => no('bad_addr', order(cl2, { ...C0, date: D(5), addr: ' ' })));
+await t('вне рабочих часов отклонено сервером', () => no('not_working', order(cl2, { ...C0, date: D(5), time: '21:00' })));
+await t('выходной отклонён сервером', async () => { await setDoc(S.clean, 'osh_chefs', S.clean.id, { off: [D(6)] }); await no('not_working', order(cl2, { ...C0, date: D(6) })) });
+await t('вчерашняя дата отклонена', () => no('past', order(cl2, { ...C0, date: D(-1) })));
+await t('гид: 150 × 6 ч × 2 дня = 1800, место встречи', async () => { oG = await order(cl, { cid: S.guide.id, svc: 'guide_mountain', hrs: 6, days: 2, ppl: 5, lng: 'en', date: D(4), time: '9:00', di: 'Душанбе', addr: 'Площадь Дусти' }); eq([oG.work, oG.lng, oG.ppl, oG.addr], [1800, 'en', 5, 'Площадь Дусти']) });
+await t('гид: больше людей, чем берёт, отклонено', () => no('bad_params', order(cl, { cid: S.guide.id, svc: 'guide_mountain', hrs: 2, ppl: 9, date: D(9), time: '9:00', addr: 'x' })));
+await t('переводчик онлайн: адрес не нужен', async () => { oT = await order(cl, { cid: S.trans.id, svc: 'trans_oral', hrs: 2, lf: 'ru', lt: 'en', fmt: 'online', date: D(3), time: '12:00' }); eq([oT.work, oT.fmt, oT.rem], [240, 'online', 1]) });
+await t('одинаковые языки и чужой язык отклонены', async () => { const x = { cid: S.trans.id, svc: 'trans_oral', hrs: 1, fmt: 'online', date: D(8), time: '12:00' }; await no('bad_langs', order(cl, { ...x, lf: 'ru', lt: 'ru' })); await no('bad_langs', order(cl, { ...x, lf: 'ru', lt: 'zh' })) });
+await t('документы: 7 стр. × 60 = 420, время не занимает', async () => { oD = await order(cl, { cid: S.trans.id, svc: 'trans_docs', qty: 7, lf: 'tg', lt: 'ru', date: D(3), time: '12:00' }); eq([oD.work, oD.fmt, oD.nos], [420, 'file', 1]); eq((await db.query('select 1 from public.osh_busy where order_id=$1', [oD.id])).rows.length, 0) });
+await t('специалист не может заказывать', () => no('', order(S.guide, C0)));
+await t('чужой заказ не виден', async () => eq((await as(cl2.u, 'select id from public.osh_orders where id=$1', [oG.id])).length, 0));
+await t('комиссия категории попадает в заказ', async () => { await setDoc(adm, 'osh_cats', 'clean', { fee: 20 }); eq((await order(cl2, { ...C0, date: D(20) })).fee, 20) });
+await t('выключенная категория не принимает заказы', async () => { await setDoc(adm, 'osh_cats', 'clean', { on: 0 }); await no('cat_off', order(cl2, { ...C0, date: D(13) })); await setDoc(adm, 'osh_cats', 'clean', { on: 1 }) });
+
+console.log('Обработка, чат, отзывы');
+await t('клиент не может принять заказ за специалиста', () => no('bad_transition', setDoc(cl, 'osh_orders', oC.id, { st: 1 })));
+await t('цену изменить нельзя', () => no('immutable', setDoc(cl, 'osh_orders', oC.id, { work: 1 })));
+await t('отметить «оплачено» нельзя', () => no('immutable', setDoc(cl, 'osh_orders', oC.id, { paid: 1 })));
+await t('принят → подтверждён → выполнен', async () => { await setDoc(S.clean, 'osh_orders', oC.id, { st: 1 }); await setDoc(cl, 'osh_orders', oC.id, { st: 2 }); await setDoc(S.clean, 'osh_orders', oC.id, { st: 3 }) });
+await t('чат только участникам', async () => { await as(cl.u, "insert into public.osh_msgs(id,doc) values ('msg_1',$1)", [{ oid: oG.id, t: 'Салом' }]); eq((await as(S.guide.u, 'select id from public.osh_msgs')).length, 1); eq((await as(cl2.u, 'select id from public.osh_msgs')).length, 0); await no('forbidden', as(cl2.u, "insert into public.osh_msgs(id,doc) values ('msg_2',$1)", [{ oid: oG.id, t: 'x' }])) });
+await t('отзыв до выполнения отклонён', () => no('bad_review', setDoc(cl, 'osh_orders', oG.id, { rv: 5 })));
+await t('отзыв виден всем клиентам, без фамилии и контактов', async () => { await setDoc(cl, 'osh_orders', oC.id, { rv: 5, rtxt: 'Чисто' }); const r = await as(cl2.u, 'select doc from public.osh_reviews'); eq([r.length, r[0].doc.cname, r[0].doc.rv, r[0].doc.cphone], [1, 'Алишер', 5, undefined]) });
+await t('отзыв нельзя подделать напрямую', () => no('', as(cl2.u, "insert into public.osh_reviews(id,cid,doc) values ('x','y','{}')")));
+await t('скрытый админом отзыв исчезает', async () => { await setDoc(adm, 'osh_orders', oC.id, { rvhide: true }); eq((await as(cl2.u, 'select id from public.osh_reviews')).length, 0) });
+
+console.log('Документы и файлы');
+const uid36 = '0a1b2c3d-0000-4000-8000-000000000001';
+await t('документ специалиста: статус ставит только админ', async () => { await as(S.guide.u, "insert into public.osh_docs(id,doc) values ('doc_1',$1)", [{ path: `${S.guide.id}/${uid36}.pdf`, k: 'id', name: 'паспорт.pdf', st: 1 }]); eq((await as(S.guide.u, 'select doc from public.osh_docs'))[0].doc.st, 0); eq((await setDoc(S.guide, 'osh_docs', 'doc_1', { st: 1 })).length, 0); await setDoc(adm, 'osh_docs', 'doc_1', { st: 1 }); eq((await as(S.guide.u, 'select doc from public.osh_docs'))[0].doc.st, 1) });
+await t('чужие документы не видны', async () => { eq((await as(cl.u, 'select id from public.osh_docs')).length, 0); eq((await as(S.trans.u, 'select id from public.osh_docs')).length, 0) });
+const up = (p, b, name) => as(p.u, 'insert into storage.objects(bucket_id,name,owner_id) values ($1,$2,$3)', [b, name, p.u]);
+await t('загрузка в свою папку да, в чужую нет', async () => { await up(S.guide, 'osh-docs', `${S.guide.id}/${uid36}.pdf`); await no('', up(S.trans, 'osh-docs', `${S.guide.id}/${uid36.replace('1', '2')}.pdf`)); await no('', up(cl, 'osh-docs', `${cl.id}/${uid36}.pdf`)) });
+await t('исполняемый файл и .html отклонены', async () => { await no('', up(S.guide, 'osh-docs', `${S.guide.id}/${uid36}.html`)); await no('', up(S.guide, 'osh-docs', `${S.guide.id}/evil.pdf`)) });
+await t('чужой документ не скачать, админ может', async () => { eq((await as(S.trans.u, 'select id from storage.objects')).length, 0); eq((await as(null, 'select id from storage.objects')).length, 0); eq((await as(adm.u, 'select id from storage.objects')).length, 1) });
+await t('файл к заказу: участник да, посторонний нет', async () => { const p = `${oD.id}/${uid36}.docx`; await up(cl, 'osh-files', p); await as(cl.u, "insert into public.osh_files(id,doc) values ('fil_1',$1)", [{ oid: oD.id, path: p, name: 'диплом.docx' }]); eq((await as(S.trans.u, 'select id from public.osh_files')).length, 1); eq((await as(cl2.u, 'select id from public.osh_files')).length, 0); await no('', up(cl2, 'osh-files', `${oD.id}/${uid36.replace('1', '3')}.pdf`)); eq((await as(cl2.u, 'select id from storage.objects')).length, 0) });
+
+console.log('Оплата и аккаунты');
+await t('с включённой оплатой: ждёт оплаты, комиссия категории, сервер подтверждает', async () => {
+  await as(adm.u, "select public.osh_admin_set_pay('test', null, null)"); const o = await order(cl2, { ...C0, date: D(15) }); eq(o.st, 10);
+  eq((await as(S.clean.u, 'select id from public.osh_orders where id=$1', [o.id])).length, 0, 'неоплаченный заказ у специалиста');
+  await db.query("select public.osh_pay_create($1,$2,'alif','sandbox','ref_1')", [o.id, cl2.u]); const p = (await db.query("select * from public.osh_payments where merchant_ref='ref_1'")).rows[0]; eq([+p.amount, +p.fee_pct, +p.fee_amount, +p.chef_amount], [240, 20, 48, 192]);
+  await no('', as(cl2.u, "select public.osh_pay_apply('ref_1','ok','t1',240,'TJS','x','{}')"));
+  await db.query("select public.osh_pay_apply('ref_1','ok','t1',1,'TJS','x','{}')"); eq((await db.query('select doc from public.osh_orders where id=$1', [o.id])).rows[0].doc.st, 10, 'сумма не совпала');
+  await db.query("select public.osh_pay_create($1,$2,'alif','sandbox','ref_2')", [o.id, cl2.u]); await db.query("select public.osh_pay_apply('ref_2','ok','t2',240,'TJS','x','{}')"); const z = (await db.query('select doc from public.osh_orders where id=$1', [o.id])).rows[0].doc; eq([z.st, z.paid], [0, 1]);
+  await setDoc(S.clean, 'osh_orders', o.id, { st: 9 }); eq((await db.query("select status from public.osh_payments where merchant_ref='ref_2'")).rows[0].status, 'refund_pending'); await as(adm.u, "select public.osh_admin_set_pay('off', null, null)") });
+await t('с активным заказом аккаунт не удалить', () => no('active_orders', as(cl.u, 'select public.osh_delete_account()')));
+await t('удаление чистит документы и анкету', async () => { await setDoc(cl, 'osh_orders', oG.id, { st: 8 }); await as(S.guide.u, 'select public.osh_delete_account()'); eq((await db.query('select 1 from public.osh_docs')).rows.length, 0); eq((await db.query('select 1 from public.osh_chefs where id=$1', [S.guide.id])).rows.length, 0) });
+await t('заблокированный аккаунт ничего не может', async () => { await as(adm.u, 'select public.osh_admin_account($1,true,null)', [cl2.id]); await no('', order(cl2, { ...C0, date: D(20) })) });
+await t('бан специалиста убирает его из каталога', async () => { await as(adm.u, 'select public.osh_admin_account($1,true,null)', [S.trans.id]); eq((await as(cl.u, 'select id from public.osh_chefs where id=$1', [S.trans.id])).length, 0) });
+console.log(`\n${ok} ok, ${bad} failed`); process.exit(bad ? 1 : 0);

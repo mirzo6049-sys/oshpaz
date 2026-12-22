@@ -14,9 +14,9 @@ const b64u = (u8: Uint8Array) => btoa(String.fromCharCode(...u8)).replace(/\+/g,
 type L = "ru" | "tg" | "en";
 const T: Record<string, Record<L, [string, string]>> = {
   new_order: { ru: ["Новая заявка", "{a}"], tg: ["Дархости нав", "{a}"], en: ["New request", "{a}"] },
-  accepted: { ru: ["Повар принял заявку", "Откройте заказ"], tg: ["Ошпаз дархостро қабул кард", "Фармоишро кушоед"], en: ["The chef accepted your request", "Open the order"] },
-  declined: { ru: ["Повар отклонил заявку", "Выберите другого повара"], tg: ["Ошпаз дархостро рад кард", "Ошпази дигарро интихоб кунед"], en: ["The chef declined your request", "Choose another chef"] },
-  done: { ru: ["Заказ выполнен", "Оставьте отзыв о поваре"], tg: ["Фармоиш иҷро шуд", "Дар бораи ошпаз шарҳ гузоред"], en: ["Order completed", "Leave a review"] },
+  accepted: { ru: ["Специалист принял заявку", "Откройте заказ"], tg: ["Мутахассис дархостро қабул кард", "Фармоишро кушоед"], en: ["The specialist accepted your request", "Open the order"] },
+  declined: { ru: ["Специалист отклонил заявку", "Выберите другого специалиста"], tg: ["Мутахассис дархостро рад кард", "Мутахассиси дигарро интихоб кунед"], en: ["The specialist declined your request", "Choose another specialist"] },
+  done: { ru: ["Заказ выполнен", "Оставьте отзыв о специалисте"], tg: ["Фармоиш иҷро шуд", "Дар бораи мутахассис шарҳ гузоред"], en: ["Order completed", "Leave a review"] },
   cancelled: { ru: ["Клиент отменил заказ", "{a}"], tg: ["Мизоҷ фармоишро бекор кард", "{a}"], en: ["The client cancelled the order", "{a}"] },
   msg: { ru: ["Новое сообщение", "Откройте чат по заказу"], tg: ["Паёми нав", "Чати фармоишро кушоед"], en: ["New message", "Open the order chat"] },
 };

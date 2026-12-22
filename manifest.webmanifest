@@ -1,17 +1,18 @@
 {
- "name": "oshpaz.tj — личный повар",
+ "name": "oshpaz.tj — услуги специалистов",
  "short_name": "oshpaz.tj",
- "description": "Личный повар на дом в Таджикистане",
+ "description": "Повар на дом, уборка, гид и переводчик в Таджикистане",
  "start_url": "./?source=pwa",
  "scope": "./",
  "display": "standalone",
- "orientation": "portrait",
+ "orientation": "any",
  "background_color": "#fcf9f0",
  "theme_color": "#fcf9f0",
  "lang": "ru",
  "categories": [
+  "lifestyle",
   "food",
-  "lifestyle"
+  "travel"
  ],
  "icons": [
   {

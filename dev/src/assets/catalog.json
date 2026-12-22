@@ -1,0 +1,53 @@
+{
+ "cats": [
+  {"id": "chef", "kind": "chef", "sort": 1, "ru": "Повар", "tg": "Ошпаз", "en": "Chef",
+   "dru": "Домашний ужин, плов на праздник, меню на неделю", "dtg": "Хӯроки хонагӣ, оши ҷашнӣ, меню барои ҳафта", "den": "Home dinners, festive plov, weekly menus",
+   "img": "kurutob.jpg"},
+  {"id": "clean", "kind": "clean", "sort": 2, "ru": "Уборка", "tg": "Тозакунӣ", "en": "Cleaning",
+   "dru": "Квартиры, дома и офисы: разово или регулярно", "dtg": "Хона, ҳавлӣ ва идора: якбора ё мунтазам", "den": "Flats, houses and offices, once or regularly",
+   "img": "https://images.unsplash.com/photo-1758273238415-01ec03d9ef27"},
+  {"id": "guide", "kind": "guide", "sort": 3, "ru": "Гид", "tg": "Роҳбалад", "en": "Tour guide",
+   "dru": "Душанбе, горы и история Таджикистана", "dtg": "Душанбе, кӯҳҳо ва таърихи Тоҷикистон", "den": "Dushanbe, mountains and history of Tajikistan",
+   "img": "https://images.unsplash.com/photo-1726547507141-524321eb781f"},
+  {"id": "trans", "kind": "trans", "sort": 4, "ru": "Переводчик", "tg": "Тарҷумон", "en": "Translator",
+   "dru": "Встречи, сопровождение и документы", "dtg": "Вохӯриҳо, ҳамроҳӣ ва ҳуҷҷатҳо", "den": "Meetings, escort and documents",
+   "img": "https://images.unsplash.com/photo-1714974528737-3e6c7e4d11af",
+   "langs": [
+    {"id": "tg", "ru": "Таджикский", "tg": "Тоҷикӣ", "en": "Tajik"},
+    {"id": "ru", "ru": "Русский", "tg": "Русӣ", "en": "Russian"},
+    {"id": "en", "ru": "Английский", "tg": "Англисӣ", "en": "English"},
+    {"id": "uz", "ru": "Узбекский", "tg": "Ӯзбекӣ", "en": "Uzbek"},
+    {"id": "zh", "ru": "Китайский", "tg": "Чинӣ", "en": "Chinese"},
+    {"id": "fa", "ru": "Персидский", "tg": "Форсӣ", "en": "Persian"},
+    {"id": "tr", "ru": "Турецкий", "tg": "Туркӣ", "en": "Turkish"},
+    {"id": "de", "ru": "Немецкий", "tg": "Олмонӣ", "en": "German"}]}
+ ],
+ "svcs": [
+  {"id": "chef_home", "cat": "chef", "unit": "hour", "sort": 1, "ru": "Повар на дом", "tg": "Ошпаз ба хона", "en": "Chef at home"},
+  {"id": "chef_personal", "cat": "chef", "unit": "hour", "sort": 2, "ru": "Персональный повар", "tg": "Ошпази шахсӣ", "en": "Personal chef"},
+  {"id": "chef_national", "cat": "chef", "unit": "hour", "sort": 3, "ru": "Национальные блюда", "tg": "Таомҳои миллӣ", "en": "National dishes"},
+  {"id": "chef_feast", "cat": "chef", "unit": "hour", "sort": 4, "ru": "Праздничные блюда", "tg": "Таомҳои идона", "en": "Festive dishes"},
+  {"id": "chef_event", "cat": "chef", "unit": "hour", "sort": 5, "ru": "Обслуживание мероприятий", "tg": "Хизматрасонии маросимҳо", "en": "Event catering"},
+
+  {"id": "clean_flat", "cat": "clean", "unit": "m2", "sp": 25, "sort": 1, "ru": "Уборка квартиры", "tg": "Тозакунии хона", "en": "Flat cleaning"},
+  {"id": "clean_house", "cat": "clean", "unit": "m2", "sp": 25, "sort": 2, "ru": "Уборка частного дома", "tg": "Тозакунии ҳавлӣ", "en": "House cleaning"},
+  {"id": "clean_general", "cat": "clean", "unit": "m2", "sp": 12, "sort": 3, "ru": "Генеральная уборка", "tg": "Тозакунии умумӣ", "en": "Deep cleaning"},
+  {"id": "clean_repair", "cat": "clean", "unit": "m2", "sp": 10, "sort": 4, "ru": "Уборка после ремонта", "tg": "Тозакунӣ баъд аз таъмир", "en": "After-renovation cleaning"},
+  {"id": "clean_windows", "cat": "clean", "unit": "window", "sp": 4, "sort": 5, "ru": "Мытьё окон", "tg": "Шустани тирезаҳо", "en": "Window washing"},
+  {"id": "clean_office", "cat": "clean", "unit": "m2", "sp": 30, "sort": 6, "ru": "Уборка офиса", "tg": "Тозакунии идора", "en": "Office cleaning"},
+
+  {"id": "guide_dushanbe", "cat": "guide", "unit": "hour", "sort": 1, "ru": "Экскурсия по Душанбе", "tg": "Сайри Душанбе", "en": "Dushanbe tour"},
+  {"id": "guide_tj", "cat": "guide", "unit": "hour", "sort": 2, "ru": "Экскурсия по Таджикистану", "tg": "Сайри Тоҷикистон", "en": "Tajikistan tour"},
+  {"id": "guide_private", "cat": "guide", "unit": "hour", "sort": 3, "ru": "Индивидуальный гид", "tg": "Роҳбалади инфиродӣ", "en": "Private guide"},
+  {"id": "guide_foreign", "cat": "guide", "unit": "hour", "sort": 4, "ru": "Сопровождение туристов", "tg": "Ҳамроҳии сайёҳон", "en": "Escort for foreign visitors"},
+  {"id": "guide_mountain", "cat": "guide", "unit": "hour", "sort": 5, "ru": "Поход в горы", "tg": "Сафари кӯҳӣ", "en": "Mountain trip"},
+  {"id": "guide_history", "cat": "guide", "unit": "hour", "sort": 6, "ru": "История и культура", "tg": "Таърих ва фарҳанг", "en": "History and culture"},
+
+  {"id": "trans_oral", "cat": "trans", "unit": "hour", "sort": 1, "ru": "Устный перевод", "tg": "Тарҷумаи шифоҳӣ", "en": "Interpreting"},
+  {"id": "trans_written", "cat": "trans", "unit": "page", "sort": 2, "ru": "Письменный перевод", "tg": "Тарҷумаи хаттӣ", "en": "Written translation"},
+  {"id": "trans_business", "cat": "trans", "unit": "hour", "sort": 3, "ru": "Деловые встречи", "tg": "Вохӯриҳои корӣ", "en": "Business meetings"},
+  {"id": "trans_tour", "cat": "trans", "unit": "hour", "sort": 4, "ru": "Переводчик для туристов", "tg": "Тарҷумон барои сайёҳон", "en": "Translator for tourists"},
+  {"id": "trans_escort", "cat": "trans", "unit": "hour", "sort": 5, "ru": "Сопровождение иностранцев", "tg": "Ҳамроҳии хориҷиён", "en": "Escort for foreign citizens"},
+  {"id": "trans_docs", "cat": "trans", "unit": "page", "sort": 6, "ru": "Перевод документов", "tg": "Тарҷумаи ҳуҷҷатҳо", "en": "Document translation"}
+ ]
+}

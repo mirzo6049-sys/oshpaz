@@ -20,6 +20,9 @@ for d in dishes:
     for al in d.get('alias', []):
         built[al] = built[d['name']]
 js = js.replace('/*@BUILT@*/', json.dumps(built, ensure_ascii=False), 1)
+cat = json.load(open(os.path.join(SRC, 'assets', 'catalog.json'), encoding='utf8'))
+assert js.count('/*@CATALOG@*/') == 1
+js = js.replace('/*@CATALOG@*/', json.dumps(cat, ensure_ascii=False, separators=(',', ':')), 1)
 splash = base64.b64encode(rd('assets/splash.jpg', 'rb')).decode()
 html = rd('index.template.html')
 for tok, val in (('/*@CSS@*/', css), ('/*@JS@*/', js), ('/*@SPLASH@*/', splash)):

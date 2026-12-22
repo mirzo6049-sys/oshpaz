@@ -1,0 +1,1 @@
+{ "name": "oshpaz-qa", "private": true, "type": "module", "dependencies": { "@electric-sql/pglite": "*" } }

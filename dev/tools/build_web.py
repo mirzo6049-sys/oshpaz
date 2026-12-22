@@ -27,24 +27,22 @@ def rep_re(pat, new, flags=re.S):
 
 
 # ---------- head: manifest, icons, config, supabase ----------
-rep('<title>oshpaz.tj — личный повар в Таджикистане</title>',
+rep('<title>oshpaz.tj — услуги проверенных специалистов в Таджикистане</title>',
     '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fcf9f0">'
     '<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">'
     '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">'
-    '<meta name="description" content="Личный повар таджикской кухни у вас дома в Таджикистане: выберите повара, блюда и время — повар приедет и приготовит у вас на кухне.">'
+    '<meta name="description" content="Повар на дом, уборка, гид и переводчик в Таджикистане. Выберите услугу, проверенного специалиста и удобное время.">'
     '<link rel="canonical" href="https://oshpaz.pages.dev/">'
     '<meta property="og:type" content="website"><meta property="og:site_name" content="oshpaz.tj">'
-    '<meta property="og:title" content="oshpaz.tj — личный повар в Таджикистане">'
-    '<meta property="og:description" content="Выберите повара, блюда и время. Повар приедет к вам домой и приготовит.">'
+    '<meta property="og:title" content="oshpaz.tj — услуги проверенных специалистов в Таджикистане">'
+    '<meta property="og:description" content="Повар на дом, уборка, гид и переводчик: выберите специалиста и удобное время.">'
     '<meta property="og:url" content="https://oshpaz.pages.dev/"><meta property="og:image" content="https://oshpaz.pages.dev/icons/feature-graphic-1024x500.png">'
     '<meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image">'
-    '<title>oshpaz.tj — личный повар в Таджикистане</title>'
+    '<title>oshpaz.tj — услуги проверенных специалистов в Таджикистане</title>'
     '<script src="config.js"></script><script src="vendor/supabase.js"></script>')
 
 # ---------- globals ----------
-rep("let D={accounts:{},chefs:{},orders:{},msgs:{},dph:{}},",
-    "const SBM=!!(window.OSH_SB&&window.supabase);let SBID=null,sbBusy=false;"
-    "let D={accounts:{},chefs:{},orders:{},msgs:{},dph:{},busy:{}},")
+rep("let D=EMPTY(),", "const SBM=!!(window.OSH_SB&&window.supabase);let SBID=null,sbBusy=false;let D=EMPTY(),")
 rep("if(x)D=Object.assign(D,x.D||{});ses=localStorage.getItem('pc2s')",
     "if(x&&!SBM)D=Object.assign(D,x.D||{});ses=SBM?null:localStorage.getItem('pc2s')")
 rep("const persist=()=>{clearTimeout(_pt);", "const persist=()=>{if(SBM)return;clearTimeout(_pt);")
@@ -58,15 +56,13 @@ rep("const act=cid=>Object.values(D.orders).filter(o=>o.cid===cid&&o.st<3);",
 rep("function banner(){return DB?''", "function banner(){return DB||SBM?''")
 
 # unique ids across devices
-rep("const oid='o'+Date.now();", "const oid='o'+Date.now()+Math.random().toString(36).slice(2,6);")
-rep("mid='m'+Date.now();", "mid='m'+Date.now()+Math.random().toString(36).slice(2,6);")
 
 # ---------- auth screen ----------
-rep_re(r'<div class="lb">Ваш Gmail</div><input class="fld" id="gm".*?по адресу Gmail\. Клиенты и повара входят одинаково\.</div>',
+rep_re(r'<div class="lb">Ваш Gmail</div><input class="fld" id="gm".*?по адресу Gmail\. Клиенты и специалисты входят одинаково\.</div>',
        '<div class="lb">Ваш Gmail</div><input class="fld" id="gm" type="email" inputmode="email" placeholder="name@gmail.com" maxlength="60" autocomplete="email">'
        '<button class="btn" data-a="sendcode">ПОЛУЧИТЬ КОД</button>${(window.OSH_SB&&OSH_SB.google)?`<div class="mut" style="margin:14px 0 4px;text-align:center">или</div>'
        '<button class="btn alt" data-a="gsign">Войти через Google</button>`:\'\'}<div class="mut" style="margin-top:12px">'
-       'Код придёт на почту. Подходит только адрес gmail.com. Клиенты и повара входят одинаково.</div>')
+       'Код придёт на почту. Подходит только адрес gmail.com. Клиенты и специалисты входят одинаково.</div>')
 rep_re(r'<div class="note">\$\{gm\?\'Письмо пока не отправляется\. Демо-код для\':\'SMS-шлюз пока не подключён\. Демо-код для\'\} \$\{esc\(gm\?A\.email:A\.phone\)\}: <b>\$\{A\.code\}</b></div>',
        '<div class="note">${gm?\'Код отправлен на почту\':\'Код отправлен в Telegram на\'} <b>${gm?esc(A.email):\'+\'+esc(A.phone)}</b></div>')
 rep('id="cd" inputmode="numeric" maxlength="4" placeholder="0000"',
@@ -77,15 +73,9 @@ rep("else if(a==='sendcode'){", "else if(a==='sendcode'){if(SBM){sbSend();return
 rep("else if(a==='verify'){", "else if(a==='gsign'){sbGoogle()}else if(a==='verify'){if(SBM){sbVerify();return}")
 rep("else if(a==='logout'){ses=null;", "else if(a==='logout'&&SBM){Promise.race([PUSHAPI?PUSHAPI.off():0,new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>SB.auth.signOut())}else if(a==='logout'){ses=null;")
 rep("function delAccount(id0){", "function delAccount(id0){if(SBM){sbDelAccount(id0);return}")
-# registration: account first (the server needs it before the chef profile)
-rep("if(role==='chef'){const menu=", "let chefDoc=null;if(role==='chef'){const menu=")
-rep("put('chefs',ph,{id:ph,phone:tel,name,sp:val('sp'),rate:Math.max(10,+val('rt')||80),max:Math.max(1,+val('mx')||10),y:+val('yy')||0,r:0,menu,off:[],ver:false})}",
-    "chefDoc={id:ph,phone:tel,name,sp:val('sp'),rate:Math.max(10,+val('rt')||80),max:Math.max(1,+val('mx')||10),y:+val('yy')||0,r:0,menu,off:[],ver:false}}")
-rep("put('accounts',ph,acc);ses=ph;", "put('accounts',ph,acc);if(chefDoc)put('chefs',ph,chefDoc);ses=ph;")
-
 # ---------- glossary ----------
 GL_NEW = """Войти через Google|Бо Google ворид шавед|Sign in with Google
-Откроется окно Google. Подходит только адрес gmail.com. Клиенты и повара входят одинаково.|Равзанаи Google кушода мешавад. Танҳо суроғаи gmail.com мувофиқ аст. Муштариён ва ошпазон якхела ворид мешаванд.|A Google window will open. Only gmail.com addresses work. Clients and chefs sign in the same way.
+Откроется окно Google. Подходит только адрес gmail.com. Клиенты и специалисты входят одинаково.|Равзанаи Google кушода мешавад. Танҳо суроғаи gmail.com мувофиқ аст. Муштариён ва мутахассисон якхела ворид мешаванд.|A Google window will open. Only gmail.com addresses work. Clients and specialists sign in the same way.
 Код отправлен в Telegram на|Рамз ба Telegram фиристода шуд ба|Code sent to Telegram at
 Введите код из Telegram|Рамзро аз Telegram ворид кунед|Enter the code from Telegram
 Это время уже занято. Выберите другое|Ин вақт банд аст. Вақти дигар интихоб кунед|This time is already taken. Choose another
@@ -110,7 +100,7 @@ GL_NEW = """Войти через Google|Бо Google ворид шавед|Sign 
 Не удалось войти через Google|Бо Google ворид шуда натавонистем|Could not sign in with Google
 Код отправлен на почту|Рамз ба почта фиристода шуд|Code sent to your email
 или|ё|or
-Код придёт на почту. Подходит только адрес gmail.com. Клиенты и повара входят одинаково.|Рамз ба почта меояд. Танҳо суроғаи gmail.com мувофиқ аст. Муштариён ва ошпазон якхела ворид мешаванд.|The code will arrive by email. Only gmail.com addresses work. Clients and chefs sign in the same way.
+Код придёт на почту. Подходит только адрес gmail.com. Клиенты и специалисты входят одинаково.|Рамз ба почта меояд. Танҳо суроғаи gmail.com мувофиқ аст. Муштариён ва мутахассисон якхела ворид мешаванд.|The code will arrive by email. Only gmail.com addresses work. Clients and specialists sign in the same way.
 """
 rep("const GL=`", "const GL=`" + GL_NEW)
 
@@ -171,17 +161,8 @@ rep('<div class="seg" style="margin:18px 0 0;width:max-content">', '<div class="
 LAYER = r"""
 /* ===== hosted mode: Supabase (phone SMS, Google, shared database) ===== */
 const SB=SBM?window.supabase.createClient(OSH_SB.url,OSH_SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}}):null;
-function sbErr(e){const m=String((e&&(e.message||e.error_description))||e||'');
- if(/captcha/i.test(m))return 'Проверка «я не робот» не прошла. Обновите страницу и попробуйте ещё раз';
- const t={exists_email:'Этот Gmail уже зарегистрирован. Войдите через него',pay_off:'Онлайн-оплата сейчас отключена',provider_unavailable:'Этот способ оплаты пока недоступен',provider_error:'Банк временно недоступен. Попробуйте позже или выберите другой способ',not_payable:'Этот заказ уже нельзя оплатить',already_paid:'Заказ уже оплачен',unauthorized:'Войдите заново',manual_refund_required:'Автоматический возврат недоступен: верните деньги вручную',no_provider:'Включите хотя бы один способ оплаты',bad_fee:'Комиссия от 0 до 40%',busy:'Это время уже занято. Выберите другое',chef_unavailable:'Повар сейчас недоступен',active_orders:'Сначала завершите или отмените активные заказы',forbidden:'Нет доступа',exists:'Аккаунт уже существует',bad_name:'Введите имя',bad_tel:'Введите телефон для связи',bad_params:'Проверьте параметры заказа',bad_time:'Проверьте дату и время',past:'Эта дата уже прошла',bad_transition:'Действие сейчас недоступно',bad_review:'Отзыв уже оставлен или недоступен',immutable:'Заказ нельзя изменить',not_verified:'Вход не подтверждён. Войдите заново',bad_photo:'Фото не подходит',too_large:'Слишком большой объём данных',rate_limit:'Слишком часто. Подождите немного',only_gmail:'Вход только через Gmail',only_tj_phone:'Нужен номер Таджикистана (+992)'};
- for(const k in t)if(m.includes(k))return t[k];
- if(/rate limit|too many|security purposes|after \d+ seconds/i.test(m))return 'Слишком много попыток. Подождите минуту';
- if(/expired|invalid|token/i.test(m))return 'Неверный или просроченный код';
- if(/provider|unsupported|twilio|sms|hook|gateway|telegram/i.test(m))return 'Вход по номеру пока не настроен на сервере';
- if(/network|fetch|failed to/i.test(m))return 'Нет связи с сервером';
- return 'Ошибка. Попробуйте ещё раз'}
 function mkDB(){
- const T={accounts:'osh_accounts',chefs:'osh_chefs',orders:'osh_orders',msgs:'osh_msgs',dph:'osh_dph',busy:'osh_busy'},cache={},cbs={};
+ const T={accounts:'osh_accounts',chefs:'osh_chefs',orders:'osh_orders',msgs:'osh_msgs',dph:'osh_dph',busy:'osh_busy',cats:'osh_cats',svcs:'osh_svcs',rvw:'osh_reviews',docs:'osh_docs',files:'osh_files'},cache={},cbs={};
  Object.keys(T).forEach(c=>cache[c]={});
  const sel=c=>c==='busy'?'order_id,chef_id,d1,d2,s,e':'id,doc',dd=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
  const conv=(c,r)=>c==='busy'?[r.order_id,{id:r.order_id,cid:r.chef_id,date:r.d1,days:dd(r.d1,r.d2)+1,time:r.s+':00',hrs:r.e-r.s,st:0}]:[r.id,r.doc];
@@ -208,24 +189,24 @@ function mkDB(){
      const has=!!cache[c][id],t=T[c];let r;
      if(c==='msgs'||!has)r=await SB.from(t).insert({id,doc:o}).select('id');else r=await SB.from(t).update({doc:o}).eq('id',id).select('id');
      if(r.error)throw r.error;if(has&&c!=='msgs'&&!(r.data&&r.data.length))throw new Error('forbidden');
-     cache[c][id]=o}),
+     cache[c][id]=o;/* show what the server really stored */if(['chefs','cats','svcs','docs','files'].includes(c)){await load(c);emit(c)}}),
     delete:()=>enq(async()=>{if(c==='accounts'||c==='chefs')return;const r=await SB.from(T[c]).delete().eq('id',id);if(r.error)throw r.error;delete cache[c][id]})
    })
   })
  };
  return api}
 function snap(c,s){const m={},old=D[c];s.docs.forEach(d=>m[d.id]=d.data());D[c]=m;persist();attachPh();if(NT[c])notify(c,old,m);NT[c]=1;if(c==='msgs'&&$('#msgs'))chat(CH.oid);later()}
-async function startData(){if(DB)return;const d=mkDB();await d.loadAll();DB=d;['accounts','chefs','orders','msgs','busy','dph'].forEach(c=>DB.collection(c).onSnapshot(s=>snap(c,s)));DB.subscribe()}
-function resetLocal(){if(DB){DB.close();DB=null}D={accounts:{},chefs:{},orders:{},msgs:{},dph:{},busy:{}};SBID=null;ses=null;NT={};A={step:1,err:''};tab='';CH={};ready=true;$('#ov').innerHTML='';render()}
+async function startData(){if(DB)return;const d=mkDB();await d.loadAll();DB=d;['cats','svcs','accounts','chefs','orders','msgs','busy','dph','rvw','docs','files'].forEach(c=>DB.collection(c).onSnapshot(s=>snap(c,s)));DB.subscribe()}
+function resetLocal(){if(DB){DB.close();DB=null}D={...EMPTY(),cats:D.cats,svcs:D.svcs};SBID=null;ses=null;NT={};A={step:1,err:''};SF=null;F=F0();tab='';CH={};ready=true;$('#ov').innerHTML='';render()}
 async function sbAfter(){if(sbBusy||SBID)return;sbBusy=true;
  try{const{data:{session}}=await SB.auth.getSession();if(!session){ready=true;render();return}
   const r=await SB.rpc('osh_my_id');
-  if(r.error||!r.data){const em=session.user&&session.user.email;await SB.auth.signOut();A={step:1,mode:em?'gm':'ph',err:em?'Подходит только адрес Gmail (gmail.com)':'Не удалось определить аккаунт'};ready=true;render();return}
+  if(r.error||!r.data){const em=session.user&&session.user.email;await SB.auth.signOut();A={...A,step:1,open:1,mode:em?'gm':'ph',err:em?'Подходит только адрес Gmail (gmail.com)':'Не удалось определить аккаунт'};ready=true;render();return}
   const id=r.data;SBID=id;await startData();await PAYAPI.cfg().catch(()=>{});
-  if(D.accounts[id]){ses=id;A={step:1,err:''};tab=''}
-  else{const g=!!session.user.email,gg=g?normG(session.user.email||''):null;ses=null;A={step:3,err:'',mode:g?'gm':'ph',phone:id,tel:g?'':String(session.user.phone||'').replace(/\D/g,''),email:gg?gg.email:'',role:'client'}}
+  if(D.accounts[id]){ses=id;if(A.want)wantGo();else{A={step:1,err:''};tab=''}}
+  else{const g=!!session.user.email,gg=g?normG(session.user.email||''):null;ses=null;if(A.join)SF=sfNew(A.want||'');A={...A,open:1,step:3,err:'',mode:g?'gm':'ph',phone:id,tel:g?'':String(session.user.phone||'').replace(/\D/g,''),email:gg?gg.email:'',role:A.join?'chef':'client'}}
   ready=true;render();payResume();payAuto();pushBoot()}
- catch(e){ready=true;A={step:1,err:sbErr(e)};render()}
+ catch(e){ready=true;A={...A,step:1,open:1,err:sbErr(e)};render()}
  finally{sbBusy=false}}
 /* bot protection: Cloudflare Turnstile token for code requests (Supabase Auth checks it when CAPTCHA is on) */
 const TS_KEY='0x4AAAAAAGkKm5YTsID4ixk4';let TSW=null,TSP=null;
@@ -243,21 +224,24 @@ addEventListener('load',()=>setTimeout(()=>{try{if(SB&&!ses)tsPre()}catch(_){}},
 async function sbSend(){if(A.mode==='gm'||OSH_SB.phone===false){return sbSendMail()}const raw=val('ph'),p=norm(raw);if(!p){A.err='Введите 9 цифр номера после +992';render();if($('#ph'))$('#ph').value=raw;return}
  const b=$('[data-a=sendcode]');if(b){b.disabled=true;b.textContent='…'}
  const ct=await tsGet();const{error}=await SB.auth.signInWithOtp({phone:'+'+p,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
- if(error){tsPre();A={step:1,mode:'ph',err:sbErr(error)};render();if($('#ph'))$('#ph').value=raw;return}
- A={step:2,mode:'ph',phone:p,err:''};render()}
+ if(error){tsPre();A={...A,open:1,step:1,mode:'ph',err:sbErr(error)};render();if($('#ph'))$('#ph').value=raw;return}
+ A={...A,open:1,step:2,mode:'ph',phone:p,err:''};render()}
 async function sbSendMail(){const raw=val('gm'),g=normG(raw);if(!g){A.err='Введите адрес Gmail, например name@gmail.com';render();if($('#gm'))$('#gm').value=raw;return}
  const b=$('[data-a=sendcode]');if(b){b.disabled=true;b.textContent='…'}
  const ct=await tsGet();const{error}=await SB.auth.signInWithOtp({email:g.email,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
- if(error){tsPre();A={step:1,mode:'gm',err:sbErr(error)};render();if($('#gm'))$('#gm').value=raw;return}
- A={step:2,mode:'gm',phone:g.id,email:g.email,err:''};render()}
+ if(error){tsPre();A={...A,open:1,step:1,mode:'gm',err:sbErr(error)};render();if($('#gm'))$('#gm').value=raw;return}
+ A={...A,open:1,step:2,mode:'gm',phone:g.id,email:g.email,err:''};render()}
 async function sbVerify(){const t=val('cd').replace(/\s/g,'');if(!/^\d{4,10}$/.test(t)){A.err='Введите код из Telegram';render();return}
  const b=$('[data-a=verify]');if(b){b.disabled=true;b.textContent='…'}
  const{error}=await SB.auth.verifyOtp(A.mode==='gm'?{email:A.email,token:t,type:'email'}:{phone:'+'+A.phone,token:t,type:'sms'});
  if(error){A.err=sbErr(error);render();return}
  await sbAfter()}
-async function sbGoogle(){const{error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error){A={step:1,mode:'gm',err:'Не удалось войти через Google'};render()}}
+async function sbGoogle(){const{error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error){A={...A,open:1,step:1,mode:'gm',err:'Не удалось войти через Google'};render()}}
 async function sbDelAccount(id0){const id=id0||ses;
  if(Object.values(D.orders).some(o=>(o.cid===id||o.cphone===id)&&live(o))){$('#ov').innerHTML='';toast('Сначала завершите или отмените активные заказы');return}
+ /* private files first: after the account is gone nobody may touch them */
+ const dl=Object.values(D.docs).filter(x=>x.cid===id).map(x=>x.path),fl=Object.values(D.files).filter(x=>x.from===id).map(x=>x.path);
+ try{await FILEAPI.rm('osh-docs',dl);await FILEAPI.rm('osh-files',fl)}catch(e){toast(sbErr(e));return}
  const{error}=await SB.rpc('osh_delete_account',{p_id:id===SBID?null:id});
  if(error){toast(sbErr(error));return}
  $('#ov').innerHTML='';
@@ -266,7 +250,7 @@ async function sbDelAccount(id0){const id=id0||ses;
 
 /* ===== payments client: the browser never decides that an order is paid; the server does ===== */
 if(SBM)PAYAPI={
- async cfg(){const{data,error}=await SB.rpc('osh_pay_config');if(error||!data)return;PAY={mode:data.mode,providers:data.providers||{},fee:+data.fee_pct||12,hold:+data.hold_min||30}},
+ async cfg(){const{data,error}=await SB.rpc('osh_pay_config');if(error||!data)return;PAY={mode:data.mode,providers:data.providers||{},fee:data.fee_pct==null?12:+data.fee_pct,hold:+data.hold_min||30}},
  async call(path,body){const{data:{session}}=await SB.auth.getSession();if(!session)throw new Error('unauthorized');
   const r=await fetch(OSH_SB.url+'/functions/v1/pay'+path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token,apikey:OSH_SB.key},body:JSON.stringify(body||{})});
   let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.error)throw new Error(j.error||('http_'+r.status));return j},
@@ -280,6 +264,13 @@ if(SBM)PAYAPI={
  async refundManual(id,note){const{data,error}=await SB.rpc('osh_admin_refund_manual',{p_payment:id,p_note:note});if(error)throw error;return data},
  refund:id=>PAYAPI.call('/refund',{payment_id:id})};
 if(SBM)document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ses&&DB)PAYAPI.cfg().catch(()=>{})});
+
+/* ===== private storage: only the owner, the order's participants and the administrator can read (storage policies check it) ===== */
+if(SBM)FILEAPI={
+ async up(b,folder,blob,ext){const p=folder+'/'+crypto.randomUUID()+'.'+ext,{error}=await SB.storage.from(b).upload(p,blob,{upsert:false,contentType:{jpg:'image/jpeg',png:'image/png',webp:'image/webp',pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}[ext]});if(error)throw error;return p},
+ async get(b,p){const{data,error}=await SB.storage.from(b).download(p);if(error)throw error;return data},
+ async rm(b,L){if(!L.length)return;const{error}=await SB.storage.from(b).remove(L);if(error)throw error}};
+async function guestCat(){const[a,b]=await Promise.all([SB.from('osh_cats').select('id,doc'),SB.from('osh_svcs').select('id,doc')]);if(a.error||b.error||DB)return;D.cats=Object.fromEntries(a.data.map(r=>[r.id,r.doc]));D.svcs=Object.fromEntries(b.data.map(r=>[r.id,r.doc]));if(ready&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
 
 /* ===== push client: subscription is stored on the server; the public key comes from the database ===== */
 if(SBM)PUSHAPI=(()=>{
@@ -297,7 +288,7 @@ if(SBM)PUSHAPI=(()=>{
   async off(){try{const reg=await navigator.serviceWorker.getRegistration();const s=reg?await reg.pushManager.getSubscription():null;if(s){await SB.rpc('osh_push_remove',{p_endpoint:s.endpoint});await s.unsubscribe()}}catch(e){}PUSHST=''}}})();
 async function sbInit(){attachPh();new MutationObserver(ms=>ms.forEach(r=>r.addedNodes.forEach(trNode))).observe(document.body,{childList:true,subtree:true});document.documentElement.lang=LANG;addEventListener('online',offUI);addEventListener('offline',offUI);offUI();adminChecked=true;
  addEventListener('hashchange',()=>{ADM=location.hash==='#admin';$('#ov').innerHTML='';render();scrollTo(0,0)});
- render();
+ render();guestCat().catch(()=>{});
  SB.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT')resetLocal();else if(ev==='SIGNED_IN'&&s)setTimeout(sbAfter,0)});
  try{const{data}=await SB.auth.getSession();if(data.session)await sbAfter();else{ready=true;render()}}catch(e){ready=true;render()}}
 """

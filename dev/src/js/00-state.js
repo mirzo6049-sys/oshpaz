@@ -3,10 +3,11 @@ const PHOTO=(document.querySelector('#splash img')||{}).src||'';
 const SP=['Национальная кухня','Гриль','Выпечка','Европейская','Еда на неделю'];
 const DISTR=['Исмоили Сомони','Сино','Фирдавси','Шохмансур'];
 const BG=['#ffd9bf','#f9d0d6','#ffe0b8','#fbd9cc','#fde1c4','#f7cdd4'];
-const COL=['accounts','chefs','orders','msgs','dph'];
-let D={accounts:{},chefs:{},orders:{},msgs:{},dph:{}},PD='',NT={},DB=null,ready=false,isAdmin=false,ADM=location.hash==='#admin',admTab='ov',admCf='all',admOs='all',adminChecked=false,CH={},ses=null,tab='',A={step:1,err:''},B={},selDay='',F={q:'',sp:'',sort:'r',fav:0,d:''},R={};
+const COL=['accounts','chefs','orders','msgs','dph','busy','cats','svcs','rvw','docs','files'];
+const EMPTY=()=>Object.fromEntries(COL.map(c=>[c,{}]));
+let D=EMPTY(),PD='',NT={},DB=null,ready=false,isAdmin=false,ADM=location.hash==='#admin',admTab='ov',admCf='all',admOs='all',adminChecked=false,CH={},ses=null,tab='',A={step:1,err:''},B={},selDay='',F0=()=>({q:'',sp:'',svc:'',sort:'r',fav:0,d:'',city:'',lng:'',cat:''}),F=F0(),SF=null,AC='',ACS='',R={};
 try{const x=JSON.parse(localStorage.getItem('pc2')||'null');if(x)D=Object.assign(D,x.D||{});ses=localStorage.getItem('pc2s')}catch(e){}
-const $=s=>document.querySelector(s),nf=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const $=s=>document.querySelector(s),nf=n=>{const[a,b]=String(Math.round(n*100)/100).split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(b?(LANG==='en'?'.':',')+b:'')};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hs=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0),pc=c=>'p'+(hs(c.id)%4+1),bgc=c=>BG[hs(c.id)%6];
 const rec=p=>p<=2?2:p<=4?3:p<=8?4:p<=12?5:6;
@@ -19,4 +20,6 @@ const wd=s=>LANG==='tg'?TGW[new Date(s+'T00:00:00Z').getUTCDay()]:new Date(s+'T0
 let _pt=0;const persist=()=>{clearTimeout(_pt);_pt=setTimeout(()=>{try{const{dph,msgs,...r}=D;localStorage.setItem('pc2',JSON.stringify({D:r}))}catch(e){}},900)};
 function put(c,id,o){D[c][id]=o;persist();attachPh();if(DB)DB.collection(c).doc(id).set(o).catch(()=>toast('Не удалось сохранить в общую базу'))}
 function del(c,id){delete D[c][id];persist();if(DB)DB.collection(c).doc(id).delete().catch(()=>toast('Не удалось удалить'))}
+/* write and wait for the server: the screen says "saved" only when it really is */
+function saveW(c,id,o){const old=D[c][id];D[c][id]=o;persist();attachPh();if(!DB)return Promise.resolve();return DB.collection(c).doc(id).set(o).catch(e=>{if(old)D[c][id]=old;else delete D[c][id];if(DB&&DB.resync)DB.resync(c).then(()=>render()).catch(()=>{});throw e})}
 const me=()=>ses&&D.accounts[ses];
