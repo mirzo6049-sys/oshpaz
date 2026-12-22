@@ -28,7 +28,7 @@ def rep_re(pat, new, flags=re.S):
 
 # ---------- head: manifest, icons, config, supabase ----------
 rep('<title>oshpaz.tj — услуги проверенных специалистов в Таджикистане</title>',
-    '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fcf9f0">'
+    '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff">'
     '<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">'
     '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">'
     '<meta name="description" content="Повар на дом, уборка, гид и переводчик в Таджикистане. Выберите услугу, проверенного специалиста и удобное время.">'
@@ -60,7 +60,7 @@ rep("function banner(){return DB?''", "function banner(){return DB||SBM?''")
 # ---------- auth screen ----------
 rep_re(r'<div class="lb">Ваша почта</div><input class="fld" id="gm".*?по адресу почты\. Клиенты и специалисты входят одинаково\.</div>',
        '<div class="lb">Ваша почта</div><input class="fld" id="gm" type="email" inputmode="email" placeholder="name@example.com" maxlength="120" autocomplete="email">'
-       '<button class="btn" data-a="sendcode">ПОЛУЧИТЬ КОД</button>${(window.OSH_SB&&OSH_SB.google)?`<div class="mut" style="margin:14px 0 4px;text-align:center">или</div>'
+       '<button class="btn" data-a="sendcode">Получить код</button>${(window.OSH_SB&&OSH_SB.google)?`<div class="mut" style="margin:14px 0 4px;text-align:center">или</div>'
        '<button class="btn alt" data-a="gsign">Войти через Google</button>`:\'\'}<div class="mut" style="margin-top:12px">'
        'Код придёт на почту. Если письма нет, проверьте папку «Спам». Клиенты и специалисты входят одинаково.</div>')
 rep_re(r'<div class="note">\$\{gm\?\'Письмо пока не отправляется\. Демо-код для\':\'SMS-шлюз пока не подключён\. Демо-код для\'\} \$\{esc\(gm\?A\.email:A\.phone\)\}: <b>\$\{A\.code\}</b></div>',
@@ -71,7 +71,7 @@ rep('id="cd" inputmode="numeric" maxlength="4" placeholder="0000"',
 # ---------- handlers ----------
 rep("else if(a==='sendcode'){", "else if(a==='sendcode'){if(SBM){sbSend();return}")
 rep("else if(a==='verify'){", "else if(a==='gsign'){sbGoogle()}else if(a==='verify'){if(SBM){sbVerify();return}")
-rep("else if(a==='logout'){ses=null;", "else if(a==='logout'&&SBM){Promise.race([PUSHAPI?PUSHAPI.off():0,new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>SB.auth.signOut())}else if(a==='logout'){ses=null;")
+rep("else if(a==='logout'){ses=null;", "else if(a==='logout'&&SBM){trEnd();mpClose();Promise.race([Promise.all([PUSHAPI?PUSHAPI.off():0,trOffNow()]),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>SB.auth.signOut())}else if(a==='logout'){ses=null;")
 rep("function delAccount(id0){", "function delAccount(id0){if(SBM){sbDelAccount(id0);return}")
 # ---------- glossary ----------
 GL_NEW = """Войти через Google|Бо Google ворид шавед|Sign in with Google
@@ -185,7 +185,7 @@ function mkDB(){
  return api}
 function snap(c,s){const m={},old=D[c];s.docs.forEach(d=>m[d.id]=d.data());D[c]=m;persist();attachPh();if(NT[c])notify(c,old,m);NT[c]=1;if(c==='msgs'&&$('#msgs'))chat(CH.oid);later()}
 async function startData(){if(DB)return;const d=mkDB();await d.loadAll();DB=d;['cats','svcs','accounts','chefs','orders','msgs','busy','dph','rvw','docs','files','addr','wait'].forEach(c=>DB.collection(c).onSnapshot(s=>snap(c,s)));DB.subscribe()}
-function resetLocal(){if(DB){DB.close();DB=null}D={...EMPTY(),cats:D.cats,svcs:D.svcs};SBID=null;ses=null;NT={};A={step:1,err:''};SF=null;F=F0();tab='';CH={};ready=true;$('#ov').innerHTML='';render()}
+function resetLocal(){trEnd();mpClose();TRIPS={};if(DB){DB.close();DB=null}D={...EMPTY(),cats:D.cats,svcs:D.svcs};SBID=null;ses=null;NT={};A={step:1,err:''};SF=null;F=F0();tab='';CH={};ready=true;$('#ov').innerHTML='';render()}
 async function sbAfter(){if(sbBusy||SBID)return;sbBusy=true;
  try{const{data:{session}}=await SB.auth.getSession();if(!session){ready=true;render();return}
   const r=await SB.rpc('osh_my_id');
@@ -193,7 +193,7 @@ async function sbAfter(){if(sbBusy||SBID)return;sbBusy=true;
   const id=r.data;SBID=id;await startData();await PAYAPI.cfg().catch(()=>{});
   if(D.accounts[id]){ses=id;if(A.want)wantGo();else{A={step:1,err:''};tab=''}}
   else{const g=!!session.user.email,gg=g?normG(session.user.email||''):null;ses=null;if(A.join)SF=sfNew(A.want||'');A={...A,open:1,step:3,err:'',mode:g?'gm':'ph',phone:id,tel:g?'':String(session.user.phone||'').replace(/\D/g,''),email:gg?gg.email:'',role:A.join?'chef':'client'}}
-  ready=true;render();payResume();payAuto();pushBoot()}
+  ready=true;render();payResume();payAuto();pushBoot();tripBoot()}
  catch(e){ready=true;A={...A,step:1,open:1,err:sbErr(e)};render()}
  finally{sbBusy=false}}
 /* bot protection: Cloudflare Turnstile token for code requests (Supabase Auth checks it when CAPTCHA is on) */
@@ -258,6 +258,12 @@ if(SBM)FILEAPI={
  async up(b,folder,blob,ext){const p=folder+'/'+crypto.randomUUID()+'.'+ext,{error}=await SB.storage.from(b).upload(p,blob,{upsert:false,contentType:{jpg:'image/jpeg',png:'image/png',webp:'image/webp',pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}[ext]});if(error)throw error;return p},
  async get(b,p){const{data,error}=await SB.storage.from(b).download(p);if(error)throw error;return data},
  async rm(b,L){if(!L.length)return;const{error}=await SB.storage.from(b).remove(L);if(error)throw error}};
+/* ===== where the chef is: one last point per order, handed out only by functions that check the order ===== */
+if(SBM&&window.OSH_SB.trip)TRIPAPI={
+ async list(){const{data,error}=await SB.rpc('osh_trips');if(error)throw error;return data},
+ async put(oid,p,spd){const n=x=>x==null||!isFinite(x)?null:x,{data,error}=await SB.rpc('osh_trip_put',{p_oid:oid,p_lat:p.lat,p_lng:p.lng,p_acc:n(p.acc),p_hdg:n(p.hdg),p_spd:n(spd)});if(error)throw error;return data},
+ async stop(oid,here){const{error}=await SB.rpc('osh_trip_stop',{p_oid:oid,p_here:here});if(error)throw error},
+ async pin(oid,la,ln){const{error}=await SB.rpc('osh_pin_set',{p_oid:oid,p_lat:la,p_lng:ln});if(error)throw error}};
 async function guestCat(){const[a,b,n]=await Promise.all([SB.from('osh_cats').select('id,doc'),SB.from('osh_svcs').select('id,doc'),SB.rpc('osh_counts')]);if(a.error||b.error||DB)return;CNT=n.error?null:n.data;D.cats=Object.fromEntries(a.data.map(r=>[r.id,r.doc]));D.svcs=Object.fromEntries(b.data.map(r=>[r.id,r.doc]));if(ready&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
 
 /* ===== push client: subscription is stored on the server; the public key comes from the database ===== */
@@ -284,7 +290,7 @@ rep("\ninit();\n</script>", LAYER + "\nSBM?sbInit():init();\n</script>")
 rep("</body>", "<script>{const sp=document.getElementById('splash');if(sp)sp.addEventListener('click',()=>sp.remove())}if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body>")
 
 # ---------- brand: oshpaz.tj ----------
-s = s.replace('Oshpaz', 'oshpaz.tj')
+s = re.sub(r'Oshpaz(?!App)', 'oshpaz.tj', s)  # OshpazApp/N is the mark of our Android app in the user agent
 
 # ---------- Content-Security-Policy: only own scripts (hash-pinned), Supabase and Unsplash ----------
 import hashlib, base64
@@ -295,7 +301,7 @@ SBH = 'wdojgpjfxxbropuilnwj.supabase.co'
 CSP = ("default-src 'self'; script-src 'self' https://challenges.cloudflare.com " + ' '.join(_hs) + "; script-src-attr 'none'; "
        "style-src 'self' 'unsafe-inline' ; font-src 'self'; "
        "img-src 'self' data: blob: https://images.unsplash.com; "
-       "connect-src 'self' https://" + SBH + " wss://" + SBH + " https://images.unsplash.com https://challenges.cloudflare.com; "
+       "connect-src 'self' https://" + SBH + " wss://" + SBH + " https://images.unsplash.com https://challenges.cloudflare.com https://tiles.openfreemap.org; "
        "object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests")
 s = s.replace('<head>', '<head><meta http-equiv="Content-Security-Policy" content="' + CSP + '">', 1)
 assert 'Content-Security-Policy' in s

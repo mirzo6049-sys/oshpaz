@@ -1,10 +1,87 @@
-const GL=`Режим одного устройства: данные не синхронизируются между людьми. Откройте страницу через claude.ai, чтобы заказы доходили до специалистов.|Реҷаи як дастгоҳ: маълумот байни одамон ҳамоҳанг намешавад. Саҳифаро тавассути claude.ai кушоед, то ки фармоишҳо ба мутахассисон расанд.|Single-device mode: data is not shared between people. Open the page through claude.ai so orders reach specialists.
+const GL=`Найти услугу|Ёфтани хизмат|Find a service
+Плов, уборка, экскурсия|Палав, тозакунӣ, сайр|Plov, cleaning, a tour
+Такой услуги пока нет. Напишите нам, и мы поможем.|Чунин хизмат ҳоло нест. Ба мо нависед, кӯмак мекунем.|We do not have this service yet. Write to us and we will help.
+Проверенные повара|Ошпазони санҷидашуда|Verified chefs
+пока без отзывов|ҳоло бе шарҳ|no reviews yet
+отз.|шарҳ|reviews
+человек максимум|нафар ҳадди аксар|people at most
+услуг|хизмат|services
+Едете к клиенту?|Ба назди мизоҷ меравед?|On your way to the client?
+Клиент увидит на карте, где вы. Выключить можно в любой момент.|Мизоҷ дар харита мебинад, ки шумо дар куҷоед. Ҳар вақт хомӯш карда метавонед.|The client will see on the map where you are. You can turn it off at any time.
+Я выехал|Ман баромадам|I am on my way
+Дом клиента на карте|Хонаи мизоҷ дар харита|Client's home on the map
+Клиент видит, где вы|Мизоҷ мебинад, ки шумо дар куҷоед|The client sees where you are
+Я на месте|Ман расидам|I have arrived
+Выключить|Хомӯш кардан|Turn off
+Вы на месте. Геолокация выключена|Шумо расидед. Геолокатсия хомӯш шуд|You have arrived. Location is off
+Вы на месте|Шумо расидед|You have arrived
+Геолокация выключена: прошло шесть часов|Геолокатсия хомӯш шуд: шаш соат гузашт|Location is off: six hours have passed
+Заказ закрыт. Геолокация выключена|Фармоиш баста шуд. Геолокатсия хомӯш шуд|The order is closed. Location is off
+Геолокация выключена|Геолокатсия хомӯш аст|Location is off
+Геолокация запрещена|Геолокатсия манъ аст|Location is blocked
+Открыть карту|Кушодани харита|Open the map
+Отметить дом на карте|Хонаро дар харита нишон диҳед|Mark your home on the map
+Дом отмечен. Изменить|Хона нишон дода шуд. Тағйир додан|Home is marked. Change
+Отметить дом|Нишон додани хона|Mark home
+Изменить точку|Тағйири нуқта|Change the point
+Повар выехал к вам|Ошпаз ба назди шумо баромад|The chef is on the way to you
+Повар едет к вам|Ошпаз ба назди шумо меояд|The chef is on the way to you
+Повар рядом|Ошпаз наздик аст|The chef is nearby
+Повар на месте|Ошпаз расид|The chef has arrived
+Повар ещё не в пути|Ошпаз ҳоло набаромадааст|The chef has not left yet
+Появится на карте, когда нажмёт «Я выехал»|Вақте «Ман баромадам»-ро пахш кунад, дар харита пайдо мешавад|Will appear on the map after pressing “I am on my way”
+примерное время|вақти тахминӣ|approximate time
+по прямой до вас|бо хати рост то шумо|in a straight line to you
+по прямой|бо хати рост|in a straight line
+обновлено|навсозӣ шуд|updated
+последнее место: |ҷои охирин: |last place: 
+только что|ҳозир|just now
+минуту назад|як дақиқа пеш|a minute ago
+мин назад|дақ. пеш|min ago
+мин|дақ.|min
+км|км|km
+Откройте сайт в Chrome|Сомонаро дар Chrome кушоед|Open the site in Chrome
+Эта версия приложения ещё не умеет передавать геолокацию. Откройте|Ин нусхаи барнома ҳоло геолокатсияро фиристода наметавонад. Кушоед:|This version of the app cannot share location yet. Open
+в браузере Chrome и нажмите «Я выехал» там.|дар браузери Chrome ва дар он ҷо «Ман баромадам»-ро пахш кунед.|in the Chrome browser and press “I am on my way” there.
+Понятно|Фаҳмо|Got it
+Этот телефон не передаёт геолокацию|Ин телефон геолокатсияро намефиристад|This phone does not share location
+Клиент увидит, как вы едете|Мизоҷ мебинад, ки шумо меоед|The client will see you coming
+Видит только клиент этого заказа и только пока вы в пути|Танҳо мизоҷи ҳамин фармоиш мебинад ва танҳо ҳангоми роҳ|Only the client of this order sees it, and only while you are on the way
+Выключить можно в любой момент. На месте выключится само|Ҳар вақт хомӯш карда метавонед. Пас аз расидан худаш хомӯш мешавад|You can turn it off at any time. It turns off by itself on arrival
+Маршрут не сохраняем, только последнюю точку|Масирро нигоҳ намедорем, танҳо нуқтаи охиринро|We do not save your route, only the last point
+и не блокируйте экран, иначе точка остановится|ва экранро қулф накунед, вагарна нуқта меистад|and do not lock the screen, otherwise the point stops
+Не закрывайте|Напӯшед|Do not close
+Включить геолокацию|Фаъол кардани геолокатсия|Turn on location
+На iPhone: Настройки, затем Конфиденциальность и безопасность, Службы геолокации, Сайты Safari, При использовании. Потом обновите страницу.|Дар iPhone: Настройки, баъд Конфиденциальность и безопасность, Службы геолокации, Сайты Safari, При использовании. Баъд саҳифаро нав кунед.|On iPhone: Settings, then Privacy & Security, Location Services, Safari Websites, While Using. Then refresh the page.
+На Android: нажмите на значок слева от адреса сайта, затем Разрешения, Местоположение, Разрешить. Проверьте, что GPS на телефоне включён.|Дар Android: нишонаи чапи суроғаи сомонаро пахш кунед, баъд Разрешения, Местоположение, Разрешить. Санҷед, ки GPS-и телефон фаъол аст.|On Android: tap the icon to the left of the site address, then Permissions, Location, Allow. Check that GPS is on.
+Не видим GPS. Выйдите на открытое место|GPS намебинем. Ба ҷои кушод бароед|No GPS signal. Step out into the open
+Нет интернета. Отправим, когда вернётся|Интернет нест. Вақте баргардад, мефиристем|No internet. We will send it when it is back
+Место отправлено|Ҷой фиристода шуд|Location sent
+Ищем ваше место|Ҷои шуморо меҷӯем|Finding your location
+Не удалось определить место|Ҷойро муайян карда натавонистем|Could not find your location
+Место неточное. Поправьте метку вручную|Ҷой аниқ нест. Нишонаро дастӣ ислоҳ кунед|The location is not exact. Move the marker by hand
+Место определено неточно, метка может сдвинуться.|Ҷой аниқ муайян нашуд, нишона метавонад ҷой иваз кунад.|The location is not exact, the marker may move.
+Карта не загрузилась. Проверьте интернет и откройте её ещё раз.|Харита кушода нашуд. Интернетро санҷед ва боз кушоед.|The map did not load. Check the internet and open it again.
+Карта|Харита|Map
+Показать всё|Ҳамаро нишон додан|Show everything
+Моё место|Ҷои ман|My location
+Где ваш дом?|Хонаи шумо дар куҷост?|Where is your home?
+Подвиньте карту так, чтобы метка стояла на вашем доме. Точку увидит только повар этого заказа и только после того, как примет его.|Харитаро тавре ҷунбонед, ки нишона дар болои хонаи шумо истад. Нуқтаро танҳо ошпази ҳамин фармоиш мебинад ва танҳо пас аз қабули он.|Move the map so that the marker stands on your home. Only the chef of this order will see the point, and only after accepting it.
+Сохранить точку|Сабти нуқта|Save the point
+Точка сохранена|Нуқта сабт шуд|The point is saved
+Точка должна быть в Таджикистане|Нуқта бояд дар Тоҷикистон бошад|The point must be in Tajikistan
+Я сейчас дома|Ман ҳоло дар хонаам|I am at home now
+Дом клиента|Хонаи мизоҷ|Client's home
+Построить маршрут|Сохтани масир|Get directions
+Пока открыт навигатор, клиент видит последнюю точку.|То навигатор кушода аст, мизоҷ нуқтаи охиринро мебинад.|While the navigator is open, the client sees the last point.
+Нет связи.|Алоқа нест.|No connection.
+Новых данных пока нет. Возможно, у повара нет интернета или погас экран.|Маълумоти нав ҳоло нест. Шояд ошпаз интернет надорад ё экранаш хомӯш шудааст.|No new data yet. The chef may have no internet or the screen is off.
+Режим одного устройства: данные не синхронизируются между людьми. Откройте страницу через claude.ai, чтобы заказы доходили до специалистов.|Реҷаи як дастгоҳ: маълумот байни одамон ҳамоҳанг намешавад. Саҳифаро тавассути claude.ai кушоед, то ки фармоишҳо ба мутахассисон расанд.|Single-device mode: data is not shared between people. Open the page through claude.ai so orders reach specialists.
 Ваш номер телефона|Рақами телефони шумо|Your phone number
-ПОЛУЧИТЬ КОД|КОД ГИРИФТАН|GET CODE
+Получить код|Код гирифтан|Get code
 Войдёте или зарегистрируетесь по номеру. Клиенты и специалисты входят одинаково.|Бо рақам ворид мешавед ё сабти ном мекунед. Муштариён ва мутахассисон якхела ворид мешаванд.|You sign in or register with your number. Clients and specialists sign in the same way.
 SMS-шлюз пока не подключён. Демо-код для|Дарвозаи SMS ҳоло пайваст нест. Рамзи намоишӣ барои|The SMS gateway is not connected yet. Demo code for
 Код из SMS|Рамз аз SMS|Code from SMS
-ВОЙТИ|ВОРИД ШУДАН|SIGN IN
 Другой номер|Рақами дигар|Another number
 Как вас зовут|Номи шумо чист|What is your name
 Имя|Ном|Name
@@ -17,7 +94,7 @@ SMS-шлюз пока не подключён. Демо-код для|Дарво
 Лет опыта|Соли таҷриба|Years of experience
 Что умеете готовить (через запятую)|Чӣ тайёр карда метавонед (бо вергул)|What can you cook (comma separated)
 Плов, самбуса, шурпа, шашлык|Палав, самбӯса, шӯрбо, кабоб|Plov, sambusa, shurpa, kebab
-ЗАРЕГИСТРИРОВАТЬСЯ|САБТИ НОМ|REGISTER
+Зарегистрироваться|Сабти ном|Register
 Введите номер телефона|Рақами телефонро ворид кунед|Enter your phone number
 Введите 9 цифр номера после +992|Баъд аз +992 9 рақамро ворид кунед|Enter the 9 digits after +992
 Номер телефона без +992|Рақами телефон бе +992|Phone number without +992
@@ -81,7 +158,6 @@ SMS-шлюз пока не подключён. Демо-код для|Дарво
 специалист|мутахассис|specialist
 клиент|муштарӣ|client
 Что умеете готовить|Чӣ тайёр карда метавонед|What you can cook
-СОХРАНИТЬ|ЗАХИРА КАРДАН|SAVE
 Выйти|Баромад|Log out
 Заказы клиентов|Фармоишҳои муштариён|Client orders
 Ваша цена:|Нархи шумо:|Your price:
@@ -90,12 +166,13 @@ TJS в час|TJS дар як соат|TJS per hour
 Рейтинг|Рейтинг|Rating
 Телефон:|Телефон:|Phone:
 Нужно приготовить:|Бояд тайёр кард:|To cook:
+Цена|Нарх|Price
+Нужно приготовить|Бояд тайёр кард|To cook
 повар выбирает меню сам|ошпаз менюро худаш интихоб мекунад|the chef chooses the menu
 Продукты:|Маҳсулот:|Groceries:
 закупаете вы, по чеку|шумо мехаред, бо чек|you buy them, with receipt
 покупает клиент|муштарӣ мехарад|the client buys
 вам, после комиссии 12%|ба шумо, баъд аз комиссияи 12%|to you, after the 12% fee
-ПРИНЯТЬ|ҚАБУЛ КАРДАН|ACCEPT
 Отклонить|Рад кардан|Decline
 Отметить выполненным|Иҷрошуда қайд кардан|Mark as completed
 Чат с клиентом|Чат бо муштарӣ|Chat with the client
@@ -116,7 +193,7 @@ TJS в час|TJS дар як соат|TJS per hour
 Когда специалист свободен|Мутахассис кай холӣ аст|When the specialist is free
 Отзывы клиентов|Шарҳҳои муштариён|Client reviews
 Отзывов пока нет. Отзыв можно оставить только после выполненного заказа.|Ҳоло шарҳе нест. Шарҳро танҳо баъд аз фармоиши иҷрошуда гузоштан мумкин аст.|No reviews yet. A review is only possible after a completed order.
-ВЫБРАТЬ ПОВАРА|ОШПАЗРО ИНТИХОБ КАРДАН|CHOOSE THIS CHEF
+Выбрать повара|Ошпазро интихоб кардан|Choose this chef
 На сколько дней нужна еда|Хӯрок барои чанд рӯз лозим аст|For how many days do you need food
 Меньше дней|Камтар рӯз|Fewer days
 Больше дней|Бештар рӯз|More days
@@ -146,10 +223,10 @@ TJS в час|TJS дар як соат|TJS per hour
 Работа должна закончиться до 22:00|Кор бояд то 22:00 тамом шавад|Work must finish by 22:00
 это время уже занято|ин вақт аллакай банд аст|this time is already taken
 Правила отмены: бесплатно за 2 дня до визита и раньше. Позже предоплата не возвращается. Если отменяет специалист, предоплата возвращается полностью. Предоплата передаётся специалисту напрямую, платформа деньги не принимает.|Қоидаҳои бекоркунӣ: ройгон то 2 рӯз пеш аз ташриф ва зудтар. Баъдтар пешпардохт баргардонида намешавад. Агар мутахассис бекор кунад, пешпардохт пурра бармегардад. Пешпардохт ба мутахассис бевосита супорида мешавад, платформа пул қабул намекунад.|Cancellation rules: free up to 2 days before the visit. Later the deposit is not refunded. If the specialist cancels, the deposit is fully refunded. The deposit is paid to the specialist directly; the platform does not accept money.
-ОТПРАВИТЬ ЗАЯВКУ|ДАРХОСТРО ФИРИСТОДАН|SEND REQUEST
+Отправить заявку|Дархостро фиристодан|Send request
 Оцените:|Баҳо диҳед:|Rate:
 Что понравилось?|Чӣ маъқул шуд?|What did you like?
-ОТПРАВИТЬ ОТЗЫВ|ШАРҲРО ФИРИСТОДАН|SEND REVIEW
+Отправить отзыв|Шарҳро фиристодан|Send review
 из 5|аз 5|out of 5
 Чат по заказу|Чат оид ба фармоиш|Order chat
 Напишите первое сообщение|Паёми аввалро нависед|Write the first message
@@ -344,17 +421,16 @@ TJS в час|TJS дар як соат|TJS per hour
 Проверить снова|Боз санҷидан|Check again
 Выбрать другой способ оплаты|Усули дигари пардохтро интихоб кунед|Choose another payment method
 Бронь не подтверждена, заявка специалисту не отправлена, чат закрыт.|Брон тасдиқ нашуд, дархост ба мутахассис фиристода нашуд, чат пӯшида аст.|The booking is not confirmed, the request was not sent to the specialist, the chat is closed.
-ПОВТОРИТЬ ОПЛАТУ|ПАРДОХТРО ТАКРОР КАРДАН|RETRY PAYMENT
+Повторить оплату|Пардохтро такрор кардан|Retry payment
 Бронь подтверждена. Заявка отправлена специалисту, чат открыт.|Брон тасдиқ шуд. Дархост ба мутахассис фиристода шуд, чат кушода аст.|Booking confirmed. The request was sent to the specialist, the chat is open.
-ОТКРЫТЬ ЧАТ|ЧАТРО КУШОДАН|OPEN CHAT
-МОИ БРОНИРОВАНИЯ|БРОНҲОИ МАН|MY BOOKINGS
+Открыть чат|Чатро кушодан|Open chat
 Мои бронирования|Бронҳои ман|My bookings
 Этот способ оплаты пока недоступен|Ин усули пардохт ҳоло дастнорас аст|This payment method is not available yet
 Новая оплаченная заявка|Дархости нави пардохтшуда|New paid request
 Открыть заказ|Кушодани фармоиш|Open order
-ОПЛАТИТЬ|ПАРДОХТ КАРДАН|PAY
+Оплатить|Пардохт кардан|Pay
 Проверить оплату|Пардохтро санҷидан|Check payment
-ПЕРЕЙТИ К ОПЛАТЕ|БА ПАРДОХТ ГУЗАШТАН|GO TO PAYMENT
+Перейти к оплате|Ба пардохт гузаштан|Go to payment
 Оплата онлайн: вся сумма сразу|Пардохти онлайн: тамоми маблағ якбора|Online payment: the full amount at once
 Правила отмены: полный возврат, если специалист отклонил заказ, если вы отменили до его ответа или за 2 дня до визита и раньше. Позже оплата не возвращается. Оплата идёт через банк-партнёр: OSHPAZ не видит и не хранит данные вашей карты.|Қоидаҳои бекоркунӣ: баргардонии пурра, агар мутахассис фармоишро рад кунад, агар шумо пеш аз ҷавоби ӯ ё 2 рӯз пеш аз ташриф ва зудтар бекор кунед. Баъдтар пардохт баргардонида намешавад. Пардохт тавассути бонки шарик мегузарад: OSHPAZ маълумоти корти шуморо намебинад ва нигоҳ намедорад.|Cancellation rules: full refund if the specialist declines the order, or if you cancel before the specialist replies or 2 days before the visit or earlier. Later the payment is not refunded. Payment goes through a partner bank: OSHPAZ does not see or store your card data.
 Чат откроется после оплаты|Чат баъд аз пардохт кушода мешавад|The chat opens after payment
@@ -391,7 +467,6 @@ TJS в час|TJS дар як соат|TJS per hour
 Оплачен|Пардохт шуд|Paid
 Ошибка|Хато|Error
 Возвращён|Баргардонида шуд|Returned
-ПОДТВЕРДИТЬ|ТАСДИҚ КАРДАН|CONFIRM
 Корти Милли|Корти Милли|Korti Milli
 Корти Алиф (Alif)|Корти Алиф (Alif)|Korti Alif (Alif)
 Корти DC (Душанбе Сити)|Корти DC (Душанбе Сити)|Korti DC (Dushanbe City)
@@ -405,7 +480,7 @@ TJS в час|TJS дар як соат|TJS per hour
 Включите уведомления, и мы сообщим, когда специалист ответит или напишет в чат.|Огоҳиро фаъол кунед, мо хабар медиҳем, ки мутахассис ҷавоб дод ё дар чат навишт.|Turn on notifications and we will tell you when the specialist replies or writes in the chat.
 Чтобы получать уведомления на iPhone, добавьте приложение на экран «Домой» (кнопка «Поделиться», затем «На экран Домой») и откройте его оттуда.|Барои гирифтани огоҳӣ дар iPhone барномаро ба экрани «Асосӣ» илова кунед (тугмаи «Мубодила», сипас «Ба экрани асосӣ») ва аз ҳамонҷо кушоед.|To get notifications on iPhone, add the app to your Home Screen (Share button, then Add to Home Screen) and open it from there.
 Уведомления выключены в настройках браузера. Разрешите их для этого сайта, чтобы получать сообщения.|Огоҳӣ дар танзимоти браузер хомӯш аст. Онро барои ин сомона иҷозат диҳед, то паёмҳо гиред.|Notifications are turned off in the browser settings. Allow them for this site to receive messages.
-ВКЛЮЧИТЬ УВЕДОМЛЕНИЯ|ФАЪОЛ КАРДАНИ ОГОҲӢ|TURN ON NOTIFICATIONS
+Включить уведомления|Фаъол кардани огоҳӣ|Turn on notifications
 Не сейчас|Ҳозир не|Not now
 Уведомления включены|Огоҳӣ фаъол шуд|Notifications are on
 Уведомления не разрешены|Огоҳӣ иҷозат дода нашуд|Notifications were not allowed
@@ -423,15 +498,15 @@ TJS в час|TJS дар як соат|TJS per hour
 Отзыв можно оставить только после выполненного заказа|Шарҳро танҳо пас аз иҷрои фармоиш гузоштан мумкин аст|You can leave a review only after a completed order
 Вы специалист?|Шумо мутахассис ҳастед?|Are you a specialist?
 Создайте профиль. После проверки документов его увидят клиенты.|Профил созед. Пас аз санҷиши ҳуҷҷатҳо муштариён онро мебинанд.|Create a profile. Clients will see it after your documents are checked.
-СТАТЬ СПЕЦИАЛИСТОМ|МУТАХАССИС ШУДАН|BECOME A SPECIALIST
+Стать специалистом|Мутахассис шудан|Become a specialist
 Все услуги|Ҳамаи хизматҳо|All services
 На главную|Ба саҳифаи асосӣ|Home
 Главная|Асосӣ|Home
 Войти|Вуруд|Sign in
 Вход или регистрация|Воридшавӣ ё сабти ном|Sign in or register
 Регистрация|Сабти ном|Registration
-ВЫБРАТЬ СПЕЦИАЛИСТА|ИНТИХОБИ МУТАХАССИС|CHOOSE A SPECIALIST
-ВЫБРАТЬ УСЛУГУ|ИНТИХОБИ ХИЗМАТ|CHOOSE A SERVICE
+Выбрать специалиста|Интихоби мутахассис|Choose a specialist
+Выбрать услугу|Интихоби хизмат|Choose a service
 Специалисты, цены и свободное время откроются после входа|Мутахассисон, нархҳо ва вақти холӣ пас аз воридшавӣ кушода мешаванд|Specialists, prices and free time open after you sign in
 По этим условиям никого нет. Измените фильтры.|Бо ин шартҳо касе нест. Филтрҳоро тағйир диҳед.|Nobody matches. Change the filters.
 Проверенных специалистов в этой категории пока нет. Мы добавим их после проверки документов.|Дар ин категория ҳоло мутахассиси санҷидашуда нест. Пас аз санҷиши ҳуҷҷатҳо илова мекунем.|There are no verified specialists in this category yet. We will add them after checking their documents.
@@ -512,7 +587,7 @@ TJS в час|TJS дар як соат|TJS per hour
 Прикрепить файл|Замима кардани файл|Attach a file
 Открыть|Кушодан|Open
 Принять|Қабул кардан|Accept
-СКАЧАТЬ|БОРГИРӢ|DOWNLOAD
+Скачать|Боргирӣ|Download
 Удалить файл|Нест кардани файл|Delete the file
 Подходят фото (JPG, PNG) и PDF|Акс (JPG, PNG) ва PDF мувофиқ аст|Photos (JPG, PNG) and PDF only
 Подходят фото, PDF и DOCX|Акс, PDF ва DOCX мувофиқ аст|Photos, PDF and DOCX only
@@ -527,10 +602,9 @@ TJS в час|TJS дар як соат|TJS per hour
 Отклонить документ?|Ҳуҷҷатро рад мекунед?|Reject the document?
 Причина|Сабаб|Reason
 Например: фото нечёткое|Масалан: акс норавшан аст|For example: the photo is blurry
-ОТКЛОНИТЬ|РАД КАРДАН|REJECT
 Свободное время|Вақти холӣ|Free time
-ЗАКАЗАТЬ УСЛУГУ|ФАРМОИШИ ХИЗМАТ|ORDER A SERVICE
-ЗАКАЗАТЬ|ФАРМОИШ ДОДАН|ORDER
+Заказать услугу|Фармоиши хизмат|Order a service
+Заказать|Фармоиш додан|Order
 Любая|Ҳар кадом|Any
 Языки перевода|Забонҳои тарҷума|Translation languages
 С какого языка|Аз кадом забон|From language
@@ -594,7 +668,7 @@ TJS в час|TJS дар як соат|TJS per hour
 Выкл|Хомӯш|Off
 Изменить|Тағйир додан|Edit
 Услуг пока нет|Ҳоло хизмат нест|No services yet
-ДОБАВИТЬ КАТЕГОРИЮ|ИЛОВАИ КАТЕГОРИЯ|ADD A CATEGORY
+Добавить категорию|Иловаи категория|Add a category
 Выключенная категория или услуга скрыта от клиентов, старые заказы остаются.|Категория ё хизмати хомӯш аз муштариён пинҳон аст, фармоишҳои кӯҳна мемонанд.|A switched-off category or service is hidden from clients; old orders stay.
 Новая категория|Категорияи нав|New category
 Новая услуга|Хизмати нав|New service
@@ -622,7 +696,6 @@ TJS в час|TJS дар як соат|TJS per hour
 Удалить категорию?|Категорияро нест мекунед?|Delete the category?
 Специалисты больше не смогут её предлагать. Старые заказы сохранят название.|Мутахассисон дигар онро пешниҳод карда наметавонанд. Фармоишҳои кӯҳна номро нигоҳ медоранд.|Specialists will no longer be able to offer it. Old orders keep the name.
 Восстановить её будет нельзя.|Онро барқарор кардан мумкин нест.|It cannot be restored.
-УДАЛИТЬ|НЕСТ КАРДАН|DELETE
 Удалено|Нест шуд|Deleted
 Цена считается|Нарх ҳисоб мешавад|Price is counted
 Сколько м² или окон делают за час|Дар як соат чанд м² ё тиреза тоза мекунанд|How many m² or windows are done per hour
@@ -633,7 +706,7 @@ TJS в час|TJS дар як соат|TJS per hour
 Документов пока нет|Ҳоло ҳуҷҷат нест|No documents yet
 Документы не приняты|Ҳуҷҷатҳо қабул нашудаанд|No accepted documents
 У специалиста нет ни одного принятого документа. Клиенты увидят профиль с отметкой «Проверен».|Мутахассис ягон ҳуҷҷати қабулшуда надорад. Муштариён профилро бо нишони «Санҷида шуд» мебинанд.|This specialist has no accepted document. Clients will see the profile marked as verified.
-ВСЁ РАВНО ПОДТВЕРДИТЬ|БА ҲАР ҲОЛ ТАСДИҚ КАРДАН|APPROVE ANYWAY
+Всё равно подтвердить|Ба ҳар ҳол тасдиқ кардан|Approve anyway
 Оборот|Гардиш|Turnover
 Оборот, TJS|Гардиш, TJS|Turnover, TJS
 Комиссия, TJS|Комиссия, TJS|Commission, TJS
@@ -698,8 +771,8 @@ TJS в час|TJS дар як соат|TJS per hour
 Цена за страницу|Нарх барои як саҳифа|Price per page
 Её назначает специалист.|Онро мутахассис муайян мекунад.|The specialist sets it.
 В заказе вы укажете|Дар фармоиш шумо менависед|In the order you will give
-ПОКАЗАТЬ СПЕЦИАЛИСТОВ|НИШОН ДОДАНИ МУТАХАССИСОН|SHOW SPECIALISTS
-ВОЙТИ И ВЫБРАТЬ СПЕЦИАЛИСТА|ВОРИД ШУДАН ВА ИНТИХОБИ МУТАХАССИС|SIGN IN AND CHOOSE A SPECIALIST
+Показать специалистов|Нишон додани мутахассисон|Show specialists
+Войти и выбрать специалиста|Ворид шудан ва интихоби мутахассис|Sign in and choose a specialist
 Проверенных специалистов по этой услуге пока нет. Мы добавим их после проверки документов.|Барои ин хизмат ҳоло мутахассиси санҷидашуда нест. Пас аз санҷиши ҳуҷҷатҳо илова мекунем.|There are no verified specialists for this service yet. We will add them after checking their documents.
 Отметить выполненным можно в день заказа|Иҷрошударо дар рӯзи фармоиш қайд кардан мумкин аст|You can mark it done on the day of the order
 Чат закрыт: заказ завершён|Чат баста шуд: фармоиш анҷом ёфт|The chat is closed: the order is finished
@@ -711,7 +784,7 @@ TJS в час|TJS дар як соат|TJS per hour
 Помощь|Кӯмак|Help
 Сейчас набираем специалистов|Ҳоло мутахассисонро ҷамъ мекунем|We are gathering specialists now
 Напишите, что нужно и когда. Мы подберём человека и ответим вам лично.|Нависед, ки чӣ ва кай лозим аст. Мо шахсро меёбем ва худамон ҷавоб медиҳем.|Tell us what you need and when. We will look for a person and reply to you personally.
-НАПИСАТЬ В WHATSAPP|ДАР WHATSAPP НАВИШТАН|WRITE ON WHATSAPP
+Написать в WhatsApp|Дар WhatsApp навиштан|Write on WhatsApp
 Сообщить, когда появится|Вақте пайдо шавад, хабар диҳед|Tell me when one appears
 Сообщим, как только появится специалист|Ҳамин ки мутахассис пайдо шавад, хабар медиҳем|We will tell you as soon as a specialist appears
 Готово. Мы сообщим вам|Тайёр. Мо ба шумо хабар медиҳем|Done. We will let you know

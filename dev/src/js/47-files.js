@@ -26,13 +26,13 @@ let FURL='';
 async function openFile(ref){const[k,id]=[ref.slice(0,1),ref.slice(2)],x=(k==='d'?D.docs:D.files)[id];if(!x)return;
  sheet('<div class="spin" aria-hidden="true"></div><div class="empty">Загрузка…</div>');
  try{const b=await FILEAPI.get(k==='d'?'osh-docs':'osh-files',x.path);if(FURL)URL.revokeObjectURL(FURL);FURL=URL.createObjectURL(b);const im=/\.(jpg|png|webp)$/.test(x.path);
-  sheet(`<h2 class="d" style="margin-top:28px;font-size:22px;padding-right:50px;overflow-wrap:anywhere" data-nt>${esc(x.name)}</h2>${im?`<img src="${FURL}" alt="" style="display:block;width:100%;border-radius:20px;margin-top:16px">`:''}<a class="btn" style="text-decoration:none" href="${FURL}" download="${esc(String(x.name).replace(/(\.[A-Za-z0-9]{1,8})+$/,'')+x.path.slice(x.path.lastIndexOf('.')))}">СКАЧАТЬ</a>${k==='f'&&x.from===ses?`<button class="btn alt" data-a="fldel" data-id="${esc(x.id)}">Удалить файл</button>`:''}`)}
+  sheet(`<h2 class="d" style="margin-top:28px;font-size:22px;padding-right:50px;overflow-wrap:anywhere" data-nt>${esc(x.name)}</h2>${im?`<img src="${FURL}" alt="" style="display:block;width:100%;border-radius:20px;margin-top:16px">`:''}<a class="btn" style="text-decoration:none" href="${FURL}" download="${esc(String(x.name).replace(/(\.[A-Za-z0-9]{1,8})+$/,'')+x.path.slice(x.path.lastIndexOf('.')))}">Скачать</a>${k==='f'&&x.from===ses?`<button class="btn alt" data-a="fldel" data-id="${esc(x.id)}">Удалить файл</button>`:''}`)}
  catch(e){$('#ov').innerHTML='';toast(sbErr(e))}}
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.type!=='file'||!t.files[0])return;if(t.dataset.doc)upFile(t.files[0],{k:t.dataset.doc});else if(t.dataset.file)upFile(t.files[0],{oid:t.dataset.file});else return;t.value=''});
 function fileAct(a,id){
  if(a==='fopen')openFile(id);
  else if(a==='dcok')saveW('docs',id,{...D.docs[id],st:1,note:''}).then(()=>{render();toast('Документ принят')}).catch(e=>toast(sbErr(e)));
- else if(a==='dcno')sheet(`<h2 class="d" style="margin-top:28px">Отклонить документ?</h2><div class="lb">Причина</div><input class="fld" id="dcn" maxlength="200" placeholder="Например: фото нечёткое" aria-label="Причина"><button class="btn" data-a="dcno2" data-id="${esc(id)}">ОТКЛОНИТЬ</button>`);
+ else if(a==='dcno')sheet(`<h2 class="d" style="margin-top:28px">Отклонить документ?</h2><div class="lb">Причина</div><input class="fld" id="dcn" maxlength="200" placeholder="Например: фото нечёткое" aria-label="Причина"><button class="btn" data-a="dcno2" data-id="${esc(id)}">Отклонить</button>`);
  else if(a==='dcno2')saveW('docs',id,{...D.docs[id],st:2,note:val('dcn')}).then(()=>{$('#ov').innerHTML='';render();toast('Документ отклонён')}).catch(e=>toast(sbErr(e)));
  else if(a==='dcdel'||a==='fldel'){const c=a==='dcdel'?'docs':'files',x=D[c][id];if(!x)return;FILEAPI.rm('osh-'+c,[x.path]).then(()=>{del(c,id);$('#ov').innerHTML='';render();toast('Файл удалён')}).catch(e=>toast(sbErr(e)))}}
 const FACT=['fopen','dcok','dcno','dcno2','dcdel','fldel'];

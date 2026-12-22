@@ -13,7 +13,7 @@ function pushCard(all){const s=pushState();if(s==='off'||s==='sync')return'';
   d=s==='ios'?'Чтобы получать уведомления на iPhone, добавьте приложение на экран «Домой» (кнопка «Поделиться», затем «На экран Домой») и откройте его оттуда.'
    :s==='denied'?'Уведомления выключены в настройках браузера. Разрешите их для этого сайта, чтобы получать сообщения.'
    :chef?'Включите уведомления, и телефон сообщит о новой заявке, даже когда приложение закрыто.':'Включите уведомления, и мы сообщим, когда специалист ответит или напишет в чат.';
- return`<div class="note"><b>${t}</b><div style="margin-top:6px">${d}</div>${s==='ask'?'<button class="btn" style="margin-top:12px" data-a="pushon">ВКЛЮЧИТЬ УВЕДОМЛЕНИЯ</button>':''}${all?'':'<button class="btn alt" style="margin-top:10px" data-a="pushlater">Не сейчас</button>'}</div>`}
+ return`<div class="note"><b>${t}</b><div style="margin-top:6px">${d}</div>${s==='ask'?'<button class="btn" style="margin-top:12px" data-a="pushon">Включить уведомления</button>':''}${all?'':'<button class="btn alt" style="margin-top:10px" data-a="pushlater">Не сейчас</button>'}</div>`}
 function pushGo(oid){if(!ses||!me())return;tab=me().role==='chef'?'inbox':'orders';$('#ov').innerHTML='';render();scrollTo(0,0);
  setTimeout(()=>{const e=document.getElementById('o-'+oid);if(e){e.scrollIntoView({block:'center'});e.classList.add('hl');setTimeout(()=>e.classList.remove('hl'),2500)}},120)}
 function pushBoot(){if(!PUSHAPI)return;PUSHAPI.sync().then(render);

@@ -7,12 +7,14 @@
   "css/50-orders-calendar.css",
   "css/60-splash-admin.css",
   "css/70-payments.css",
-  "css/80-marketplace.css"
+  "css/80-marketplace.css",
+  "css/90-trip.css"
  ],
  "js": [
   "js/00-state.js",
   "js/05-catalog.js",
   "js/06-errors.js",
+  "js/07-icons.js",
   "js/10-payments.js",
   "js/12-push.js",
   "js/20-availability.js",
@@ -29,6 +31,7 @@
   "js/45-legal-account.js",
   "js/46-specialist-form.js",
   "js/47-files.js",
+  "js/48-trip.js",
   "js/50-admin.js",
   "js/52-admin-catalog.js",
   "js/60-views.js",
