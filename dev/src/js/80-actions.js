@@ -25,7 +25,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  else if(a==='bst'){const[k,v]=id.split(':');B[k]=Math.max(k==='rooms'?0:1,Math.min(k==='rooms'?100:5000,(Math.round(+B[k])||0)+ +v));bookView()}
  else if(a==='bswap'){const x=B.lf;B.lf=B.lt;B.lt=x;bookView()}
  else if(a==='amode'){A={...A,step:1,err:'',mode:id};render()}
- else if(a==='sendcode'){const gm=A.mode==='gm',code=String(1000+Math.floor(Math.random()*9000));if(gm){const g=normG(val('gm'));if(!g){A.err='Введите адрес Gmail, например name@gmail.com';render();return}A={...A,step:2,mode:'gm',phone:g.id,email:g.email,code,err:''}}else{const p=norm(val('ph'));if(!p){A.err='Введите 9 цифр номера после +992';render();return}A={...A,step:2,mode:'ph',phone:p,code,err:''}}render()}
+ else if(a==='sendcode'){const gm=A.mode==='gm',code=String(1000+Math.floor(Math.random()*9000));if(gm){const g=normG(val('gm'));if(!g){A.err='Проверьте адрес почты, например name@example.com';render();return}A={...A,step:2,mode:'gm',phone:g.id,email:g.email,code,err:''}}else{const p=norm(val('ph'));if(!p){A.err='Введите 9 цифр номера после +992';render();return}A={...A,step:2,mode:'ph',phone:p,code,err:''}}render()}
  else if(a==='back'){A={step:1,err:'',open:1,mode:A.mode,want:A.want,wsv:A.wsv,join:A.join};render()}
  else if(a==='verify'){if(val('cd')!==A.code){A.err='Неверный код';render();return}if(D.accounts[A.phone]&&D.accounts[A.phone].ban){A.err='Аккаунт заблокирован';render();return}if(D.accounts[A.phone]){ses=A.phone;try{localStorage.setItem('pc2s',ses)}catch(x){}A={step:1,err:''};wantGo();render()}else{A.step=3;A.err='';A.role=A.join?'chef':'client';if(A.join)SF=sfNew(A.want||'');render()}}
  else if(a==='role'){A.role=id;A.err='';if(id==='chef'&&!SF)SF=sfNew('');render()}

@@ -53,8 +53,9 @@ with sync_playwright() as pw:
 
     print('Иностранный гость: номер другой страны')
     f = page(br); click(f, 'lang', 'en'); click(f, 'login'); f.wait_for_timeout(200)
-    if f.locator('[data-a=amode][data-id=gm]').is_visible(): check('подсказка про Gmail на входе по номеру', 'Sign in with Gmail' in f.inner_text('body')); click(f, 'amode', 'gm')
-    login(f, 'anna.schmidt88@gmail.com'); check('код страны по умолчанию +992, подсказка на английском', f.input_value('#cc') == '+992' and 'Replace +992' in f.inner_text('body')); shot(f, 'reg-foreign')
+    if f.locator('[data-a=amode][data-id=gm]').is_visible(): check('подсказка про почту на входе по номеру', 'Sign in with email' in f.inner_text('body')); click(f, 'amode', 'gm')
+    shot(f, 'login-mail-en'); f.fill('#gm', 'anna@'); click(f, 'sendcode'); check('неполный адрес почты отклонён', 'Check your email address' in f.inner_text('.err'))
+    login(f, 'anna.schmidt@outlook.de'); check('код страны по умолчанию +992, подсказка на английском', f.input_value('#cc') == '+992' and 'Replace +992' in f.inner_text('body')); shot(f, 'reg-foreign')
     f.fill('#cc', '+49'); signup(f, 'Anna Schmidt', '12'); click(f, 'register'); check('короткий номер отклонён, код страны не стёрся', 'Check the country code' in f.inner_text('.err') and f.input_value('#cc') == '+49')
     f.fill('#cp', '0151 23456789'); f.check('#age'); click(f, 'register'); f.wait_for_timeout(900)
     check('немецкий номер сохранён', sql("select doc->>'tel' t from public.osh_accounts where doc->>'name'='Anna Schmidt'")[0]['t'] == '4915123456789')

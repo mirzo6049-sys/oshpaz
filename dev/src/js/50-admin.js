@@ -1,7 +1,8 @@
 const isAdm=()=>isAdmin||!!(me()&&me().adm);
 const telOf=id=>{const a=D.accounts[id];return(a&&a.tel)||(/^\d+$/.test(id||'')?id:'')};
 const idLabel=id=>{const a=D.accounts[id];return a&&a.email?a.email:(a&&a.tel?'+'+a.tel:(id&&/^\d+$/.test(id)?'+'+id:''))};
-function normG(v){const m=String(v).trim().toLowerCase().match(/^([a-z0-9._+-]+)@(gmail|googlemail)\.com$/);if(!m)return null;const t=m[1].split('+')[0],l=t.replace(/\./g,'');if(l.length<6||l.length>30)return null;return{id:'g_'+l,email:t+'@gmail.com'}}
+/* any mailbox; one Gmail inbox = one address (dots and +tags do not matter), the server checks the same */
+function normG(v){const s=String(v).trim().toLowerCase(),m=s.match(/^([a-z0-9._+-]+)@(gmail|googlemail)\.com$/);if(!m){const x=s.match(/^([^@\s<>"',;:()]+)@((?:[a-z0-9-]+\.)+[a-z0-9-]{2,})$/);return x&&s.length<=120&&!/^g(oogle)?mail\.com$/.test(x[2])?{id:'m_'+s.replace(/[^a-z0-9]/g,'_').slice(0,60),email:s}:null}const t=m[1].split('+')[0],l=t.replace(/\./g,'');if(l.length<6||l.length>30)return null;return{id:'g_'+l,email:t+'@gmail.com'}}
 function admHead(){return head().replace('Oshpaz</div>','Oshpaz<span class="stt">Админ</span></div>')}
 function admRoom(){
  if(!adminChecked)return head()+'<div class="empty">Проверяем доступ…</div>';

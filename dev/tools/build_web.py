@@ -58,11 +58,11 @@ rep("function banner(){return DB?''", "function banner(){return DB||SBM?''")
 # unique ids across devices
 
 # ---------- auth screen ----------
-rep_re(r'<div class="lb">Ваш Gmail</div><input class="fld" id="gm".*?по адресу Gmail\. Клиенты и специалисты входят одинаково\.</div>',
-       '<div class="lb">Ваш Gmail</div><input class="fld" id="gm" type="email" inputmode="email" placeholder="name@gmail.com" maxlength="60" autocomplete="email">'
+rep_re(r'<div class="lb">Ваша почта</div><input class="fld" id="gm".*?по адресу почты\. Клиенты и специалисты входят одинаково\.</div>',
+       '<div class="lb">Ваша почта</div><input class="fld" id="gm" type="email" inputmode="email" placeholder="name@example.com" maxlength="120" autocomplete="email">'
        '<button class="btn" data-a="sendcode">ПОЛУЧИТЬ КОД</button>${(window.OSH_SB&&OSH_SB.google)?`<div class="mut" style="margin:14px 0 4px;text-align:center">или</div>'
        '<button class="btn alt" data-a="gsign">Войти через Google</button>`:\'\'}<div class="mut" style="margin-top:12px">'
-       'Код придёт на почту. Подходит только адрес gmail.com. Клиенты и специалисты входят одинаково.</div>')
+       'Код придёт на почту. Если письма нет, проверьте папку «Спам». Клиенты и специалисты входят одинаково.</div>')
 rep_re(r'<div class="note">\$\{gm\?\'Письмо пока не отправляется\. Демо-код для\':\'SMS-шлюз пока не подключён\. Демо-код для\'\} \$\{esc\(gm\?A\.email:A\.phone\)\}: <b>\$\{A\.code\}</b></div>',
        '<div class="note">${gm?\'Код отправлен на почту\':\'Код отправлен в Telegram на\'} <b>${gm?esc(A.email):\'+\'+esc(A.phone)}</b></div>')
 rep('id="cd" inputmode="numeric" maxlength="4" placeholder="0000"',
@@ -75,7 +75,6 @@ rep("else if(a==='logout'){ses=null;", "else if(a==='logout'&&SBM){Promise.race(
 rep("function delAccount(id0){", "function delAccount(id0){if(SBM){sbDelAccount(id0);return}")
 # ---------- glossary ----------
 GL_NEW = """Войти через Google|Бо Google ворид шавед|Sign in with Google
-Откроется окно Google. Подходит только адрес gmail.com. Клиенты и специалисты входят одинаково.|Равзанаи Google кушода мешавад. Танҳо суроғаи gmail.com мувофиқ аст. Муштариён ва мутахассисон якхела ворид мешаванд.|A Google window will open. Only gmail.com addresses work. Clients and specialists sign in the same way.
 Код отправлен в Telegram на|Рамз ба Telegram фиристода шуд ба|Code sent to Telegram at
 Введите код из Telegram|Рамзро аз Telegram ворид кунед|Enter the code from Telegram
 Это время уже занято. Выберите другое|Ин вақт банд аст. Вақти дигар интихоб кунед|This time is already taken. Choose another
@@ -95,12 +94,11 @@ GL_NEW = """Войти через Google|Бо Google ворид шавед|Sign 
 Вход по номеру пока не настроен на сервере|Воридшавӣ бо рақам ҳоло дар сервер танзим нашудааст|Phone sign-in is not set up on the server yet
 Нет связи с сервером|Бо сервер алоқа нест|No connection to the server
 Ошибка. Попробуйте ещё раз|Хато. Боз кӯшиш кунед|Error. Try again
-Подходит только адрес Gmail (gmail.com)|Танҳо суроғаи Gmail (gmail.com) мувофиқ аст|Only a Gmail address (gmail.com) works
 Не удалось определить аккаунт|Аккаунтро муайян карда натавонистем|Could not identify the account
 Не удалось войти через Google|Бо Google ворид шуда натавонистем|Could not sign in with Google
 Код отправлен на почту|Рамз ба почта фиристода шуд|Code sent to your email
 или|ё|or
-Код придёт на почту. Подходит только адрес gmail.com. Клиенты и специалисты входят одинаково.|Рамз ба почта меояд. Танҳо суроғаи gmail.com мувофиқ аст. Муштариён ва мутахассисон якхела ворид мешаванд.|The code will arrive by email. Only gmail.com addresses work. Clients and specialists sign in the same way.
+Код придёт на почту. Если письма нет, проверьте папку «Спам». Клиенты и специалисты входят одинаково.|Рамз ба почта меояд. Агар нома набошад, папкаи «Спам»-ро санҷед. Муштариён ва мутахассисон якхела ворид мешаванд.|The code will arrive by email. If you do not see it, check your spam folder. Clients and specialists sign in the same way.
 """
 rep("const GL=`", "const GL=`" + GL_NEW)
 
@@ -191,7 +189,7 @@ function resetLocal(){if(DB){DB.close();DB=null}D={...EMPTY(),cats:D.cats,svcs:D
 async function sbAfter(){if(sbBusy||SBID)return;sbBusy=true;
  try{const{data:{session}}=await SB.auth.getSession();if(!session){ready=true;render();return}
   const r=await SB.rpc('osh_my_id');
-  if(r.error||!r.data){const em=session.user&&session.user.email;await SB.auth.signOut();A={...A,step:1,open:1,mode:em?'gm':'ph',err:em?'Подходит только адрес Gmail (gmail.com)':'Не удалось определить аккаунт'};ready=true;render();return}
+  if(r.error||!r.data){const em=session.user&&session.user.email;await SB.auth.signOut();A={...A,step:1,open:1,mode:em?'gm':'ph',err:em?'Эта почта не подходит. Укажите другую':'Не удалось определить аккаунт'};ready=true;render();return}
   const id=r.data;SBID=id;await startData();await PAYAPI.cfg().catch(()=>{});
   if(D.accounts[id]){ses=id;if(A.want)wantGo();else{A={step:1,err:''};tab=''}}
   else{const g=!!session.user.email,gg=g?normG(session.user.email||''):null;ses=null;if(A.join)SF=sfNew(A.want||'');A={...A,open:1,step:3,err:'',mode:g?'gm':'ph',phone:id,tel:g?'':String(session.user.phone||'').replace(/\D/g,''),email:gg?gg.email:'',role:A.join?'chef':'client'}}
@@ -216,7 +214,7 @@ async function sbSend(){if(A.mode==='gm'||OSH_SB.phone===false){return sbSendMai
  const ct=await tsGet();const{error}=await SB.auth.signInWithOtp({phone:'+'+p,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
  if(error){tsPre();A={...A,open:1,step:1,mode:'ph',err:sbErr(error)};render();if($('#ph'))$('#ph').value=raw;return}
  A={...A,open:1,step:2,mode:'ph',phone:p,err:''};render()}
-async function sbSendMail(){const raw=val('gm'),g=normG(raw);if(!g){A.err='Введите адрес Gmail, например name@gmail.com';render();if($('#gm'))$('#gm').value=raw;return}
+async function sbSendMail(){const raw=val('gm'),g=normG(raw);if(!g){A.err='Проверьте адрес почты, например name@example.com';render();if($('#gm'))$('#gm').value=raw;return}
  const b=$('[data-a=sendcode]');if(b){b.disabled=true;b.textContent='…'}
  const ct=await tsGet();const{error}=await SB.auth.signInWithOtp({email:g.email,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
  if(error){tsPre();A={...A,open:1,step:1,mode:'gm',err:sbErr(error)};render();if($('#gm'))$('#gm').value=raw;return}

@@ -23,7 +23,7 @@ SMS-шлюз пока не подключён. Демо-код для|Дарво
 Номер телефона без +992|Рақами телефон бе +992|Phone number without +992
 Код страны|Рамзи кишвар|Country code
 Номер другой страны? Замените +992 на свой код.|Рақами кишвари дигар? Ба ҷойи +992 рамзи кишвари худро нависед.|Number from another country? Replace +992 with your country code.
-Номер другой страны? Войдите через Gmail.|Рақами кишвари дигар? Бо Gmail ворид шавед.|Number from another country? Sign in with Gmail.
+Номер другой страны? Войдите по почте.|Рақами кишвари дигар? Бо почта ворид шавед.|Number from another country? Sign in with email.
 Проверьте код страны и номер телефона|Рамзи кишвар ва рақами телефонро санҷед|Check the country code and phone number
 Неверный код|Рамз нодуруст аст|Wrong code
 Введите имя|Номро ворид кунед|Enter your name
@@ -196,9 +196,10 @@ TJS в час|TJS дар як соат|TJS per hour
 Мне есть 18 лет|Ман 18-сола ҳастам|I am 18 or older
 Подтвердите, что вам есть 18 лет|Тасдиқ кунед, ки шумо 18-сола ҳастед|Confirm that you are 18 or older
 Телефон|Телефон|Phone
-Ваш Gmail|Gmail-и шумо|Your Gmail
-Введите адрес Gmail, например name@gmail.com|Суроғаи Gmail-ро ворид кунед, масалан name@gmail.com|Enter a Gmail address, e.g. name@gmail.com
-Войдёте или зарегистрируетесь по адресу Gmail. Клиенты и специалисты входят одинаково.|Бо суроғаи Gmail ворид мешавед ё сабти ном мекунед. Муштариён ва мутахассисон якхела ворид мешаванд.|You sign in or register with your Gmail address. Clients and specialists sign in the same way.
+Ваша почта|Почтаи шумо|Your email
+Почта|Почта|Email
+Проверьте адрес почты, например name@example.com|Суроғаи почтаро санҷед, масалан name@example.com|Check your email address, e.g. name@example.com
+Войдёте или зарегистрируетесь по адресу почты. Клиенты и специалисты входят одинаково.|Бо суроғаи почта ворид мешавед ё сабти ном мекунед. Муштариён ва мутахассисон якхела ворид мешаванд.|You sign in or register with your email address. Clients and specialists sign in the same way.
 Письмо пока не отправляется. Демо-код для|Нома ҳоло фиристода намешавад. Рамзи намоишӣ барои|Email sending is not connected yet. Demo code for
 Код из письма|Рамз аз нома|Code from the email
 Другой адрес|Суроғаи дигар|Another address
@@ -647,7 +648,7 @@ TJS в час|TJS дар як соат|TJS per hour
 Оценка|Баҳо|Rating
 Не удалось удалить|Нест кардан нашуд|Could not delete
 Проверка «я не робот» не прошла. Обновите страницу и попробуйте ещё раз|Санҷиши «ман робот нестам» нагузашт. Саҳифаро нав кунед ва боз кӯшиш кунед|The robot check failed. Refresh the page and try again
-Этот Gmail уже зарегистрирован. Войдите через него|Ин Gmail аллакай сабти ном шудааст. Бо он ворид шавед|This Gmail is already registered. Sign in with it
+Эта почта уже зарегистрирована. Войдите через неё|Ин почта аллакай сабти ном шудааст. Бо он ворид шавед|This email is already registered. Sign in with it
 Онлайн-оплата сейчас отключена|Пардохти онлайн ҳоло хомӯш аст|Online payment is off now
 Банк временно недоступен. Попробуйте позже или выберите другой способ|Банк муваққатан дастнорас аст. Баъдтар кӯшиш кунед ё роҳи дигарро интихоб кунед|The bank is temporarily unavailable. Try later or choose another method
 Этот заказ уже нельзя оплатить|Ин фармоишро дигар пардохт кардан мумкин нест|This order can no longer be paid
@@ -656,7 +657,7 @@ TJS в час|TJS дар як соат|TJS per hour
 Автоматический возврат недоступен: верните деньги вручную|Баргардонии худкор дастнорас аст: пулро дастӣ баргардонед|Automatic refund is unavailable: refund manually
 Включите хотя бы один способ оплаты|Ҳадди ақал як роҳи пардохтро фаъол кунед|Turn on at least one payment method
 Слишком часто. Подождите немного|Хеле зуд-зуд. Каме интизор шавед|Too often. Wait a little
-Вход только через Gmail|Воридшавӣ танҳо бо Gmail|Sign in with Gmail only
+Эта почта не подходит. Укажите другую|Ин почта мувофиқ нест. Дигарашро нависед|This email address does not work. Use another one
 Нужен номер Таджикистана (+992)|Рақами Тоҷикистон (+992) лозим аст|A Tajikistan number (+992) is required
 Ожидает|Интизор|Pending
 Отменён|Бекор шуд|Cancelled
