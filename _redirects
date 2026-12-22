@@ -1,3 +1,7 @@
+# «О нас» и ссылка из Instagram ведут на официальный сайт (после покупки домена поменять адрес здесь)
+/about https://oshpaz.framer.website/ 302
+/about.html https://oshpaz.framer.website/ 302
+/about/ https://oshpaz.framer.website/ 302
 # working files live in the same repository but are not part of the site
 /dev/* / 302
 /android/* / 302
