@@ -13,7 +13,7 @@ const catOf=c=>(c&&c.cat)||'chef';
 const kindOf=c=>(catG(catOf(c))||{kind:'basic'}).kind;
 const LANGS=()=>(catG('trans')||{}).langs||[];
 const lname=id=>L3(LANGS().find(l=>l.id===id)||{ru:String(id||'').toUpperCase()});
-const cimg=(c,w)=>!c||!c.img?'':/^https/.test(c.img)?`${c.img}?w=${w||640}&h=${w||640}&fit=crop&q=72&auto=format`:esc(c.img);
+const cimg=(c,w)=>!c||!c.img?'':/^https/.test(c.img)?`${c.img}?w=${w||640}&h=${w||640}&fit=crop&q=72&auto=format`:esc(w>640?c.img.replace(/^(cat-[a-z]+)\.jpg$/,'$1-wide.jpg'):c.img);/* cat-*.jpg: a square crop for cards and a -wide one for headers */
 /* line icons, one per category kind, drawn for this app */
 const ICO={
  chef:'<path d="M7 14.6a4.1 4.1 0 1 1 1.9-7.8 4.2 4.2 0 0 1 7.6.3A3.9 3.9 0 1 1 17 14.6"/><path d="M7 11.8V20h10v-8.2M10 16.4V20M14 16.4V20"/>',

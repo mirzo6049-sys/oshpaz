@@ -36,6 +36,9 @@
 /splash.jpg
   Cache-Control: public, max-age=86400
 
+/cat-*
+  Cache-Control: public, max-age=86400
+
 /kurutob.jpg
   Cache-Control: public, max-age=86400
 
