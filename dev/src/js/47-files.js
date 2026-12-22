@@ -26,7 +26,7 @@ let FURL='';
 async function openFile(ref){const[k,id]=[ref.slice(0,1),ref.slice(2)],x=(k==='d'?D.docs:D.files)[id];if(!x)return;
  sheet('<div class="spin" aria-hidden="true"></div><div class="empty">Загрузка…</div>');
  try{const b=await FILEAPI.get(k==='d'?'osh-docs':'osh-files',x.path);if(FURL)URL.revokeObjectURL(FURL);FURL=URL.createObjectURL(b);const im=/\.(jpg|png|webp)$/.test(x.path);
-  sheet(`<h2 class="d" style="margin-top:28px;font-size:22px;padding-right:50px;overflow-wrap:anywhere" data-nt>${esc(x.name)}</h2>${im?`<img src="${FURL}" alt="" style="display:block;width:100%;border-radius:20px;margin-top:16px">`:''}<a class="btn" style="text-decoration:none" href="${FURL}" download="${esc(x.name)}">СКАЧАТЬ</a>${k==='f'&&x.from===ses?`<button class="btn alt" data-a="fldel" data-id="${esc(x.id)}">Удалить файл</button>`:''}`)}
+  sheet(`<h2 class="d" style="margin-top:28px;font-size:22px;padding-right:50px;overflow-wrap:anywhere" data-nt>${esc(x.name)}</h2>${im?`<img src="${FURL}" alt="" style="display:block;width:100%;border-radius:20px;margin-top:16px">`:''}<a class="btn" style="text-decoration:none" href="${FURL}" download="${esc(String(x.name).replace(/(\.[A-Za-z0-9]{1,8})+$/,'')+x.path.slice(x.path.lastIndexOf('.')))}">СКАЧАТЬ</a>${k==='f'&&x.from===ses?`<button class="btn alt" data-a="fldel" data-id="${esc(x.id)}">Удалить файл</button>`:''}`)}
  catch(e){$('#ov').innerHTML='';toast(sbErr(e))}}
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.type!=='file'||!t.files[0])return;if(t.dataset.doc)upFile(t.files[0],{k:t.dataset.doc});else if(t.dataset.file)upFile(t.files[0],{oid:t.dataset.file});else return;t.value=''});
 function fileAct(a,id){

@@ -39,7 +39,9 @@ const okind=o=>o.kind||'chef',feeOf=o=>o.fee==null?PAY.fee:+o.fee;
 const oname=o=>o.sn?nt(L3(o.sn)):cn(o.cat);
 const oday=o=>o.days>1&&!o.nos?fd(o.date)+' – '+fd(addD(o.date,o.days-1)):fd(o.date);
 const owhen=o=>o.nos?'Готово к '+fd(o.date):oday(o)+', '+esc(o.time);
-const oplace=o=>[o.di,o.addr].filter(Boolean).map(esc).join(', ');
+/* before the specialist accepts, the address is in a separate table that only the client and the administrator can read */
+const oaddr=o=>o.addr||(D.addr[o.id]||{}).addr||'';
+const oplace=o=>[o.di,oaddr(o)].filter(Boolean).map(esc).join(', ');
 function owhat(o){const k=okind(o),r=[];
  if(o.qty)r.push(nf(o.qty)+' '+(UQ[o.unit]||''));if(o.rooms)r.push(o.rooms+' комн.');if(o.freq)r.push(FRQ[o.freq]||'');
  if(!o.nos)r.push((o.qty?'≈ ':'')+(o.days>1?o.days+' дн. × ':'')+o.hrs+' ч');

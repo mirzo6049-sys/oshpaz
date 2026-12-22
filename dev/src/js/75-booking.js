@@ -39,5 +39,5 @@ function bookDoc(oid){const c=B.c,Q=B.Q,k=B.k,d={id:oid,cid:c.id,cat:catOf(c),ki
  if(k==='clean'){d.freq=B.freq;if(Q.u!=='window')d.rooms=B.rooms}if(k==='guide'&&B.lng)d.lng=B.lng;if(k==='trans'){d.lf=B.lf;d.lt=B.lt;d.fmt=Q.u==='page'?'file':B.fmt}return d}
 /* repeat an order, or book the next regular cleaning */
 function reBook(o){const c=D.chefs[o.cid];if(!c||c.ban||c.ver===false){toast('Специалист сейчас недоступен');return}openBook(o.cid,o.svc);const reg=o.st===3&&FRD[o.freq];
- Object.assign(B,{ppl:Math.min(o.ppl||1,c.max||1),auto:0,dishes:(o.dishes||[]).filter(d=>(c.menu||[]).includes(d)),addr:o.addr||'',note:reg?o.note||'':''});if(!o.qty){B.days=o.days;B.hrs=o.hrs}
+ Object.assign(B,{ppl:Math.min(o.ppl||1,c.max||1),auto:0,dishes:(o.dishes||[]).filter(d=>(c.menu||[]).includes(d)),addr:oaddr(o),note:reg?o.note||'':''});if(!o.qty){B.days=o.days;B.hrs=o.hrs}
  ['qty','rooms','freq','lng','lf','lt'].forEach(k=>{if(o[k]!=null)B[k]=o[k]});if(o.fmt&&o.fmt!=='file')B.fmt=o.fmt;if(!o.nos)B.time=o.time;if(o.di&&areas(c).includes(o.di))B.di=o.di;if(reg)B.date=nextD(o);bookView()}

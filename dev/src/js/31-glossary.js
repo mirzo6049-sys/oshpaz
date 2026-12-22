@@ -696,4 +696,6 @@ TJS в час|TJS дар як соат|TJS per hour
 В заказе вы укажете|Дар фармоиш шумо менависед|In the order you will give
 ПОКАЗАТЬ СПЕЦИАЛИСТОВ|НИШОН ДОДАНИ МУТАХАССИСОН|SHOW SPECIALISTS
 ВОЙТИ И ВЫБРАТЬ СПЕЦИАЛИСТА|ВОРИД ШУДАН ВА ИНТИХОБИ МУТАХАССИС|SIGN IN AND CHOOSE A SPECIALIST
-Проверенных специалистов по этой услуге пока нет. Мы добавим их после проверки документов.|Барои ин хизмат ҳоло мутахассиси санҷидашуда нест. Пас аз санҷиши ҳуҷҷатҳо илова мекунем.|There are no verified specialists for this service yet. We will add them after checking their documents.`;
+Проверенных специалистов по этой услуге пока нет. Мы добавим их после проверки документов.|Барои ин хизмат ҳоло мутахассиси санҷидашуда нест. Пас аз санҷиши ҳуҷҷатҳо илова мекунем.|There are no verified specialists for this service yet. We will add them after checking their documents.
+Отметить выполненным можно в день заказа|Иҷрошударо дар рӯзи фармоиш қайд кардан мумкин аст|You can mark it done on the day of the order
+Чат закрыт: заказ завершён|Чат баста шуд: фармоиш анҷом ёфт|The chat is closed: the order is finished`;

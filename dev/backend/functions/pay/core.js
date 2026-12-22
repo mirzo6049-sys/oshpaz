@@ -29,7 +29,7 @@ export function makeHandler({ db, env, fetchFn }) {
   const E = (k) => env(k) || '';
   const APP_URL = () => (E('APP_URL') || 'https://oshpaz.pages.dev').replace(/\/+$/, '');
   const FN_URL = () => `${E('SUPABASE_URL').replace(/\/+$/, '')}/functions/v1/pay`;
-  const ORIGINS = ['https://oshpaz.pages.dev', 'https://oshpaz.tj', 'https://www.oshpaz.tj', 'http://localhost:8765', 'http://localhost:8766'];
+  const ORIGINS = ['https://oshpaz.pages.dev', 'https://oshpaz.tj', 'https://www.oshpaz.tj'];
   let sandboxSecret = null;
 
   const cors = (req) => {
@@ -76,6 +76,11 @@ export function makeHandler({ db, env, fetchFn }) {
     if (error) throw error;
     return data;
   }
+  // strangers may knock on the webhook all day: write down the first 60 bad signatures an hour, not millions
+  async function badSignature(payload) {
+    const { count } = await db.from('osh_payment_events').select('id', { count: 'exact', head: true }).eq('kind', 'webhook_bad_signature').gt('at', new Date(Date.now() - 36e5).toISOString());
+    if ((count || 0) < 60) await logEvent(null, 'webhook_bad_signature', false, payload);
+  }
   async function logEvent(paymentId, kind, ok, payload) {
     await db.from('osh_payment_events').insert({ payment_id: paymentId || null, kind, ok, payload: payload || {} });
   }
@@ -109,6 +114,7 @@ export function makeHandler({ db, env, fetchFn }) {
     if (r.status !== 200 || !b.status || !b.token) return null;
     const want = await alifToken(cfg.id, cfg.pwd, String(b.orderId || ref) + String(b.status) + String(b.transactionId || ''));
     if (!safeEq(want, String(b.token))) return null;
+    if (b.orderId != null && String(b.orderId) !== ref) return null; // the answer must be about this very payment
     return { status: String(b.status), txn: b.transactionId == null ? null : String(b.transactionId), amount: b.amount, orderId: String(b.orderId || ref) };
   }
   async function alifCancel(cfg, txn, amount, reason) {
@@ -199,7 +205,7 @@ export function makeHandler({ db, env, fetchFn }) {
     let b; try { b = await req.json(); } catch { return json(req, { error: 'bad_request' }, 400); }
     if (b && (b.event === 'cancel' || b.event === 'confirm')) {
       const want = await alifToken(cfg.id, cfg.pwd, cfg.id + String(b.transaction_id || b.transactionId || '') + String(b.status || ''));
-      if (!safeEq(want, String(b.token || ''))) { await logEvent(null, 'webhook_bad_signature', false, { event: b.event }); return json(req, { error: 'bad_signature' }, 401); }
+      if (!safeEq(want, String(b.token || ''))) { await badSignature({ event: b.event }); return json(req, { error: 'bad_signature' }, 401); }
       if (b.event === 'cancel' && ['ok', 'canceled', 'cancelled', 'success'].includes(String(b.status))) {
         const { data: p } = await db.from('osh_payments').select('merchant_ref').eq('provider_txn', String(b.transaction_id || b.transactionId)).maybeSingle();
         if (p) await apply(p.merchant_ref, 'refunded', String(b.transaction_id || b.transactionId), null, null, 'alif-cancel', { event: 'cancel' });
@@ -209,7 +215,7 @@ export function makeHandler({ db, env, fetchFn }) {
     const orderId = String(b.orderId || b.order_id || ''), st = String(b.status || ''), txn = String(b.transactionId || '');
     const want = await alifToken(cfg.id, cfg.pwd, orderId + st + txn);
     if (!orderId || !safeEq(want, String(b.token || ''))) {
-      await logEvent(null, 'webhook_bad_signature', false, { ref: orderId.slice(0, 40) });
+      await badSignature({ ref: orderId.slice(0, 40) });
       return json(req, { error: 'bad_signature' }, 401);
     }
     // never trust the callback body alone: re-read the transaction from Alif
@@ -224,7 +230,7 @@ export function makeHandler({ db, env, fetchFn }) {
     let b; try { b = await req.json(); } catch { return json(req, { error: 'bad_request' }, 400); }
     const sec = await getSandboxSecret();
     const want = await hmacHex(sec, `cb|${b.ref}|${b.status}|${b.txn}|${b.amount}|${b.cur}`);
-    if (!safeEq(want, String(b.sig || ''))) { await logEvent(null, 'webhook_bad_signature', false, { src: 'sandbox' }); return json(req, { error: 'bad_signature' }, 401); }
+    if (!safeEq(want, String(b.sig || ''))) { await badSignature({ src: 'sandbox' }); return json(req, { error: 'bad_signature' }, 401); }
     const r = await apply(String(b.ref), String(b.status), b.txn, b.amount, b.cur, 'sandbox-webhook', { reason: b.reason });
     return json(req, { ok: true, result: r.result });
   }
@@ -284,6 +290,7 @@ export function makeHandler({ db, env, fetchFn }) {
 
   async function handle(req) {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
+    if (Number(req.headers.get('content-length') || 0) > 20000) return json(req, { error: 'too_large' }, 413);
     const path = new URL(req.url).pathname.replace(/\/+$/, '');
     try {
       if (path.endsWith('/create') && req.method === 'POST') return await create(req);

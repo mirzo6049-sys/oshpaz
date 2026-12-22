@@ -34,6 +34,8 @@ def login(p, mail):
 def signup(p, name, tel):
     p.fill('#nm', name); p.fill('#cp', tel); p.check('#age')
 def order(oid=None): return sql('select doc from public.osh_orders order by created_at desc limit 1')[0]['doc']
+def today(): return (datetime.datetime.utcnow() + datetime.timedelta(hours=5)).date().isoformat()
+def day(oid): sql("with a as materialized (select set_config('osh.sys','1',true)) update public.osh_orders set doc = doc || jsonb_build_object('date', $1::text) from a where id=$2", [today(), oid])
 def st(): return order()['st']
 def overflow(p): return p.evaluate("(()=>{const s=document.querySelector('.sheet');return document.documentElement.scrollWidth>innerWidth+1||(s&&s.scrollWidth>s.clientWidth+1)})()")
 
@@ -93,7 +95,7 @@ with sync_playwright() as pw:
     click(cl, 'send'); toast(cl, 'Заявка отправлена'); o = order(); check('уборка в базе', (o['work'], o['qty'], o['rooms'], o['freq'], o['svc'], o['st']) == (270, 60, 3, 'week', 'clean_flat', 0), o); clean = o['id']
     def go(cat):
         click(cl, 'tab', 'home'); click(cl, 'gocat', cat)
-    go('guide'); click(cl, 'open'); click(cl, 'book'); click(cl, 'pp'); click(cl, 'hp'); click(cl, 'bset', 'lng:en'); cl.fill('[data-a=ba]', 'Площадь Дусти'); shot(cl, 'book-guide', False); click(cl, 'send'); toast(cl, 'Заявка отправлена'); o = order(); check('гид в базе', (o['work'], o['hrs'], o['ppl'], o['lng'], o['addr']) == (750, 5, 3, 'en', 'Площадь Дусти'), o); guide = o['id']
+    go('guide'); click(cl, 'open'); click(cl, 'book'); click(cl, 'pp'); click(cl, 'hp'); click(cl, 'bset', 'lng:en'); cl.fill('[data-a=ba]', 'Площадь Дусти'); shot(cl, 'book-guide', False); click(cl, 'send'); toast(cl, 'Заявка отправлена'); o = order(); check('гид в базе', (o['work'], o['hrs'], o['ppl'], o['lng'], o.get('addr')) == (750, 5, 3, 'en', None), o); cl.wait_for_timeout(300); check('клиент видит своё место встречи', 'Площадь Дусти' in cl.inner_text(f"#o-{o['id']}")); guide = o['id']
     go('trans'); click(cl, 'open'); cl.locator('[data-a=book][data-svc=trans_oral]').click(); cl.select_option('[data-b=lf]', 'en'); check('языки не совпадают', cl.input_value('[data-b=lf]') != cl.input_value('[data-b=lt]')); click(cl, 'bset', 'fmt:online'); check('онлайн: адреса нет', cl.locator('[data-a=ba]').count() == 0); shot(cl, 'book-trans', False); click(cl, 'send'); toast(cl, 'Заявка отправлена'); o = order(); check('переводчик в базе', (o['work'], o['lf'], o['fmt'], o.get('addr')) == (240, 'en', 'online', '') and o['lt'] in ('ru', 'tg'), o)
     go('trans'); click(cl, 'open'); cl.locator('[data-a=book][data-svc=trans_docs]').click(); cl.fill('[data-b=qty]', '7'); click(cl, 'send'); toast(cl, 'Заявка отправлена'); o = order(); check('письменный перевод: 420, без часов', (o['work'], o.get('nos'), o['fmt']) == (420, 1, 'file'), o); doc = o['id']
     cl.locator(f'[data-file="{doc}"]').set_input_files(PDF); toast(cl, 'Файл загружен'); check('документ прикреплён к заказу', sql('select count(*)::int n from public.osh_files')[0]['n'] == 1)
@@ -105,8 +107,8 @@ with sync_playwright() as pw:
     c2.fill('[data-a=bd]', od['date']); c2.wait_for_timeout(200); hrs = int(od['time'].split(':')[0]); c2.select_option('[data-a=bt]', f"{hrs}:00"); check('занятое время помечено в форме', 'занято' in c2.inner_text('.sheet .err')); click(c2, 'closex'); click(c2, 'tab', 'orders'); check('чужие заказы не видны', c2.locator('.ol .oc').count() == 0)
 
     print('Обработка заказов')
-    s = P['clean']; click(s, 'tab', 'inbox'); s.wait_for_selector('[data-a=acc]'); check('адрес скрыт до принятия', 'Рудаки 10' not in s.inner_text('#app')); shot(s, 'inbox-clean'); click(s, 'acc'); s.wait_for_selector('text=Рудаки 10'); check('адрес открыт после принятия', True)
-    cl.wait_for_selector(f'[data-a=dep][data-id="{clean}"]'); click(cl, 'dep', clean); s.wait_for_selector('[data-a=done]'); click(s, 'chat'); s.fill('#mt', 'Салом! Буду в 9'); click(s, 'msend'); s.wait_for_timeout(400); click(s, 'closex')
+    s = P['clean']; click(s, 'tab', 'inbox'); s.wait_for_selector('[data-a=acc]'); check('адрес скрыт до принятия, его нет и в данных', 'Рудаки 10' not in s.inner_text('#app') and 'Рудаки 10' not in s.evaluate('JSON.stringify(D)')); shot(s, 'inbox-clean'); click(s, 'acc'); s.wait_for_selector('text=Рудаки 10'); check('адрес открыт после принятия', True)
+    cl.wait_for_selector(f'[data-a=dep][data-id="{clean}"]'); click(cl, 'dep', clean); s.wait_for_selector('text=Отметить выполненным можно в день заказа'); check('раньше дня заказа завершить нельзя', s.locator('[data-a=done]').count() == 0); day(clean); od['date'] = today(); s.wait_for_selector('[data-a=done]'); click(s, 'chat'); s.fill('#mt', 'Салом! Буду в 9'); click(s, 'msend'); s.wait_for_timeout(400); click(s, 'closex')
     cl.wait_for_timeout(700); click(cl, 'chat', clean); check('сообщение дошло', 'Салом! Буду в 9' in cl.inner_text('#msgs')); shot(cl, 'chat', False); click(cl, 'closex')
     click(s, 'done'); cl.wait_for_selector(f'[data-a=rvo][data-id="{clean}"]'); click(cl, 'rvo', clean); cl.fill('#rvt', 'Очень чисто'); click(cl, 'rvsend'); cl.wait_for_timeout(700)
     check('кнопка следующей уборки через неделю', 'Следующая уборка' in cl.inner_text(f'#o-{clean}')); click(cl, 'rep', clean); nd = (datetime.date.fromisoformat(od['date']) + datetime.timedelta(7)).isoformat(); check('дата +7 дней и параметры сохранены', cl.input_value('[data-a=bd]') == nd and cl.input_value('[data-b=qty]') == '60'); click(cl, 'closex')
@@ -127,11 +129,13 @@ with sync_playwright() as pw:
     print('Онлайн-оплата: тестовый режим')
     click(ad, 'atab', 'pay'); ad.wait_for_timeout(400); click(ad, 'apm', 'test'); click(ad, 'apmok', 'test'); ad.wait_for_timeout(600)
     sql("update public.osh_settings set value = value || '{\"providers\":{\"alif\":true,\"korti_milli\":true,\"dc\":false}}'::jsonb where key='payments'")
-    click(c2, 'open'); click(c2, 'book'); c2.wait_for_timeout(500); c2.fill('[data-a=ba]', 'Айни 3'); check('кнопка «Перейти к оплате»', 'ПЕРЕЙТИ К ОПЛАТЕ' in A(c2, 'send').inner_text()); click(c2, 'send'); c2.wait_for_selector('.pm'); o = order(); check('ждёт оплаты, комиссия 20%', (o['st'], o['fee']) == (10, 20), o); shot(c2, 'pay', False)
+    c2.reload(); c2.wait_for_timeout(1800); c2.evaluate("document.getElementById('splash')?.remove()"); click(c2, 'gocat', 'clean'); click(c2, 'open'); click(c2, 'book'); c2.wait_for_timeout(500); check('обычный клиент тестовую оплату не видит', 'ОТПРАВИТЬ ЗАЯВКУ' in A(c2, 'send').inner_text()); c2.fill('[data-a=ba]', 'Айни 9'); click(c2, 'send'); toast(c2, 'Заявка отправлена'); check('и его заказ не «ждёт оплаты»', order()['st'] == 0)
+    py = page(br); click(py, 'login'); login(py, 'boss.admin@gmail.com'); click(py, 'gocat', 'clean')
+    click(py, 'open'); click(py, 'book'); py.wait_for_timeout(500); py.fill('[data-a=ba]', 'Айни 3'); check('кнопка «Перейти к оплате»', 'ПЕРЕЙТИ К ОПЛАТЕ' in A(py, 'send').inner_text()); click(py, 'send'); py.wait_for_selector('.pm'); o = order(); check('ждёт оплаты, комиссия 20%', (o['st'], o['fee']) == (10, 20), o); shot(py, 'pay', False)
     click(ad, 'app', 'dc'); toast(ad, 'нужен договор'); check('Душанбе Сити нельзя включить без договора', True); check('специалист не видит неоплаченный заказ', not sql("select 1 from public.osh_msgs where oid=$1", [o['id']]) and s.locator(f"#o-{o['id']}").count() == 0)
-    click(c2, 'pgo', 'alif'); c2.wait_for_timeout(2500); c2.evaluate("document.getElementById('splash')?.remove()"); check('возврат от банка сам по себе не даёт «оплачено»', order()['st'] == 10 and not order().get('paid')); ref = sql('select merchant_ref r, amount a from public.osh_payments order by created_at desc limit 1')[0]
-    sql("select public.osh_pay_apply($1,'ok','T1',$2::numeric,'TJS','bank','{}')", [ref['r'], ref['a']]); c2.wait_for_selector('.pk.ok', timeout=9000); check('после подтверждения банком: оплачено', order()['paid'] == 1 and order()['st'] == 0); s.wait_for_timeout(700); shot(c2, 'paid', False)
-    click(c2, 'pbk'); sql("select 1"); ad.evaluate("1"); click(ad, 'apm', 'off'); click(ad, 'apmok', 'off')
+    click(py, 'pgo', 'alif'); py.wait_for_timeout(2500); py.evaluate("document.getElementById('splash')?.remove()"); check('возврат от банка сам по себе не даёт «оплачено»', order()['st'] == 10 and not order().get('paid')); ref = sql('select merchant_ref r, amount a from public.osh_payments order by created_at desc limit 1')[0]
+    sql("select public.osh_pay_apply($1,'ok','T1',$2::numeric,'TJS','bank','{}')", [ref['r'], ref['a']]); py.wait_for_selector('.pk.ok', timeout=9000); check('после подтверждения банком: оплачено', order()['paid'] == 1 and order()['st'] == 0); s.wait_for_timeout(700); shot(py, 'paid', False)
+    click(py, 'pbk'); py.context.close(); click(ad, 'apm', 'off'); click(ad, 'apmok', 'off')
 
     print('Аккаунты')
     pid = sql("select id from public.osh_chefs where doc->>'cat'='guide'")[0]['id']; click(gd, 'tab', 'me'); click(gd, 'delacc'); click(gd, 'delok'); toast(gd, 'Аккаунт удалён'); check('гид удалён вместе с документами', not sql('select 1 from public.osh_docs where cid=$1', [pid]) and not sql("select 1 from storage.objects where name like $1", [pid + '/%']))

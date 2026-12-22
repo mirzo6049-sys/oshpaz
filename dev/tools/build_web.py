@@ -162,7 +162,7 @@ LAYER = r"""
 /* ===== hosted mode: Supabase (phone SMS, Google, shared database) ===== */
 const SB=SBM?window.supabase.createClient(OSH_SB.url,OSH_SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}}):null;
 function mkDB(){
- const T={accounts:'osh_accounts',chefs:'osh_chefs',orders:'osh_orders',msgs:'osh_msgs',dph:'osh_dph',busy:'osh_busy',cats:'osh_cats',svcs:'osh_svcs',rvw:'osh_reviews',docs:'osh_docs',files:'osh_files'},cache={},cbs={};
+ const T={accounts:'osh_accounts',chefs:'osh_chefs',orders:'osh_orders',msgs:'osh_msgs',dph:'osh_dph',busy:'osh_busy',cats:'osh_cats',svcs:'osh_svcs',rvw:'osh_reviews',docs:'osh_docs',files:'osh_files',addr:'osh_addr'},cache={},cbs={};
  Object.keys(T).forEach(c=>cache[c]={});
  const sel=c=>c==='busy'?'order_id,chef_id,d1,d2,s,e':'id,doc',dd=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
  const conv=(c,r)=>c==='busy'?[r.order_id,{id:r.order_id,cid:r.chef_id,date:r.d1,days:dd(r.d1,r.d2)+1,time:r.s+':00',hrs:r.e-r.s,st:0}]:[r.id,r.doc];
@@ -196,7 +196,7 @@ function mkDB(){
  };
  return api}
 function snap(c,s){const m={},old=D[c];s.docs.forEach(d=>m[d.id]=d.data());D[c]=m;persist();attachPh();if(NT[c])notify(c,old,m);NT[c]=1;if(c==='msgs'&&$('#msgs'))chat(CH.oid);later()}
-async function startData(){if(DB)return;const d=mkDB();await d.loadAll();DB=d;['cats','svcs','accounts','chefs','orders','msgs','busy','dph','rvw','docs','files'].forEach(c=>DB.collection(c).onSnapshot(s=>snap(c,s)));DB.subscribe()}
+async function startData(){if(DB)return;const d=mkDB();await d.loadAll();DB=d;['cats','svcs','accounts','chefs','orders','msgs','busy','dph','rvw','docs','files','addr'].forEach(c=>DB.collection(c).onSnapshot(s=>snap(c,s)));DB.subscribe()}
 function resetLocal(){if(DB){DB.close();DB=null}D={...EMPTY(),cats:D.cats,svcs:D.svcs};SBID=null;ses=null;NT={};A={step:1,err:''};SF=null;F=F0();tab='';CH={};ready=true;$('#ov').innerHTML='';render()}
 async function sbAfter(){if(sbBusy||SBID)return;sbBusy=true;
  try{const{data:{session}}=await SB.auth.getSession();if(!session){ready=true;render();return}
@@ -254,7 +254,7 @@ if(SBM)PAYAPI={
  async call(path,body){const{data:{session}}=await SB.auth.getSession();if(!session)throw new Error('unauthorized');
   const r=await fetch(OSH_SB.url+'/functions/v1/pay'+path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token,apikey:OSH_SB.key},body:JSON.stringify(body||{})});
   let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.error)throw new Error(j.error||('http_'+r.status));return j},
- async place(oid,doc){await DB.collection('orders').doc(oid).set(doc);await DB.resync('orders');return D.orders[oid]},
+ async place(oid,doc){await DB.collection('orders').doc(oid).set(doc);await DB.resync('addr');await DB.resync('orders');return D.orders[oid]},
  create:(oid,p)=>PAYAPI.call('/create',{order_id:oid,provider:p}),
  status:oid=>PAYAPI.call('/status',{order_id:oid}),
  sync:()=>DB?DB.resync('orders'):Promise.resolve(),
@@ -308,7 +308,7 @@ CSP = ("default-src 'self'; script-src 'self' https://challenges.cloudflare.com 
        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
        "img-src 'self' data: blob: https://images.unsplash.com; "
        "connect-src 'self' https://" + SBH + " wss://" + SBH + " https://images.unsplash.com https://challenges.cloudflare.com; "
-       "object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'")
+       "object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests")
 s = s.replace('<head>', '<head><meta http-equiv="Content-Security-Policy" content="' + CSP + '">', 1)
 assert 'Content-Security-Policy' in s
 

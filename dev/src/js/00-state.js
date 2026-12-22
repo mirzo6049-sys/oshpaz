@@ -1,9 +1,11 @@
+/* the only home of the app is oshpaz.pages.dev (later oshpaz.tj): a copy on another host has no protective headers */
+if(/\.github\.io$/.test(location.hostname))location.replace('https://oshpaz.pages.dev/');
 const PHOTO=(document.querySelector('#splash img')||{}).src||'';
 {const st=document.createElement('style');st.textContent='.phb{background:url('+PHOTO+') 50% 53%/100% auto no-repeat}';document.head.appendChild(st)}
 const SP=['Национальная кухня','Гриль','Выпечка','Европейская','Еда на неделю'];
 const DISTR=['Исмоили Сомони','Сино','Фирдавси','Шохмансур'];
 const BG=['#ffd9bf','#f9d0d6','#ffe0b8','#fbd9cc','#fde1c4','#f7cdd4'];
-const COL=['accounts','chefs','orders','msgs','dph','busy','cats','svcs','rvw','docs','files'];
+const COL=['accounts','chefs','orders','msgs','dph','busy','cats','svcs','rvw','docs','files','addr'];
 const EMPTY=()=>Object.fromEntries(COL.map(c=>[c,{}]));
 let D=EMPTY(),PD='',NT={},DB=null,ready=false,isAdmin=false,ADM=location.hash==='#admin',admTab='ov',admCf='all',admOs='all',adminChecked=false,CH={},ses=null,tab='',A={step:1,err:''},B={},selDay='',F0=()=>({q:'',sp:'',svc:'',sort:'r',fav:0,d:'',city:'',lng:'',cat:''}),F=F0(),SF=null,AC='',ACS='',R={};
 try{const x=JSON.parse(localStorage.getItem('pc2')||'null');if(x)D=Object.assign(D,x.D||{});ses=localStorage.getItem('pc2s')}catch(e){}

@@ -12,7 +12,7 @@ create table auth.users(id uuid primary key default gen_random_uuid(), email tex
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.uid', true), '')::uuid $$;
 grant usage on schema auth, storage, public to anon, authenticated; grant execute on function auth.uid() to anon, authenticated;
 create table storage.buckets(id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
-create table storage.objects(id uuid primary key default gen_random_uuid(), bucket_id text, name text, owner_id text, unique(bucket_id, name));
+create table storage.objects(id uuid primary key default gen_random_uuid(), bucket_id text, name text, owner_id text, metadata jsonb, created_at timestamptz default now(), unique(bucket_id, name));
 alter table storage.objects enable row level security; grant select, insert, update, delete on storage.objects to anon, authenticated;
 create function net.http_post(url text, headers jsonb default '{}', body jsonb default '{}', timeout_milliseconds int default 1000) returns bigint language sql as $$ select 1::bigint $$;
 create table vault.decrypted_secrets(name text, decrypted_secret text);
