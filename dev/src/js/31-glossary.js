@@ -143,7 +143,7 @@ TJS в час|TJS дар як соат|TJS per hour
 Работа должна закончиться до 22:00|Кор бояд то 22:00 тамом шавад|Work must finish by 22:00
 это время уже занято|ин вақт аллакай банд аст|this time is already taken
 Правила отмены: бесплатно за 2 дня до визита и раньше. Позже предоплата не возвращается. Если отменяет специалист, предоплата возвращается полностью. Предоплата передаётся специалисту напрямую, платформа деньги не принимает.|Қоидаҳои бекоркунӣ: ройгон то 2 рӯз пеш аз ташриф ва зудтар. Баъдтар пешпардохт баргардонида намешавад. Агар мутахассис бекор кунад, пешпардохт пурра бармегардад. Пешпардохт ба мутахассис бевосита супорида мешавад, платформа пул қабул намекунад.|Cancellation rules: free up to 2 days before the visit. Later the deposit is not refunded. If the specialist cancels, the deposit is fully refunded. The deposit is paid to the specialist directly; the platform does not accept money.
-ОТПРАВИТЬ ЗАЯВКУ|ДАРХОСТРО БА ОШПАЗ ФИРИСТОДАН|SEND REQUEST TO THE CHEF
+ОТПРАВИТЬ ЗАЯВКУ|ДАРХОСТРО ФИРИСТОДАН|SEND REQUEST
 Оцените:|Баҳо диҳед:|Rate:
 Что понравилось?|Чӣ маъқул шуд?|What did you like?
 ОТПРАВИТЬ ОТЗЫВ|ШАРҲРО ФИРИСТОДАН|SEND REVIEW
@@ -342,7 +342,7 @@ TJS в час|TJS дар як соат|TJS per hour
 Бронь не подтверждена, заявка специалисту не отправлена, чат закрыт.|Брон тасдиқ нашуд, дархост ба мутахассис фиристода нашуд, чат пӯшида аст.|The booking is not confirmed, the request was not sent to the specialist, the chat is closed.
 ПОВТОРИТЬ ОПЛАТУ|ПАРДОХТРО ТАКРОР КАРДАН|RETRY PAYMENT
 Бронь подтверждена. Заявка отправлена специалисту, чат открыт.|Брон тасдиқ шуд. Дархост ба мутахассис фиристода шуд, чат кушода аст.|Booking confirmed. The request was sent to the specialist, the chat is open.
-ОТКРЫТЬ ЧАТ|ЧАТРО БО ОШПАЗ КУШОДАН|OPEN CHAT WITH THE CHEF
+ОТКРЫТЬ ЧАТ|ЧАТРО КУШОДАН|OPEN CHAT
 МОИ БРОНИРОВАНИЯ|БРОНҲОИ МАН|MY BOOKINGS
 Мои бронирования|Бронҳои ман|My bookings
 Этот способ оплаты пока недоступен|Ин усули пардохт ҳоло дастнорас аст|This payment method is not available yet
@@ -423,7 +423,7 @@ TJS в час|TJS дар як соат|TJS per hour
 Все услуги|Ҳамаи хизматҳо|All services
 На главную|Ба саҳифаи асосӣ|Home
 Главная|Асосӣ|Home
-Войти|Ворид шудан|Sign in
+Войти|Вуруд|Sign in
 Вход или регистрация|Воридшавӣ ё сабти ном|Sign in or register
 Регистрация|Сабти ном|Registration
 ВЫБРАТЬ СПЕЦИАЛИСТА|ИНТИХОБИ МУТАХАССИС|CHOOSE A SPECIALIST

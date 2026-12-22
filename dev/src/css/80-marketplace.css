@@ -43,7 +43,7 @@ h1.hq{font-size:clamp(36px,10.400vw,64px);max-width:11em;text-wrap:balance}.hs2{
 @media(max-width:350px){.ctd{font-size:11.500px}.two{grid-template-columns:1fr}}
 
 @media(max-width:699px){.top .seg button{min-width:33px;height:44px;padding:0 4px}.top{flex-wrap:nowrap}.lgn{padding:0 13px;height:44px}.tg{width:44px;height:44px;flex:none}.top .logo{font-size:17px;gap:6px}}
-@media(max-width:365px){.top{flex-wrap:wrap}}
+.top .logo{white-space:nowrap}@media(max-width:430px){.top .lgo{width:32px;height:32px}.top .logo{font-size:15.5px;gap:5px;letter-spacing:-.02em}.top .seg button{min-width:29px;padding:0 3px;font-size:11.5px}.top .lgn{padding:0 11px;font-size:13px;white-space:nowrap}}@media(max-width:365px){.top{flex-wrap:wrap}}
 .drw>div:first-child{flex:1 1 140px!important}.alist{align-items:start}.sum{border-radius:36px 36px 36px 60px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}:root[data-theme="dark"]{color-scheme:dark}:root[data-theme="light"]{color-scheme:light}
 
