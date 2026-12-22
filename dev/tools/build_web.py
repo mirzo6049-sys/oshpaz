@@ -36,7 +36,7 @@ rep('<title>oshpaz.tj — услуги проверенных специалис
     '<meta property="og:type" content="website"><meta property="og:site_name" content="oshpaz.tj">'
     '<meta property="og:title" content="oshpaz.tj — услуги проверенных специалистов в Таджикистане">'
     '<meta property="og:description" content="Повар на дом, уборка, гид и переводчик: выберите специалиста и удобное время.">'
-    '<meta property="og:url" content="https://oshpaz.pages.dev/"><meta property="og:image" content="https://oshpaz.pages.dev/img/og.jpg">'
+    '<meta property="og:url" content="https://oshpaz.pages.dev/"><meta property="og:image" content="https://oshpaz.pages.dev/assets/img/og.jpg">'
     '<meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image">'
     '<title>oshpaz.tj — услуги проверенных специалистов в Таджикистане</title>'
     '<script src="config.js"></script><script src="vendor/supabase.js"></script>')

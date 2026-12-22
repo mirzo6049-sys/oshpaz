@@ -9,9 +9,9 @@
 - `dev/tools/build_src.py` — собирает однофайловую версию; `dev/tools/build_web.py` — делает из неё сайт (вход через Supabase, PAYAPI, PUSHAPI, CSP).
 - `dev/backend/` — `base.sql` (схема до 22.12), `migrations/20261222_marketplace.sql` (собирается `tools/gen_migration.py`; на сервере применена тремя частями marketplace_1..3), `20261224_security.sql` (проверка защиты 22.12), edge-функции `pay`, `push`.
 - Роль специалиста в базе по-прежнему `chef`, таблица `osh_chefs` хранит всех специалистов (поле `doc.cat`), заказы — `osh_orders` (`doc.cat/kind/svc`). Цена, комиссия, занятость и рабочие часы проверяются триггером `osh_t_orders_ins`. Документы — `osh_docs` + закрытое хранилище `osh-docs`, файлы заказа — `osh_files` + `osh-files`. Публичные отзывы — `osh_reviews` (заполняет триггер).
-- Страница /about: `dev/src/about.html` → `dev/tools/build_about.py` (4 услуги, специалистам, компаниям; слои фото в `img/`, картинка для ссылок `img/og.jpg` — `dev/photo_posts/og.py`). Старый лендинг для Тильды (только повара): `dev/tools/tilda_collage.py` → `tilda/oshpaz-collage.html`.
+- Страница /about: `dev/src/about.html` → `dev/tools/build_about.py` (4 услуги, специалистам, компаниям; слои фото в `assets/img/`, картинка для ссылок `assets/img/og.jpg` — `dev/photo_posts/og.py`). Старый лендинг для Тильды (только повара): `dev/tools/tilda_collage.py` → `tilda/oshpaz-collage.html`.
 - Лист ожидания: `osh_wait` + `osh_counts()` (`20261225_waitlist.sql`), экран `44-waitlist.js`: пока в категории нет специалистов, клиент пишет в WhatsApp или жмёт «Сообщить, когда появится»; после проверки специалиста ждущим уходит push. Список виден в админке, «Обзор».
-- Шрифты лежат у нас в `fonts/` (Montserrat, Inter). Дата «сегодня» всегда по Душанбе (`tjNow` в 00-state).
+- Шрифты лежат у нас в `assets/fonts/` (Montserrat, Inter). Дата «сегодня» всегда по Душанбе (`tjNow` в 00-state).
 - В корне: `index.html` (сгенерирован, руками не править), `sw.js`, `config.js`, `_headers` — правятся руками.
 
 ## Сборка и выкладка

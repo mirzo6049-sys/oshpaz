@@ -64,8 +64,8 @@
 /ig/*
   X-Robots-Tag: noindex
 
-/fonts/*
+/assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-/img/*
+/assets/img/*
   Cache-Control: public, max-age=86400
