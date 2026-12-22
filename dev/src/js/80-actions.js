@@ -1,6 +1,10 @@
 function toast(m,x){document.querySelectorAll('.toast:not(#offb)').forEach(t=>t.remove());const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.dataset.nt='';e.textContent=tr(m)+(x?' '+x:'');document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 const val=id=>($('#'+id)||{}).value||'';
 const norm=s=>{let d=String(s).replace(/\D/g,'');if(d.startsWith('992')&&d.length===12)d=d.slice(3);else if(d.startsWith('00992')&&d.length===14)d=d.slice(5);else if(d.length===10&&d[0]==='0')d=d.slice(1);return d.length===9?'992'+d:''};
+/* contact phone from any country: code box + number, or the whole number starting with + or 00 */
+const normTel=(cc,s)=>{s=String(s).trim();const full=/^(\+|00)/.test(s);let c=String(cc||'992').replace(/\D/g,'').replace(/^00/,''),d=s.replace(/\D/g,'');if(!d)return'';
+ if(full)d=d.replace(/^00/,'');else if(c==='992')return norm(s);else{if(c==='7'&&d.length===11&&/^[78]/.test(d))d=d.slice(1);else if(c!=='39')d=d.replace(/^0/,'');d=c+d}
+ return d.startsWith('992')?(d.length===12?d:''):/^[1-9]\d{7,14}$/.test(d)?d:''};
 function upd(id,fn){const o=D.orders[id];if(!o)return;fn(o);put('orders',id,o);render()}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,id=el.dataset.id;
  if(a==='close'){if(e.target===el)$('#ov').innerHTML='';return}if(a==='closex'){$('#ov').innerHTML='';return}
@@ -27,7 +31,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  else if(a==='role'){A.role=id;A.err='';if(id==='chef'&&!SF)SF=sfNew('');render()}
  else if(a==='register'){if(A.busy)return;const name=(A.name||'').trim(),gm=A.mode==='gm',fail=m=>{A.err=m;A.busy=0;render()};
   if(!name){fail('Введите имя');return}
-  const tel=gm?norm(A.cp||''):(A.tel||A.phone);if(!tel){fail('Введите телефон для связи');return}
+  const tel=gm?normTel(A.cc,A.cp||''):(A.tel||A.phone);if(!tel){fail((A.cp||'').trim()?'Проверьте код страны и номер телефона':'Введите телефон для связи');return}
   const ph=A.phone,role=A.role||'client',email=gm?A.email:'';let sd=null;
   if(role==='chef'){const r=sfDoc({id:ph,name,ver:false});if(r.err){fail(r.err);return}sd=r.doc}
   if(!A.age){fail('Подтвердите, что вам есть 18 лет');return}

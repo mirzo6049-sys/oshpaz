@@ -51,6 +51,16 @@ with sync_playwright() as pw:
         check(f'каждая услуга {c} открывается по нажатию', True); g.go_back(); g.wait_for_timeout(150); check('кнопка «Назад» возвращает на главную', g.locator('.ct').count() == 4)
     click(g, 'gocat', 'clean'); shot(g, 'guest-cat'); g.go_back()
 
+    print('Иностранный гость: номер другой страны')
+    f = page(br); click(f, 'lang', 'en'); click(f, 'login'); f.wait_for_timeout(200)
+    if f.locator('[data-a=amode][data-id=gm]').is_visible(): check('подсказка про Gmail на входе по номеру', 'Sign in with Gmail' in f.inner_text('body')); click(f, 'amode', 'gm')
+    login(f, 'anna.schmidt88@gmail.com'); check('код страны по умолчанию +992, подсказка на английском', f.input_value('#cc') == '+992' and 'Replace +992' in f.inner_text('body')); shot(f, 'reg-foreign')
+    f.fill('#cc', '+49'); signup(f, 'Anna Schmidt', '12'); click(f, 'register'); check('короткий номер отклонён, код страны не стёрся', 'Check the country code' in f.inner_text('.err') and f.input_value('#cc') == '+49')
+    f.fill('#cp', '0151 23456789'); f.check('#age'); click(f, 'register'); f.wait_for_timeout(900)
+    check('немецкий номер сохранён', sql("select doc->>'tel' t from public.osh_accounts where doc->>'name'='Anna Schmidt'")[0]['t'] == '4915123456789')
+    T = lambda c, n: f.evaluate('([c,n])=>normTel(c,n)', [c, n])
+    check('разбор номеров', [T('+992', '90 123 45 67'), T('+992', '+1 (202) 555-0123'), T('+7', '8 916 123-45-67'), T('+992', '0049 151 23456789'), T('+86', '138 0013 8000'), T('+992', '12345'), T('+39', '06 1234 5678')] == ['992901234567', '12025550123', '79161234567', '4915123456789', '8613800138000', '', '390612345678'])
+
     print('Специалисты: регистрация во всех четырёх категориях')
     P = {}
     SPEC = {'chef': ('Фирӯз Назаров', lambda p: (click(p, 'sfs', 'chef_national'), p.fill('[data-sf=rate]', '80'), p.fill('[data-sf=menu]', 'Плов, Курутоб'))),
