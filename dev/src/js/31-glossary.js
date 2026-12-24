@@ -499,6 +499,9 @@ TJS в час|TJS дар як соат|TJS per hour
 Вы специалист?|Шумо мутахассис ҳастед?|Are you a specialist?
 Создайте профиль. После проверки документов его увидят клиенты.|Профил созед. Пас аз санҷиши ҳуҷҷатҳо муштариён онро мебинанд.|Create a profile. Clients will see it after your documents are checked.
 Стать специалистом|Мутахассис шудан|Become a specialist
+Сначала войдите, затем откроется анкета. Регистрация бесплатная.|Аввал ворид шавед, баъд анкета кушода мешавад. Сабти ном ройгон аст.|Sign in first, then your application form will open. Registration is free.
+Очень низкая цена. Клиент закажет именно по ней.|Нарх хеле паст аст. Мизоҷ маҳз бо ҳамин нарх фармоиш медиҳад.|This price is very low. Clients will order at exactly this price.
+Цена очень низкая. Исправьте её или нажмите кнопку ещё раз, если всё верно|Нарх хеле паст аст. Онро ислоҳ кунед ё агар дуруст бошад, тугмаро боз пахш кунед|The price is very low. Correct it, or press the button again if it is right
 Все услуги|Ҳамаи хизматҳо|All services
 На главную|Ба саҳифаи асосӣ|Home
 Главная|Асосӣ|Home

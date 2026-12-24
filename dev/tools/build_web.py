@@ -77,6 +77,7 @@ rep("function delAccount(id0){", "function delAccount(id0){if(SBM){sbDelAccount(
 GL_NEW = """Войти через Google|Бо Google ворид шавед|Sign in with Google
 Код отправлен в Telegram на|Рамз ба Telegram фиристода шуд ба|Code sent to Telegram at
 Введите код из Telegram|Рамзро аз Telegram ворид кунед|Enter the code from Telegram
+Введите код из письма|Рамзро аз нома ворид кунед|Enter the code from the email
 Это время уже занято. Выберите другое|Ин вақт банд аст. Вақти дигар интихоб кунед|This time is already taken. Choose another
 Нет доступа|Дастрасӣ нест|No access
 Аккаунт уже существует|Аккаунт аллакай вуҷуд дорад|Account already exists
@@ -191,7 +192,7 @@ async function sbAfter(){if(sbBusy||SBID)return;sbBusy=true;
   const r=await SB.rpc('osh_my_id');
   if(r.error||!r.data){const em=session.user&&session.user.email;await SB.auth.signOut();A={...A,step:1,open:1,mode:em?'gm':'ph',err:em?'Эта почта не подходит. Укажите другую':'Не удалось определить аккаунт'};ready=true;render();return}
   const id=r.data;SBID=id;await startData();await PAYAPI.cfg().catch(()=>{});
-  if(D.accounts[id]){ses=id;if(A.want)wantGo();else{A={step:1,err:''};tab=''}}
+  if(D.accounts[id]){joinOff();ses=id;if(A.join&&D.accounts[id].role==='chef'){A={step:1,err:''};tab='me'}else if(A.want)wantGo();else{A={step:1,err:''};tab=''}}
   else{const g=!!session.user.email,gg=g?normG(session.user.email||''):null;ses=null;if(A.join)SF=sfNew(A.want||'');A={...A,open:1,step:3,err:'',mode:g?'gm':'ph',phone:id,tel:g?'':String(session.user.phone||'').replace(/\D/g,''),email:gg?gg.email:'',role:A.join?'chef':'client'}}
   ready=true;render();payResume();payAuto();pushBoot();tripBoot()}
  catch(e){ready=true;A={...A,step:1,open:1,err:sbErr(e)};render()}
@@ -219,7 +220,7 @@ async function sbSendMail(){const raw=val('gm'),g=normG(raw);if(!g){A.err='Пр�
  const ct=await tsGet();const{error}=await SB.auth.signInWithOtp({email:g.email,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
  if(error){tsPre();A={...A,open:1,step:1,mode:'gm',err:sbErr(error)};render();if($('#gm'))$('#gm').value=raw;return}
  A={...A,open:1,step:2,mode:'gm',phone:g.id,email:g.email,err:''};render()}
-async function sbVerify(){const t=val('cd').replace(/\s/g,'');if(!/^\d{4,10}$/.test(t)){A.err='Введите код из Telegram';render();return}
+async function sbVerify(){const t=val('cd').replace(/\s/g,'');if(!/^\d{4,10}$/.test(t)){A.err=A.mode==='gm'?'Введите код из письма':'Введите код из Telegram';render();return}
  const b=$('[data-a=verify]');if(b){b.disabled=true;b.textContent='…'}
  const{error}=await SB.auth.verifyOtp(A.mode==='gm'?{email:A.email,token:t,type:'email'}:{phone:'+'+A.phone,token:t,type:'sms'});
  if(error){A.err=sbErr(error);render();return}

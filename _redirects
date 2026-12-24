@@ -2,6 +2,13 @@
 /about https://oshpaz.framer.website/ 302
 /about.html https://oshpaz.framer.website/ 302
 /about/ https://oshpaz.framer.website/ 302
+# короткие ссылки для специалистов: сразу вход и анкета
+/join /?join 302
+/join/ /?join 302
+/join/chef /?join=chef 302
+/join/clean /?join=clean 302
+/join/guide /?join=guide 302
+/join/trans /?join=trans 302
 # working files live in the same repository but are not part of the site
 /dev/* / 302
 /android/* / 302
