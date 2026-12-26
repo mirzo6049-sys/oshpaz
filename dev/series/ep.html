@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-cyrillic-900-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:P;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2);unicode-range:U+0000-03FF,U+2000-22FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-cyrillic-800-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2);unicode-range:U+0000-03FF,U+2000-22FF}
+@font-face{font-family:M;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-cyrillic-600-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:M;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2);unicode-range:U+0000-03FF,U+2000-22FF}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#v{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:M}
+.s{position:absolute;inset:0;overflow:hidden;display:none}.s img.i{position:absolute;left:0;top:0;height:1920px;width:1080px;object-fit:cover}.s img.w{width:auto;max-width:none}
+.g{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 24%,transparent 52%,rgba(0,0,0,.78) 84%)}
+.t{position:absolute;left:50px;right:50px;bottom:430px;text-align:center;font-weight:800;font-size:76px;line-height:1.14;letter-spacing:-.02em;text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 34px rgba(0,0,0,.85)}
+.n{position:absolute;left:56px;top:250px;padding:12px 30px 14px 26px;border-left:8px solid #e2b34c;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25))}.n b{display:block;font:900 52px P;letter-spacing:.01em}.n i{font-style:normal;font-weight:600;font-size:34px;color:#f0dcae}
+.gold{font-family:P;font-weight:900;background:linear-gradient(#fff3c4,#e8bd55 42%,#a86f16 55%,#f6d987 78%,#b77f20);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #3a2406) drop-shadow(0 14px 26px rgba(0,0,0,.8))}
+#fl{position:absolute;inset:0;background:#fff;opacity:0}#vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.5))}
+#ti{position:absolute;left:0;right:0;text-align:center}#ts{font-weight:800;font-size:46px;letter-spacing:.3em;color:#f3dfae;margin-top:14px;text-shadow:0 3px 16px #000}</style><div id="v"></div><script>
+/* engine for every episode after the first: scenes come from epN.json (see ep2.json) */
+const E=EP_JSON,C=E.scenes,DUR=E.dur,$=i=>document.getElementById(i),c=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),o=x=>1-Math.pow(1-c(x),3),io=x=>{x=c(x);return x*x*(3-2*x)},m=(a,b,k)=>a+(b-a)*k;
+let h='';C.forEach((s,j)=>{h+=`<div class="s" id="s${j}"><img class="i ${s.pan?'w':''}" id="i${j}" src="${s.img}" style="transform-origin:${s.org||'50% 35%'}"><div class="g"></div>${s.tag?`<div class="n" id="n${j}"><b>${s.tag[0]}</b><i>${s.tag[1]}</i></div>`:''}<div class="t" id="t${j}" style="${s.css||''}">${s.line||''}</div></div>`});
+$('v').innerHTML=h+'<div id="vg"></div><div id="fl"></div>';
+const TI=C.findIndex(s=>s.title),EN=C.length-1;
+$('s'+TI).insertAdjacentHTML('beforeend',`<div id="ti" style="top:${C[TI].ty||300}px"><div class="gold" style="font-size:158px;letter-spacing:-.01em;line-height:1.1">Ошпазовы</div><div id="ts">${C[TI].title}</div></div>`);
+$('s'+EN).insertAdjacentHTML('beforeend',`<div style="position:absolute;inset:0;background:rgba(6,5,4,.66)"></div><div id="e1" class="gold" style="position:absolute;left:0;right:0;top:360px;text-align:center;font-size:118px;line-height:1.08">${E.end[0]}</div><div id="e2" style="position:absolute;left:60px;right:60px;top:730px;text-align:center;font-weight:800;font-size:66px;line-height:1.2">${E.end[1]}</div><div id="e3" style="position:absolute;left:0;right:0;top:950px;text-align:center"><span style="display:inline-block;background:#fff;color:#1f5c45;font-weight:800;font-size:58px;line-height:1.25;padding:28px 54px;border-radius:44px">${E.end[2]}</span></div><div id="e4" style="position:absolute;left:0;right:0;top:1200px;display:flex;justify-content:center;align-items:center;gap:20px;font-weight:800;font-size:50px"><img src="logo.png" style="width:100px;height:100px;border-radius:50%">oshpaz.tj</div>`);
+function R(t){let n=0;while(n<EN&&t>=C[n+1].t)n++;const s=C[n],u=t-s.t,d=(n<EN?C[n+1].t:DUR)-s.t;C.forEach((_,j)=>$('s'+j).style.display=j==n?'block':'none');
+let z=m(1.03,1.13,u/d),x=0,y=0,r=0,f=n&&!s.soft?.35*Math.exp(-u*14):0;const sh=(a,k)=>{x+=Math.sin(t*83)*a*Math.exp(-k);y+=Math.cos(t*71)*a*Math.exp(-k)};const Z=s.z||[1.03,1.4];
+if(s.mo=='hit3'){const w=s.w||.62,j=Math.min(2,Math.floor(u/w)),q=u-j*w;z=[1.02,1.45,2.05][j]*(1+.05*o(q*3))+(j==2?.05*q:0);sh(26,q*7);f=.5*Math.exp(-q*14)}
+if(s.mo=='push')z=m(Z[0],Z[1],io((u-(s.at||.2))/(s.len||1.6)));
+if(s.mo=='punch'){z=m(Z[0],Z[1],o(u*2.4))+.04*u;sh(22,u*4);f=.55*Math.exp(-u*10)}
+if(s.mo=='snap'){z=u<s.at?Z[0]+.03*u:m(Z[0]+.05,Z[1],o((u-s.at)*4));if(u>=s.at)sh(16,(u-s.at)*7)}
+if(s.fire)$('i'+n).style.filter=`brightness(${1.03+.09*Math.sin(t*23)*Math.sin(t*9)})`;
+if(s.pan){const W=$('i'+n).offsetWidth;x+=-m(s.pan[0],s.pan[1],io(u/d))*(W-1080);z=1;$('i'+n).style.transformOrigin='0 50%'}
+if(s.shake)x+=Math.sin(t*37)*s.shake*u;
+$('i'+n).style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${z})`;$('fl').style.opacity=f;
+const tg=$('n'+n);if(tg)tg.style.transform=`translateX(${m(-900,0,o((u-.12)*3))}px)`;
+const tx=$('t'+n);if(s.line){const w=u-(s.lt??.35);tx.style.opacity=c(w*9);tx.style.transform=s.big?`scale(${m(1.7,1.25,o(w*5))})`:`translateY(${m(26,0,o(w*5))}px)`}
+if(n==TI){const k=u-(s.tt??.42);$('ti').style.opacity=c(k*14)*(s.tout?1-c((u-s.tout)*6):1);$('ti').style.transform=`scale(${m(1.7,1,o(k*4))+.03*u})`;$('ts').style.opacity=c((k-.55)*4)}
+if(n==EN){$('e1').style.transform=`scale(${m(1.4,1,o(u*3))})`;const a=(i,q)=>{$(i).style.opacity=c((u-q)*5);$(i).style.transform=`translateY(${m(50,0,o((u-q)*3))}px)`};a('e2',.8);a('e3',1.4);a('e4',2)}}
+</script>
