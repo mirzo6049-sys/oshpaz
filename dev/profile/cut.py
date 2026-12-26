@@ -8,8 +8,9 @@ for i in range(1, 6):
     f = lambda x, y: np.stack([np.ones_like(x), x, y, x * x, y * y, x * y], -1)
     P = f(xs / w, ys / h); s = cv2.GaussianBlur(a, (0, 0), 3)[ys, xs]; k = np.abs(s - np.median(s, 0)).max(1) < 40; K = np.linalg.lstsq(P[k], s[k], rcond=None)[0]
     Y, X = np.mgrid[:h, :w]; bg = (f((X / w).ravel(), (Y / h).ravel()) @ K).reshape(h, w, 3).astype(np.float32)
-    d = np.abs(a - bg).max(2); m = np.clip((d - 14) / 26, 0, 1)
-    hard = (m > .5).astype(np.uint8); hard = cv2.morphologyEx(hard, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); n, L, S, _ = cv2.connectedComponentsWithStats(hard); big = (L == 1 + S[1:, 4].argmax()).astype(np.uint8)
+    d = np.abs(a - bg).max(2); lo, sp = (6, 9) if i == 4 else (14, 26)  # 4: near-black hair on a near-black backdrop
+    m = np.clip((d - lo) / sp, 0, 1)
+    hard = (m > .5).astype(np.uint8); hard = cv2.morphologyEx(hard, cv2.MORPH_CLOSE, np.ones((9, 9) if i != 4 else (25, 25), np.uint8)); n, L, S, _ = cv2.connectedComponentsWithStats(hard); big = (L == 1 + S[1:, 4].argmax()).astype(np.uint8)
     # fill the holes (dark hair, shadows), keep real gaps bigger than the limit
     n, L, S, _ = cv2.connectedComponentsWithStats(1 - big)
     for j in range(1, n):
