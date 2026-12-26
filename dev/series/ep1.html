@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-cyrillic-900-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:P;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2);unicode-range:U+0000-03FF,U+2000-22FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-cyrillic-800-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2);unicode-range:U+0000-03FF,U+2000-22FF}
+@font-face{font-family:M;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-cyrillic-600-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:M;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2);unicode-range:U+0000-03FF,U+2000-22FF}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#v{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:M}
+.s{position:absolute;inset:0;overflow:hidden;display:none}.s img.i{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.g{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 24%,transparent 52%,rgba(0,0,0,.78) 84%)}
+.t{position:absolute;left:50px;right:50px;bottom:430px;text-align:center;font-weight:800;font-size:76px;line-height:1.14;letter-spacing:-.02em;text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 34px rgba(0,0,0,.85)}
+.n{position:absolute;left:56px;top:250px;padding:12px 30px 14px 26px;border-left:8px solid #e2b34c;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25))}.n b{display:block;font:900 52px P;letter-spacing:.01em}.n i{font-style:normal;font-weight:600;font-size:34px;color:#f0dcae}
+.gold{font-family:P;font-weight:900;background:linear-gradient(#fff3c4,#e8bd55 42%,#a86f16 55%,#f6d987 78%,#b77f20);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #3a2406) drop-shadow(0 14px 26px rgba(0,0,0,.8))}
+#fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.5))}
+</style><div id="v"></div><script>
+const C=CUTS_JSON,DUR=30,$=i=>document.getElementById(i),c=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),o=x=>1-Math.pow(1-c(x),3),io=x=>{x=c(x);return x*x*(3-2*x)},m=(a,b,k)=>a+(b-a)*k,sp=x=>x<=0?0:1-Math.exp(-6*x)*Math.cos(10*x);
+/* picture, zoom origin, name tag, line, tag time, line time */
+const S={night:['1.png','50% 40%',null,''],father:['2.png','50% 26%',['Акаи Рахмон','хозяин тоя'],'«Сегодня будет такой ош,<br>что запомнят внуки!»'],son:['3.png','48% 28%',['Фаррух','его сын'],'«Папа…<br>ошпаз не приедет»'],shock:['11.png','50% 24%',null,'«ЧТО?!»'],guests:['7.png','40% 30%',['300 гостей','ждут ош с утра'],''],mil:['5.png','50% 52%',['Хушдоман','ждала этого 10 лет'],'«Зять умный.<br>Пусть зять готовит»'],zyat:['6.png','34% 14%',['Зять','ош видел в Instagram'],'«Я?! Я только<br>чай умею!»'],egg:['9.png','53% 44%',null,'«Готово.<br>На всех хватит?»'],call:['10.png','50% 28%',null,'«Найдите мне<br>ОШПАЗА!»'],end:['8.png','50% 26%',null,'']};
+let h='';for(const[k]of C){const s=S[k];h+=`<div class="s" id="s_${k}"><img class="i" id="i_${k}" src="${s[0]}" style="transform-origin:${s[1]}"><div class="g"></div>${s[2]?`<div class="n" id="n_${k}"><b>${s[2][0]}</b><i>${s[2][1]}</i></div>`:''}<div class="t" id="t_${k}">${s[3]}</div></div>`}
+$('v').innerHTML=h+'<div id="vg"></div><div id="fl"></div>';
+$('s_night').insertAdjacentHTML('beforeend','<div id="ti" style="position:absolute;left:0;right:0;top:760px;text-align:center"><div class="gold" style="font-size:158px;letter-spacing:-.01em;line-height:1.1">Ошпазовы</div><div id="ts" style="font-weight:800;font-size:46px;letter-spacing:.3em;color:#f3dfae;margin-top:14px;text-shadow:0 3px 16px #000">1 СЕРИЯ</div></div>');
+$('s_end').insertAdjacentHTML('beforeend','<div style="position:absolute;inset:0;background:rgba(6,5,4,.66)"></div><div id="e1" class="gold" style="position:absolute;left:0;right:0;top:360px;text-align:center;font-size:118px;line-height:1.08">Продолжение<br>следует…</div><div id="e2" style="position:absolute;left:60px;right:60px;top:730px;text-align:center;font-weight:800;font-size:66px;line-height:1.2">Вы ошпаз?<br>Спасите той!</div><div id="e3" style="position:absolute;left:0;right:0;top:950px;text-align:center"><span style="display:inline-block;background:#fff;color:#1f5c45;font-weight:800;font-size:58px;line-height:1.25;padding:28px 54px;border-radius:44px">Напишите «МАСТЕР»<br>в Direct</span></div><div id="e4" style="position:absolute;left:0;right:0;top:1200px;display:flex;justify-content:center;align-items:center;gap:20px;font-weight:800;font-size:50px"><img src="logo.png" style="width:100px;height:100px;border-radius:50%">oshpaz.tj</div>');
+const L={father:.35,son:.5,shock:.05,mil:.6,zyat:.55,egg:.75,call:.1};
+function R(t){let n=0;while(n<C.length-1&&t>=C[n+1][0+1])n++;const k=C[n][0],u=t-C[n][1],d=(C[n+1]?C[n+1][1]:DUR)-C[n][1];C.forEach(([q])=>$('s_'+q).style.display=q==k?'block':'none');
+let z=1.03+.1*u/d,x=0,y=0,r=0,f=0;const sh=(a,s)=>{x+=Math.sin(t*83)*a*Math.exp(-s);y+=Math.cos(t*71)*a*Math.exp(-s)};
+if(k=='shock'){const j=Math.min(2,Math.floor(u/.62)),q=u-j*.62;z=[1.02,1.45,2.05][j]*(1+.05*o(q*3))+(j==2?.05*(q):0);sh(26,q*7);f=.5*Math.exp(-q*14)}
+if(k=='night'){z=1.18-.13*io(u/d);f=u>.45?.6*Math.exp(-(u-.45)*9):0}
+if(k=='guests'){z=1.02+.2*io(u/d)}
+if(k=='mil'){z=1.02+.36*io((u-.3)/1.6)}
+if(k=='zyat'){z=1.02+.62*io((u-.5)/2.3);x+=Math.sin(t*37)*3*u;f=0;$('i_zyat').style.filter=`brightness(${1.02+.09*Math.sin(t*23)*Math.sin(t*9)})`}
+if(k=='egg'){z=u<1.4?1.02+.04*u:m(1.08,2.5,o((u-1.4)*3));}
+if(k=='call'){z=1.02+.5*o(u*1.6);sh(24,u*3.2);f=.6*Math.exp(-u*9)}
+if(k=='son'){z=1.02+.3*o(u*.9);r=Math.sin(u*3)*.5}
+if(k=='end'){z=1.5-.1*u/d;f=.6*Math.exp(-u*8)}
+$('i_'+k).style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${z})`;$('fl').style.opacity=f;
+const tg=$('n_'+k);if(tg){tg.style.transform=`translateX(${m(-900,0,o((u-.12)*3))}px)`}
+const tx=$('t_'+k);if(tx&&L[k]!==undefined){const w=u-L[k];tx.style.opacity=c(w*9);tx.style.transform=k=='shock'?`scale(${[1,1.35,1.8][Math.min(2,Math.floor(u/.62))]})`:`translateY(${m(26,0,o(w*5))}px)`}
+if(k=='night'){$('ti').style.opacity=c((u-.42)*14);$('ti').style.transform=`scale(${m(1.7,1,o((u-.42)*4))+.03*u})`;$('ts').style.opacity=c((u-1)*4)}
+if(k=='end'){$('e1').style.transform=`scale(${m(1.4,1,o(u*3))})`;const a=(i,s)=>{$(i).style.opacity=c((u-s)*5);$(i).style.transform=`translateY(${m(50,0,o((u-s)*3))}px)`};a('e2',.9);a('e3',1.6);a('e4',2.2)}}
+</script>

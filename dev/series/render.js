@@ -1,0 +1,8 @@
+// node render.js [t1,t2,...]  (stills) or full film -> ep1.mp4. Run next to 1.png..11.png, logo.png, ep1.m4a, node_modules
+const {chromium}=require('playwright'),fs=require('fs'),{spawn,execSync}=require('child_process');
+(async()=>{const cuts=JSON.stringify(eval(fs.readFileSync('cuts.py','utf8').match(/CUTS = (\[.*\])/)[1].replace(/\(/g,'[').replace(/\)/g,']')));fs.writeFileSync('p.html',fs.readFileSync('ep1.html','utf8').replace('CUTS_JSON',cuts));
+const b=await chromium.launch(),q=await b.newPage({viewport:{width:1080,height:1920}});await q.goto('file://'+process.cwd()+'/p.html');await q.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode())]));
+if(process.argv[2]){let i=0;for(const t of process.argv[2].split(',')){await q.evaluate(t=>R(t),+t);await q.screenshot({path:`st${String(i++).padStart(2,'0')}.jpg`,type:'jpeg',quality:85})}return b.close()}
+const f=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','v.mp4'],{stdio:['pipe','inherit','inherit']});
+for(let i=0;i<900;i++){await q.evaluate(t=>R(t),i/30);const s=await q.screenshot({type:'jpeg',quality:90});if(!f.stdin.write(s))await new Promise(r=>f.stdin.once('drain',r));if(i%60==0)console.log(i)}
+f.stdin.end();await new Promise(r=>f.on('close',r));await b.close();execSync('ffmpeg -v error -y -i v.mp4 -i ep1.m4a -map 0:v -map 1:a -c:v libx264 -preset medium -b:v 3500k -maxrate 6000k -bufsize 9000k -c:a copy -shortest -movflags +faststart ep1.mp4');console.log('DONE')})()
