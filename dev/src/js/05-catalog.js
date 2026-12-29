@@ -13,6 +13,8 @@ const catOf=c=>(c&&c.cat)||'chef';
 const kindOf=c=>(catG(catOf(c))||{kind:'basic'}).kind;
 const LANGS=()=>(catG('trans')||{}).langs||[];
 const lname=id=>L3(LANGS().find(l=>l.id===id)||{ru:String(id||'').toUpperCase()});
+/* our own people for the four starting categories: cut out, on a flat brand colour. A photo that the admin sets in the panel still wins */
+const CUT={chef:/^cat-chef\.jpg$/,clean:/^cat-clean\.jpg$/,guide:/^cat-guide\.jpg$/,trans:/photo-1714974528737/},cutI=c=>c&&CUT[c.id]&&CUT[c.id].test(c.img||'')?`assets/img/app-${c.id}.webp`:'';
 const cimg=(c,w)=>!c||!c.img?'':/^https/.test(c.img)?`${c.img}?w=${w||640}&h=${w||640}&fit=crop&q=72&auto=format`:esc(w>640?c.img.replace(/^(cat-[a-z]+)\.jpg$/,'$1-wide.jpg'):c.img);/* cat-*.jpg: a square crop for cards and a -wide one for headers */
 /* line icons, one per category kind, drawn for this app */
 const ICO={
