@@ -1,5 +1,5 @@
 /* No specialists yet? The client is not left at an empty page: a request in WhatsApp (works before sign-in) and "tell me when" (after sign-in) */
-let CNT=null;const SUPT='992933933902',INSTA='https://www.instagram.com/oshpaztj/';
+let CNT=null;const SUPT='992933933902',INSTA='https://www.instagram.com/elvoratj/';
 const waU=t=>`https://wa.me/${SUPT}?text=${encodeURIComponent(t)}`;
 const askT=(cid,sid)=>{const s=svcG(sid),n=(s?L3(s):L3(catG(cid)));return LANG==='tg'?`Салом! Ба ман хизмат лозим аст: ${n}. Шаҳр ва рӯз: `:LANG==='en'?`Hello! I need a service: ${n}. City and day: `:`Здравствуйте! Мне нужна услуга: ${n}. Город и день: `};
 /* null: unknown (no connection), otherwise the number of verified specialists */
