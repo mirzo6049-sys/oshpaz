@@ -27,7 +27,10 @@ def page(br, w=390, h=844, **k):
     p.on('pageerror', lambda e: errs.append('pageerror ' + str(e))); p.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'ERR_FAILED' not in m.text else None)
     p.goto(U); p.wait_for_selector('.ct'); p.evaluate("document.getElementById('splash')?.remove()"); return p
 A = lambda p, a, i=None: p.locator(f'[data-a="{a}"]' + (f'[data-id="{i}"]' if i is not None else '')).first
-def click(p, a, i=None): A(p, a, i).click(); p.wait_for_timeout(120)
+def click(p, a, i=None):
+    if a == 'lang': A(p, 'langs').click(); p.wait_for_timeout(150)
+    if a == 'login' and i is None and not A(p, a).is_visible(): A(p, 'tab', 'me').click(); p.wait_for_timeout(120)
+    A(p, a, i).click(); p.wait_for_timeout(120)
 def toast(p, t): p.wait_for_selector(f'.toast:has-text("{t}")', timeout=8000)
 def shot(p, n, full=True): p.wait_for_timeout(350); p.screenshot(path=os.path.join(SH, n + '.png'), full_page=full)
 def login(p, mail):
@@ -166,7 +169,7 @@ with sync_playwright() as pw:
 
     print('Аккаунты')
     pid = sql("select id from public.osh_chefs where doc->>'cat'='guide'")[0]['id']; click(gd, 'tab', 'me'); click(gd, 'delacc'); click(gd, 'delok'); toast(gd, 'Аккаунт удалён'); check('гид удалён вместе с документами', not sql('select 1 from public.osh_docs where cid=$1', [pid]) and not sql("select 1 from storage.objects where name like $1", [pid + '/%']))
-    click(cl, 'tab', 'me'); click(cl, 'logout'); cl.wait_for_selector('.ct'); check('после выхода главная для гостя', cl.locator('.lgn').count() == 1); click(cl, 'login'); login(cl, 'alisher.client@gmail.com'); check('повторный вход без регистрации', 'Алишер' in cl.inner_text('.hi'))
+    click(cl, 'tab', 'me'); click(cl, 'logout'); cl.wait_for_selector('.ct'); check('после выхода главная для гостя', cl.locator('nav button').count() == 3); click(cl, 'login'); login(cl, 'alisher.client@gmail.com'); check('повторный вход без регистрации', 'Алишер' in cl.inner_text('.hi'))
 
     print('Языки, размеры экрана, тёмная тема')
     for lg in ('en', 'tg'):
@@ -185,7 +188,7 @@ with sync_playwright() as pw:
             if overflow(c2): r.append(f'{a}:{i}')
             if w in (320, 1440) and (a, i) in (('gocat', 'clean'), ('book', None), ('tab', 'orders')): shot(c2, f'w{w}-{i or a}', a != 'book')
         check(f'{w}px без горизонтальной прокрутки', not r, r)
-    c2.set_viewport_size({'width': 390, 'height': 844}); click(c2, 'theme'); click(c2, 'tab', 'home'); shot(c2, 'home-dark'); click(c2, 'gocat', 'clean'); shot(c2, 'cat-dark'); click(c2, 'open'); click(c2, 'book'); shot(c2, 'book-dark', False)
+    c2.set_viewport_size({'width': 390, 'height': 844}); click(c2, 'tab', 'me'); click(c2, 'theme'); click(c2, 'tab', 'home'); shot(c2, 'home-dark'); click(c2, 'gocat', 'clean'); shot(c2, 'cat-dark'); click(c2, 'open'); click(c2, 'book'); shot(c2, 'book-dark', False)
     e = sorted(set(errs)); check('в консоли и переводах ошибок нет', not e, '\n        ' + '\n        '.join(e))
     br.close()
 srv.kill(); print(f'\n{ok} ok, {bad} failed'); sys.exit(1 if bad else 0)

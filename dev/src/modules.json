@@ -8,7 +8,8 @@
   "css/60-splash-admin.css",
   "css/70-payments.css",
   "css/80-marketplace.css",
-  "css/90-trip.css"
+  "css/90-trip.css",
+  "css/95-app.css"
  ],
  "js": [
   "js/00-state.js",

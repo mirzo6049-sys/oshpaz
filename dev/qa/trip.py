@@ -19,7 +19,9 @@ def page(br, geo=None, w=390, h=844, **k):
     p.on('pageerror', lambda e: 'tick (' in (e.stack or '') or errs.append('pageerror ' + str(e) + (e.stack or '')[:500])); p.on('console', lambda m: errs.append(m.text) if m.type == 'error' and not any(x in m.text for x in ('ERR_', 'Failed to load', 'Fetch', 'AJAXError')) else None)
     p.goto(U); p.wait_for_selector('.ct'); p.evaluate("document.getElementById('splash')?.remove()"); return p
 A = lambda p, a: p.locator(f'[data-a="{a}"]').locator('visible=true').first
-def click(p, a): A(p, a).click(); p.wait_for_timeout(200)
+def click(p, a):
+    if a in ('login', 'join') and not A(p, a).count(): p.locator('nav [data-id=me]').click(); p.wait_for_timeout(200)
+    A(p, a).click(); p.wait_for_timeout(200)
 def reg(p, mail, name, tel, chef=0):
     click(p, 'join' if chef else 'login'); p.fill('#gm', mail); click(p, 'sendcode'); p.fill('#cd', '12345678'); click(p, 'verify'); p.wait_for_timeout(900); p.fill('#nm', name); p.fill('#cp', tel); p.check('#age')
     if chef: p.locator('[data-a=sfc][data-id=chef]').click(); p.locator('[data-a=sfs]').first.click(); p.fill('[data-sf=rate]', '80'); p.fill('[data-sf=menu]', 'Плов, Курутоб')
@@ -59,9 +61,9 @@ with sync_playwright() as pw:
     t1 = cl.inner_text('#mpc'); check('появилось примерное время', '–' in t1 and 'мин' in t1, t1); shot(cl, 't-map'); check('история не копится', sql('select count(*)::int n from public.osh_trip')[0]['n'] == 1)
     import re
     for l in ('en', 'tg', 'ru'):
-        cl.evaluate(f"document.querySelector('[data-a=lang][data-id={l}]').click()"); click(cl, 'mpx'); click(cl, 'mpsee'); wait(lambda: cl.locator('.mk.cook').count() == 1); cl.wait_for_timeout(700); x = cl.inner_text('#mpc').replace('Рудаки 48, кв. 12', ''); print('   ', l, x.replace(chr(10), ' / '))
+        cl.evaluate(f"document.body.insertAdjacentHTML('beforeend','<button id=tl hidden data-a=lang data-id={l}></button>');tl.click();tl.remove()"); click(cl, 'mpx'); click(cl, 'mpsee'); wait(lambda: cl.locator('.mk.cook').count() == 1); cl.wait_for_timeout(700); x = cl.inner_text('#mpc').replace('Рудаки 48, кв. 12', ''); print('   ', l, x.replace(chr(10), ' / '))
         if l == 'en': check('английский без русских слов', not re.search('[а-яё]{3,}', x.replace('Исмоили Сомони', '')), x); shot(cl, 't-en')
-    cl.evaluate("document.querySelector('[data-a=theme]').click()"); cl.wait_for_timeout(2500); shot(cl, 't-dark'); cl.evaluate("document.querySelector('[data-a=theme]').click()")
+    cl.evaluate("document.body.insertAdjacentHTML('beforeend','<button id=tt hidden data-a=theme></button>');tt.click();tt.remove()"); cl.wait_for_timeout(2500); shot(cl, 't-dark'); cl.evaluate("document.body.insertAdjacentHTML('beforeend','<button id=tt hidden data-a=theme></button>');tt.click();tt.remove()")
     print('Без интернета'); ch.context.set_offline(True); geo(ch, 38.5650, 68.7780); ch.wait_for_timeout(6500); check('повар видит, что связи нет', 'Нет интернета' in ch.inner_text('#trb'), ch.inner_text('#trb')); b = row()['lat']; ch.context.set_offline(False); check('связь вернулась, точка ушла', wait(lambda: abs(row()['lat'] - 38.565) < .0001, 15), (b, row()))
     cl.context.set_offline(True); check('клиент видит «Нет связи» и последнюю точку', wait(lambda: 'Нет связи' in cl.inner_text('#mpc'), 14) and cl.locator('.mk.cook').count() == 1); cl.context.set_offline(False); check('у клиента связь вернулась', wait(lambda: 'Нет связи' not in cl.inner_text('#mpc'), 15))
     sql("update public.osh_trip set at = now() - interval '4 minutes'"); ch.evaluate('TR.busy=1'); check('старая точка честно помечена', wait(lambda: '4 мин назад' in cl.inner_text('#mpc') and 'old' in cl.locator('#mp').get_attribute('class'), 10), cl.inner_text('#mpc')); check('по старой точке время не показываем', '–' not in cl.inner_text('#mpc')); shot(cl, 't-old'); ch.evaluate('TR.busy=0')

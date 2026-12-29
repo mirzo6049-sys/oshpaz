@@ -1,29 +1,14 @@
 #!/usr/bin/env python3
-"""ELVORA logo -> every picture that carries it: icons/, assets/logo.png, assets/img/og.jpg, splash, SVG masters.
-Font: Bowlby One (OFL, licence next to this file). Run: python3 dev/brand/brand.py"""
-import os
-from fontTools.ttLib import TTFont
-from fontTools.pens.svgPathPen import SVGPathPen
+"""ELVORA logo (letters drawn in mark.py) -> every picture that carries it: icons/, assets/logo.png, assets/img/og.jpg, splash, SVG masters.
+Run: python3 dev/brand/brand.py"""
+import os, sys
 from playwright.sync_api import sync_playwright
-H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(H, '../..'))
-K, Y, W = '#17120f', '#ffb612', '#fff6e6'
-F = TTFont(os.path.join(H, 'bowlby-one-latin-400-normal.woff2')); G = F.getGlyphSet(); C = F.getBestCmap()
-def word(cx, y, s, size, fill, width):
-    adv, o = 0, ''
-    for ch in s:
-        n = C[ord(ch)]; p = SVGPathPen(G, ntos=lambda v: str(round(v))); G[n].draw(p); d = p.getCommands()
-        if ch == 'E': d = d.replace('L125 -30H126Q116 -20 107 -11V24', 'Q107 -32 107 -11V24')
-        o += f'<path transform="translate({adv} 0)" d="{d}"/>'; adv += G[n].width
-    return f'<g transform="translate({cx - width / 2:g} {y}) scale({width / adv:.5f} {-size / 2048:.5f})" {fill}>{o}</g>'
-fl = lambda c: f'fill="{c}"'
-def tile(r=66, pad=0):  # pad: safe zone of maskable icons
-    v = f'{-pad} {-pad} {284 + 2 * pad} {284 + 2 * pad}'
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{v}"><rect x="{-pad}" y="{-pad}" width="{284 + 2 * pad}" height="{284 + 2 * pad}" rx="{r}" fill="{K}"/>{word(142, 134, "ELV", 118, fl(Y), 228)}{word(142, 246, "ORA", 118, fl(W), 228)}</svg>'
-def line(a, b, cls=False):
-    f = (lambda c: f'class="{c}"') if cls else fl
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 6 462 92">{word(118, 95, "ELV", 118, f(a), 226)}{word(352, 95, "ORA", 118, f(b), 226)}</svg>'
+H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(H, '../..')); sys.path.insert(0, H)
+import mark
+from mark import K, Y, W, line
+def tile(r=0, pad=0): return mark.tile(r=r, m=48 + pad)  # pad: safe zone of maskable icons
 if __name__ == '__main__':
-    for n, s in (('elvora-tile', tile()), ('elvora-line-dark', line(Y, W)), ('elvora-line-black', line(K, K))): open(f'{H}/{n}.svg', 'w').write(s)
+    for n, s in (('elvora-tile', tile(90)), ('elvora-line-dark', line(Y, W)), ('elvora-line-black', line(K, K))): open(f'{H}/{n}.svg', 'w').write(s)
     fonts = ''.join(f"@font-face{{font-family:M;src:url(file://{R}/assets/fonts/montserrat-{a}-wght-normal.woff2);font-weight:100 900;unicode-range:{u}}}" for a, u in (('cyrillic', 'U+0400-045F'), ('latin', 'U+0-FF')))
     with sync_playwright() as p:
         b = p.chromium.launch()

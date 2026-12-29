@@ -1,3 +1,5 @@
+/* the guest tab from which sign-in was opened: the back arrow returns there */
+let AF='';
 function toast(m,x){document.querySelectorAll('.toast:not(#offb)').forEach(t=>t.remove());const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.dataset.nt='';e.textContent=tr(m)+(x?' '+x:'');document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
 const val=id=>($('#'+id)||{}).value||'';
 const norm=s=>{let d=String(s).replace(/\D/g,'');if(d.startsWith('992')&&d.length===12)d=d.slice(3);else if(d.startsWith('00992')&&d.length===14)d=d.slice(5);else if(d.length===10&&d[0]==='0')d=d.slice(1);return d.length===9?'992'+d:''};
@@ -12,10 +14,11 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  if(FACT.includes(a)){fileAct(a,id);return}if(CACT.includes(a)){catAct(a,id);return}if(TACT.includes(a)){tripAct(a,id);return}if(a==='wt'||a==='wtx'){waitAct(a,id,el);return}
  if(a==='gocat'){F=Object.assign(F0(),{cat:id});try{history.pushState({cat:id},'')}catch(x){}render();scrollTo(0,0)}
  else if(a==='cback'){if(history.state&&history.state.cat)history.back();else{F=F0();render();scrollTo(0,0)}}
- else if(a==='login'||a==='join'){A={step:1,err:'',open:1,want:id||'',wsv:el.dataset.svc||'',join:a==='join'};$('#ov').innerHTML='';render();scrollTo(0,0)}
+ else if(a==='login'||a==='join'){A={step:1,err:'',open:1,want:id||'',wsv:el.dataset.svc||'',join:a==='join'};AF=tab==='me'||tab==='orders'?tab:'';tab='';$('#ov').innerHTML='';render();scrollTo(0,0)}
  else if(a==='svi'){svSheet(id)}else if(a==='srch'){srchSheet()}
  else if(a==='svgo'){F.svc=id;F.fav=0;$('#ov').innerHTML='';render()}
- else if(a==='ahome'){joinOff();A={step:1,err:''};render();scrollTo(0,0)}
+ else if(a==='langs'){langSheet()}
+ else if(a==='ahome'){joinOff();A={step:1,err:''};if(AF)tab=AF;AF='';render();scrollTo(0,0)}
  else if(a==='sfc'){const o=SF;SF=sfNew(id);if(o){SF.bio=o.bio;SF.city=o.city;SF.areas=o.areas;SF.langs=o.langs;SF.y=o.y}SF.dirty=1;render()}
  else if(a==='sfs'){SF.sv[id]?delete SF.sv[id]:SF.sv[id]=1;SF.dirty=1;render();const i=$(`[data-sfp="${id}"]`);if(i)i.focus()}
  else if(a==='sfl'){SF.langs=SF.langs.includes(id)?SF.langs.filter(x=>x!==id):[...SF.langs,id];SF.dirty=1;render()}

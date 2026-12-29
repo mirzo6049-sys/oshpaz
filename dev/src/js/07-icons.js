@@ -1,5 +1,8 @@
 /* interface icons, one line weight for the whole app (category icons live in 05-catalog) */
 const PIC={
+ globe:'<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.500 3.500 5.400 3.500 8.500s-1 6-3.500 8.500c-2.500-2.500-3.500-5.400-3.500-8.500s1-6 3.500-8.500z"/>',
+ chat:'<path d="M4 18.500 5 15a7.500 7.500 0 1 1 3 3z"/>',
+ photo:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.700"/><path d="M16.500 7.500h.01"/>',
  home:'<path d="M3.500 11 12 4l8.500 7"/><path d="M6 9.500V20h12V9.500M10 20v-5.500h4V20"/>',
  list:'<path d="M6 3.500h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9.500 8.500h5M9.500 12.500h5"/>',
  cal:'<rect x="4" y="5.500" width="16" height="15" rx="3"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/>',
