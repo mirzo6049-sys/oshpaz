@@ -33,12 +33,12 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   if(!name){fail('Введите имя');return}
   const tel=gm?normTel(A.cc,A.cp||''):(A.tel||A.phone);if(!tel){fail((A.cp||'').trim()?'Проверьте код страны и номер телефона':'Введите телефон для связи');return}
   const ph=A.phone,role=A.role||'client',email=gm?A.email:'';let sd=null;
-  if(role==='chef'){const r=sfDoc({id:ph,name,ver:false});if(r.err){fail(r.err);return}sd=r.doc}
+  if(role==='chef'){const r=sfDoc({id:ph,name,ver:false});if(r.err){fail(r.err);sfBad(r);return}sd=r.doc}
   if(!A.age){fail('Подтвердите, что вам есть 18 лет');return}
   const acc={phone:ph,name,role,tel};if(email)acc.email=email;A.busy=1;A.err='';render();
   /* the account first: the server needs it before the specialist profile */
   saveW('accounts',ph,acc).then(()=>sd?saveW('chefs',ph,sd).then(()=>{SF=null},e=>{toast(sbErr(e))}):0).then(()=>{joinOff();ses=ph;try{localStorage.setItem('pc2s',ses)}catch(x){}if(role==='chef'){A={step:1,err:''};tab=D.chefs[ph]?'me':''}else wantGo();render();scrollTo(0,0);toast('Добро пожаловать,',name)}).catch(e=>fail(sbErr(e)))}
- else if(a==='mkprof'||a==='saveprof'){const old=D.chefs[ses]||{id:ses,name:me().name,ver:false},r=sfDoc(old);if(r.err){A.err=r.err;if(a==='mkprof')render();toast(r.err);return}el.disabled=true;
+ else if(a==='mkprof'||a==='saveprof'){const old=D.chefs[ses]||{id:ses,name:me().name,ver:false},r=sfDoc(old);if(r.err){A.err=r.err;if(a==='mkprof')render();if(r.bad)sfBad(r);else toast(r.err);return}el.disabled=true;
   saveW('chefs',ses,r.doc).then(()=>{SF=null;A.err='';if(a==='mkprof')tab='me';render();toast('Сохранено')}).catch(e=>{el.disabled=false;toast(sbErr(e))})}
  else if(a==='legal'){legalSheet(id)}else if(a==='delacc'){delSheet()}else if(a==='delok'){delAccount(id)}else if(a==='udel'){delSheet(id)}else if(a==='atab'){admTab=id;if(id==='pay')APAY=null;render();scrollTo(0,0)}else if(a==='acf'){admCf=id;render()}else if(a==='aos'){admOs=id;render()}else if(a==='uban'){const x=D.accounts[id];if(!x||id===ses){toast('Нельзя изменить свой аккаунт');return}x.ban=!x.ban;put('accounts',id,x);render()}else if(a==='uadm'){const x=D.accounts[id];if(!x||id===ses){toast('Нельзя изменить свой аккаунт');return}x.adm=!x.adm;put('accounts',id,x);render();toast(x.adm?'Права админа выданы':'Права админа сняты')}else if(a==='aocx'){upd(id,o=>o.st=9);toast('Заказ отменён')}else if(a==='arvh'){upd(id,o=>o.rvhide=!o.rvhide)}else if(a==='adexit'){ADM=false;try{history.replaceState(null,'',location.pathname+location.search)}catch(x){location.hash=''}render();scrollTo(0,0)}else if(a==='adopen'){ADM=true;try{location.hash='admin'}catch(x){}render();scrollTo(0,0)}else if(a==='logout'){ses=null;try{localStorage.removeItem('pc2s')}catch(x){}A={step:1,err:''};tab='';render()}
  else if(a==='tab'){if(id==='home'&&F.cat){F=F0();try{history.replaceState(null,'')}catch(x){}}tab=id;selDay='';render();scrollTo(0,0)}

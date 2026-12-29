@@ -21,11 +21,13 @@ function sfDoc(base){const f=SF,ct=f&&f.cat&&catG(f.cat);if(!ct)return{err:'Вы
  const d={...base,cat:ct.id,y:int(f.y,0,70,0),max:int(f.max,1,500,10),bio:f.bio.trim().slice(0,600),city:f.city,areas:f.city===CITIES[0]?f.areas:[],langs:k==='guide'||k==='trans'?f.langs:[],off:base.off||[]};
  const S=svcs(ct.id,1).filter(s=>f.sv[s.id]);d.svcs=S.map(s=>s.id);
  if(k==='chef'){d.sp=f.sp||SP[0];d.rate=num(f.rate);if(!(d.rate>=1))return{err:'Укажите цену за час'};d.menu=f.menu.split(',').map(s=>s.trim()).filter(Boolean).slice(0,20);if(!d.menu.length)return{err:'Укажите хотя бы одно блюдо'};d.prices={}}
- else{if(!S.length)return{err:'Выберите хотя бы одну услугу'};d.prices={};d.menu=[];d.sp='';for(const s of S){const p=num(f.pr[s.id]);if(!(p>=.1&&p<=100000))return{err:'Укажите цену для каждой выбранной услуги'};d.prices[s.id]=p}d.rate=Math.min(...Object.values(d.prices))}
+ else{if(!S.length)return{err:'Выберите хотя бы одну услугу'};d.prices={};d.menu=[];d.sp='';for(const s of S){const p=num(f.pr[s.id]);if(!(p>=.1&&p<=100000))return{err:'Укажите цену цифрами или снимите галочку',at:L3(s),bad:s.id};d.prices[s.id]=p}d.rate=Math.min(...Object.values(d.prices))}
  if(k==='trans'&&f.langs.length<2)return{err:'Выберите не меньше двух языков'};if(k==='guide'&&!f.langs.length)return{err:'Выберите хотя бы один язык'};
  if(f.city===CITIES[0]&&!f.areas.length)return{err:'Выберите хотя бы один район'};
  if(!f.lok&&(k==='chef'?isLow(d.rate,'hour'):S.some(s=>isLow(d.prices[s.id],s.unit)))){f.lok=1;return{err:'Цена очень низкая. Исправьте её или нажмите кнопку ещё раз, если всё верно'}}
  return{doc:d}}
+/* show the very field that has no price: people could not guess which of the services it was */
+function sfBad(r){if(!r.bad)return;toast('Нет цены:',r.at);const e=[...document.querySelectorAll('[data-sfp]')].find(x=>x.dataset.sfp===r.bad);if(e){e.classList.add('bad');e.scrollIntoView({block:'center'});e.focus({preventScroll:true})}}
 /* what is still missing before the administrator can approve the profile */
 function chkList(c){const ds=Object.values(D.docs).filter(x=>x.cid===c.id),w=kindOf(c)==='chef'?(c.menu||[]).some(m=>ownph(c,m)):works(c).length>0,L=[[!!c.avatar,'Фото профиля'],[ds.some(x=>x.k==='id'),'Документ для проверки'],[w,'Фото работ']];
  return`<div class="note"><b>Профиль на проверке.</b> Клиенты увидят вас в каталоге после подтверждения администратором.<ul class="ckl">${L.map(([ok,t])=>`<li class="${ok?'on':''}"><i aria-hidden="true">${ok?'✓':''}</i>${t}</li>`).join('')}</ul>${L.every(x=>x[0])||tab==='me'?'':'<button class="btn alt" style="margin-top:10px;background:var(--card)" data-a="tab" data-id="me">Дополнить профиль</button>'}</div>`}

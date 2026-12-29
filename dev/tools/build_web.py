@@ -119,12 +119,19 @@ BG_ID = 'photo-1672477179695-7276b0602fa9'
 import json as _json
 # 1) dish photos: keep the old small pictures only as an offline/error fallback
 _old = re.search(r'const BUILT=(\{.*?\});\n', s, re.S).group(1)
+# they are files next to the site: inside the page they were half of its weight on every visit
+import base64 as _b64
+_fb = {}
+for _i, (_n, _d) in enumerate(_json.loads(_old).items()):
+    _fb[_n] = 'assets/img/dish-%d.jpg' % _i
+    for _r in (os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'), OUT):
+        os.makedirs(os.path.join(_r, 'assets/img'), exist_ok=True); open(os.path.join(_r, _fb[_n]), 'wb').write(_b64.b64decode(_d.split(',', 1)[1]))
 rep_re(r'const BUILT=\{.*?\};\n',
-       'const BUILT0=' + _old + ';\n'
+       'const BUILT0=' + _json.dumps(_fb, ensure_ascii=False) + ';\n'
        'const BUILT={},FB={};{const m=' + _json.dumps(DISH_IDS, ensure_ascii=False) + ';for(const k in m){const u="' + UNS + '"+m[k]+"?w=640&h=640&fit=crop&q=75&auto=format";BUILT[k]=u;FB[u]=BUILT0[k]}BUILT["Курутоб"]="dish-kurutob.jpg"}\n'
        "document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'){const f=FB[t.src];if(f&&t.dataset.fb!=='1'){t.dataset.fb='1';t.src=f}}},true);\n")
 # 2) background photo; splash keeps the ORIGINAL "chef on a bike rides in" animation, its picture is served as a small separate file
-import base64 as _b64, io as _io
+import io as _io
 _m = re.search(r'<div id="splash" onclick="this\.remove\(\)" aria-hidden="true"><img alt="" src="data:image/jpeg;base64,([A-Za-z0-9+/=]+)">', s)
 assert _m, 'splash not found'
 from PIL import Image as _Im
@@ -137,7 +144,7 @@ _kb.save(os.path.join(OUT, 'kurutob.jpg'), 'JPEG', quality=68, optimize=True, pr
 _Im.open(os.path.join(ASSETS, 'kurutob-src.jpg')).convert('RGB').crop((0, 142, 960, 1102)).resize((560, 560), _Im.LANCZOS).save(os.path.join(OUT, 'dish-kurutob.jpg'), 'JPEG', quality=66, optimize=True, progressive=True)
 rep("const PHOTO=(document.querySelector('#splash img')||{}).src||'';", "const PHOTO='kurutob.jpg';")
 rep("'.phb{background:url('+PHOTO+') 50% 53%/100% auto no-repeat}'", "'.phb{background:#efe3cf url('+PHOTO+') 50% 46%/cover no-repeat}'")
-s = s.replace('<head>', '<head><link rel="preload" as="image" href="splash.jpg">', 1)
+s = s.replace('<head>', '<head><link rel="preload" as="image" href="splash.jpg"><link rel="preconnect" href="https://wdojgpjfxxbropuilnwj.supabase.co" crossorigin>', 1)
 
 # ---------- phone codes arrive in Telegram (Telegram Gateway), not by SMS ----------
 rep("Код из SMS|Рамз аз SMS|Code from SMS", "Код из Telegram|Рамз аз Telegram|Code from Telegram")
@@ -156,15 +163,30 @@ function mkDB(){
  const sel=c=>c==='busy'?'order_id,chef_id,d1,d2,s,e':'id,doc',dd=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
  const conv=(c,r)=>c==='busy'?[r.order_id,{id:r.order_id,cid:r.chef_id,date:r.d1,days:dd(r.d1,r.d2)+1,time:r.s+':00',hrs:r.e-r.s,st:0}]:[r.id,r.doc];
  const emit=c=>{const f=cbs[c];if(f)f({docs:Object.entries(cache[c]).map(([id,d])=>({id,data:()=>d}))})};
- const load=async c=>{const{data,error}=await SB.from(T[c]).select(sel(c));if(error)throw error;const m={};(data||[]).forEach(r=>{const[k,v]=conv(c,r);m[k]=v});cache[c]=m};
+ const load=async c=>{if(c==='dph')return loadPh();const{data,error}=await SB.from(T[c]).select(sel(c));if(error)throw error;const m={};(data||[]).forEach(r=>{const[k,v]=conv(c,r);m[k]=v});cache[c]=m};
+ /* photos are the heavy part (over a megabyte), so the first screen never waits for them: a short list of ids comes first,
+    known pictures are taken from the phone's own store, only new ones are downloaded, a few at a time.
+    Portfolio photos (_w<time>) never change; a dish photo can be replaced under the same id, so it is asked again once a day */
+ let phJ=null;const phLive=new Set();
+ const loadPh=()=>phJ||(phJ=(async()=>{phLive.clear();
+  const[{data,error},old]=await Promise.all([SB.from('osh_dph').select('id'),PHS.all()]);if(error)throw error;
+  const have=new Set(data.map(r=>r.id)),need=[],m={};
+  data.forEach(r=>{const o=old[r.id];if(o)m[r.id]=o.doc;if(!o||!/_w\d+$/.test(r.id)&&Date.now()-o.at>864e5)need.push(r.id)});
+  phLive.forEach(id=>{if(cache.dph[id])m[id]=cache.dph[id];else delete m[id]});cache.dph=m;emit('dph');
+  PHS.del(Object.keys(old).filter(id=>!have.has(id)));
+  need.sort((a,b)=>b.startsWith(SBID||'-')-a.startsWith(SBID||'-'));
+  for(let i=0;i<need.length;i+=6){const r=await SB.from('osh_dph').select('id,doc').in('id',need.slice(i,i+6));if(r.error)throw r.error;
+   r.data.forEach(x=>{if(!phLive.has(x.id))cache.dph[x.id]=x.doc});PHS.put(r.data);emit('dph')}
+ })().finally(()=>{phJ=null}));
  let Q=Promise.resolve();const enq=f=>{const p=Q.then(f);Q=p.catch(()=>{});return p};
  let ch=null,seen=false;
  const api={
-  loadAll:()=>Promise.all(Object.keys(T).map(load)),
+  loadAll:()=>Promise.all(Object.keys(T).filter(c=>c!=='dph').map(load)),
+  photos:async()=>{for(let i=0;i<4;i++){try{return await loadPh()}catch(e){await new Promise(r=>setTimeout(r,2000*(i+1)))}}},
   resync:async c=>{await load(c);emit(c)},
-  refresh:async()=>{await api.loadAll();Object.keys(T).forEach(emit)},
+  refresh:async()=>{await api.loadAll();Object.keys(T).forEach(c=>{if(c!=='dph')emit(c)});api.photos()},
   subscribe(){if(ch)return;ch=SB.channel('osh-live');
-   Object.keys(T).forEach(c=>ch.on('postgres_changes',{event:'*',schema:'public',table:T[c]},p=>{if(p.eventType==='DELETE'){const o=p.old||{};delete cache[c][o.id||o.order_id]}else{const[k,v]=conv(c,p.new);cache[c][k]=v}emit(c)}));
+   Object.keys(T).forEach(c=>ch.on('postgres_changes',{event:'*',schema:'public',table:T[c]},p=>{if(p.eventType==='DELETE'){const o=p.old||{},k=o.id||o.order_id;if(c==='dph')phLive.add(k);delete cache[c][k]}else{const[k,v]=conv(c,p.new);if(c==='dph'){phLive.add(k);PHS.put([{id:k,doc:v}])}cache[c][k]=v}emit(c)}));
    ch.subscribe(st=>{if(st==='SUBSCRIBED'){if(seen)api.refresh().catch(()=>{});seen=true}})},
   close(){if(ch){try{SB.removeChannel(ch)}catch(e){}ch=null}},
   collection:c=>({
@@ -175,6 +197,7 @@ function mkDB(){
       if(id!==SBID){const r=await SB.rpc('osh_admin_account',{p_id:id,p_ban:!!o.ban,p_adm:!!o.adm});if(r.error)throw r.error;await load('accounts');emit('accounts');await load('chefs');emit('chefs');return}
       if(!cache.accounts[id]){const r=await SB.rpc('osh_register',{p_role:o.role,p_doc:o});if(r.error)throw r.error;await load('accounts');emit('accounts');return}
      }
+     if(c==='dph'){if(phJ)await phJ.catch(()=>{});phLive.add(id)}
      const has=!!cache[c][id],t=T[c];let r;
      if(c==='msgs'||!has)r=await SB.from(t).insert({id,doc:o}).select('id');else r=await SB.from(t).update({doc:o}).eq('id',id).select('id');
      if(r.error)throw r.error;if(has&&c!=='msgs'&&!(r.data&&r.data.length))throw new Error('forbidden');
@@ -184,14 +207,21 @@ function mkDB(){
   })
  };
  return api}
+/* the phone's own store of catalogue photos; without it (private mode) everything still works, only slower */
+const PHS=(()=>{let d=null;const open=()=>d||(d=new Promise((ok,no)=>{const r=indexedDB.open('osh-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('blocked'))}));
+ const lim=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('idb')),2500))]);
+ const wr=f=>open().then(b=>{const t=b.transaction('p','readwrite');f(t.objectStore('p'))}).catch(()=>{});
+ return{all:()=>lim(open().then(b=>new Promise((ok,no)=>{const r=b.transaction('p').objectStore('p').getAll();r.onsuccess=()=>ok(Object.fromEntries(r.result.map(x=>[x.id,x])));r.onerror=()=>no(r.error)}))).catch(()=>({})),
+  put:L=>wr(s=>L.forEach(x=>s.put({id:x.id,doc:x.doc,at:Date.now()}))),del:L=>L.length?wr(s=>L.forEach(k=>s.delete(k))):0}})();
 function snap(c,s){const m={},old=D[c];s.docs.forEach(d=>m[d.id]=d.data());D[c]=m;persist();attachPh();if(NT[c])notify(c,old,m);NT[c]=1;if(c==='msgs'&&$('#msgs'))chat(CH.oid);later()}
-async function startData(){if(DB)return;const d=mkDB();await d.loadAll();DB=d;['cats','svcs','accounts','chefs','orders','msgs','busy','dph','rvw','docs','files','addr','wait'].forEach(c=>DB.collection(c).onSnapshot(s=>snap(c,s)));DB.subscribe()}
+async function startData(){if(DB)return;const d=mkDB();await d.loadAll();DB=d;['cats','svcs','accounts','chefs','orders','msgs','busy','dph','rvw','docs','files','addr','wait'].forEach(c=>DB.collection(c).onSnapshot(s=>snap(c,s)));DB.subscribe();DB.photos()}
 function resetLocal(){trEnd();mpClose();TRIPS={};if(DB){DB.close();DB=null}D={...EMPTY(),cats:D.cats,svcs:D.svcs};SBID=null;ses=null;NT={};A={step:1,err:''};SF=null;F=F0();tab='';CH={};ready=true;$('#ov').innerHTML='';render()}
 async function sbAfter(){if(sbBusy||SBID)return;sbBusy=true;
  try{const{data:{session}}=await SB.auth.getSession();if(!session){ready=true;render();return}
-  const r=await SB.rpc('osh_my_id');
-  if(r.error||!r.data){const em=session.user&&session.user.email;await SB.auth.signOut();A={...A,step:1,open:1,mode:em?'gm':'ph',err:em?'Эта почта не подходит. Укажите другую':'Не удалось определить аккаунт'};ready=true;render();return}
-  const id=r.data;SBID=id;await startData();await PAYAPI.cfg().catch(()=>{});
+  const cf=PAYAPI.cfg().catch(()=>{}),dt=startData().then(()=>null,e=>e);let r;
+  for(let i=0;;i++){r=await SB.rpc('osh_my_id');if(!r.error)break;if(i>2)throw r.error;await new Promise(w=>setTimeout(w,1200*(i+1)))}
+  if(!r.data){const em=session.user&&session.user.email;await SB.auth.signOut();A={...A,step:1,open:1,mode:em?'gm':'ph',err:em?'Эта почта не подходит. Укажите другую':'Не удалось определить аккаунт'};ready=true;render();return}
+  const id=r.data;SBID=id;const de=await dt;if(de)await startData();await cf;
   if(D.accounts[id]){joinOff();ses=id;if(A.join&&D.accounts[id].role==='chef'){A={step:1,err:''};tab='me'}else if(A.want)wantGo();else{A={step:1,err:''};tab=''}}
   else{const g=!!session.user.email,gg=g?normG(session.user.email||''):null;ses=null;if(A.join)SF=sfNew(A.want||'');A={...A,open:1,step:3,err:'',mode:g?'gm':'ph',phone:id,tel:g?'':String(session.user.phone||'').replace(/\D/g,''),email:gg?gg.email:'',role:A.join?'chef':'client'}}
   ready=true;render();payResume();payAuto();pushBoot();tripBoot()}

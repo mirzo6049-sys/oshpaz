@@ -3,7 +3,7 @@
 const call=async(p,b)=>{const r=await fetch('/mock/'+p,{method:'POST',headers:{'content-type':'application/json','x-uid':tok()},body:JSON.stringify(b||{})});return r.json()};
 window.supabase={createClient(){const L=[];const user=()=>{const id=tok();return id?{id,email:localStorage.getItem('mock-mail')}:null};
  const sess=()=>{const u=user();return u?{user:u,access_token:u.id}:null},fire=e=>L.forEach(f=>f(e,sess()));
- const q=t=>{const s={t,op:'select',w:[]};const o={select(c){s.ret=c;if(s.op==='select')s.cols=c;return o},insert(d){s.op='insert';s.d=d;return o},update(d){s.op='update';s.d=d;return o},delete(){s.op='delete';return o},eq(k,v){s.w.push([k,v]);return o},then(a,b){return call('q',s).then(a,b)}};return o};
+ const q=t=>{const s={t,op:'select',w:[]};const o={select(c){s.ret=c;if(s.op==='select')s.cols=c;return o},insert(d){s.op='insert';s.d=d;return o},update(d){s.op='update';s.d=d;return o},delete(){s.op='delete';return o},eq(k,v){s.w.push([k,v]);return o},in(k,L){s.in=[k,L];return o},then(a,b){return call('q',s).then(a,b)}};return o};
  return{auth:{getSession:async()=>({data:{session:sess()}}),onAuthStateChange(f){L.push(f);return{data:{subscription:{unsubscribe(){}}}}},
    async signInWithOtp({email}){window.__mail=email;return{error:null}},
    async verifyOtp({email,token}){if(token!=='12345678')return{error:{message:'Token has expired or is invalid'}};const r=await call('login',{email});localStorage.setItem('mock-uid',r.id);localStorage.setItem('mock-mail',email);setTimeout(()=>fire('SIGNED_IN'),0);return{error:null}},

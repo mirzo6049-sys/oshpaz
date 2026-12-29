@@ -644,6 +644,8 @@ TJS в час|TJS дар як соат|TJS per hour
 Выберите категорию|Категорияро интихоб кунед|Choose a category
 Выберите хотя бы одну услугу|Ҳадди ақал як хизматро интихоб кунед|Choose at least one service
 Укажите цену за час|Нархи як соатро нависед|Enter the hourly price
+Укажите цену цифрами или снимите галочку|Нархро бо рақам нависед ё қайдро гиред|Enter the price in digits or untick the service
+Нет цены:|Нарх нест:|No price:
 Укажите цену для каждой выбранной услуги|Барои ҳар хизмати интихобшуда нарх нависед|Enter a price for each chosen service
 Выберите не меньше двух языков|Ҳадди ақал ду забон интихоб кунед|Choose at least two languages
 Выберите хотя бы один язык|Ҳадди ақал як забон интихоб кунед|Choose at least one language

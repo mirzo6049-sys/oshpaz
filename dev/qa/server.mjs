@@ -13,7 +13,7 @@ async function api(p, uid, b, u) {
   if (p === 'as') { rev++; return { rows: await as(b.uid, b.q, b.p || []) } }
   if (p === 'rpc') { rev++; const k = Object.keys(b.a), named = k.map((x, i) => `${id(x)} => $${i + 1}`).join(','); const r = await as(uid, `select public.${id(b.f)}(${named}) r`, k.map(x => b.a[x])); return { data: r[0].r, error: null } }
   if (p === 'rm') { rev++; for (const n of b.L) { const r = await as(uid, 'delete from storage.objects where bucket_id=$1 and name=$2 returning id', [b.b, n]); if (r.length) blobs.delete(b.b + '/' + n) } return { data: [], error: null } }
-  if (p === 'q') { const T = 'public.' + id(b.t), P = [], w = b.w.length ? ' where ' + b.w.map(([k, v]) => { P.push(v); return `${id(k)}=$${P.length}` }).join(' and ') : '';
+  if (p === 'q') { const T = 'public.' + id(b.t), P = [], w = b.w.length ? ' where ' + b.w.map(([k, v]) => { P.push(v); return `${id(k)}=$${P.length}` }).join(' and ') : b.in ? ` where ${id(b.in[0])} = any($${P.push(b.in[1])})` : '';
     if (b.op === 'select') return { data: await as(uid, `select ${b.cols === '*' ? '*' : b.cols.split(',').map(id).join(',')} from ${T}${w}`, P), error: null };
     rev++; if (b.op === 'delete') { await as(uid, `delete from ${T}${w}`, P); return { data: null, error: null } }
     const ks = Object.keys(b.d), off = P.length; ks.forEach(k => P.push(b.d[k]));
