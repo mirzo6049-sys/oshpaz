@@ -27,18 +27,18 @@ def rep_re(pat, new, flags=re.S):
 
 
 # ---------- head: manifest, icons, config, supabase ----------
-rep('<title>oshpaz.tj — услуги проверенных специалистов в Таджикистане</title>',
+rep('<title>ELVORA — услуги проверенных специалистов в Таджикистане</title>',
     '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff">'
     '<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">'
     '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes">'
     '<meta name="description" content="Повар на дом, уборка, гид и переводчик в Таджикистане. Выберите услугу, проверенного специалиста и удобное время.">'
     '<link rel="canonical" href="https://oshpaz.pages.dev/">'
-    '<meta property="og:type" content="website"><meta property="og:site_name" content="oshpaz.tj">'
-    '<meta property="og:title" content="oshpaz.tj — услуги проверенных специалистов в Таджикистане">'
+    '<meta property="og:type" content="website"><meta property="og:site_name" content="ELVORA">'
+    '<meta property="og:title" content="ELVORA — услуги проверенных специалистов в Таджикистане">'
     '<meta property="og:description" content="Повар на дом, уборка, гид и переводчик: выберите специалиста и удобное время.">'
     '<meta property="og:url" content="https://oshpaz.pages.dev/"><meta property="og:image" content="https://oshpaz.pages.dev/assets/img/og.jpg">'
     '<meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image">'
-    '<title>oshpaz.tj — услуги проверенных специалистов в Таджикистане</title>'
+    '<title>ELVORA — услуги проверенных специалистов в Таджикистане</title>'
     '<script src="config.js"></script><script src="vendor/supabase.js"></script>')
 
 # ---------- globals ----------
@@ -320,8 +320,6 @@ async function sbInit(){attachPh();new MutationObserver(ms=>ms.forEach(r=>r.adde
 rep("\ninit();\n</script>", LAYER + "\nSBM?sbInit():init();\n</script>")
 rep("</body>", "<script>{const sp=document.getElementById('splash');if(sp)sp.addEventListener('click',()=>sp.remove())}if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body>")
 
-# ---------- brand: oshpaz.tj ----------
-s = re.sub(r'Oshpaz(?!App)', 'oshpaz.tj', s)  # OshpazApp/N is the mark of our Android app in the user agent
 
 # ---------- Content-Security-Policy: only own scripts (hash-pinned), Supabase and Unsplash ----------
 import hashlib, base64

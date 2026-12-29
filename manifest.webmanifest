@@ -1,13 +1,13 @@
 {
- "name": "oshpaz.tj — услуги специалистов",
- "short_name": "oshpaz.tj",
+ "name": "ELVORA — услуги специалистов",
+ "short_name": "ELVORA",
  "description": "Повар на дом, уборка, гид и переводчик в Таджикистане",
  "start_url": "./?source=pwa",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#fcf9f0",
- "theme_color": "#fcf9f0",
+ "background_color": "#17120f",
+ "theme_color": "#17120f",
  "lang": "ru",
  "categories": [
   "lifestyle",

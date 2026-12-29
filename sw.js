@@ -1,4 +1,4 @@
-const V='oshpaz-v17',IMG='oshpaz-img-v1',B=self.registration.scope,SHELL=[B,B+'index.html',B+'manifest.webmanifest',B+'splash.jpg',B+'icons/icon-192.png',B+'icons/icon-512.png'],CFG=new URL('config.js',B).href;
+const V='elvora-v18',IMG='oshpaz-img-v1',B=self.registration.scope,SHELL=[B,B+'index.html',B+'manifest.webmanifest',B+'splash.jpg',B+'icons/icon-192.png',B+'icons/icon-512.png'],CFG=new URL('config.js',B).href;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==IMG).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
@@ -16,7 +16,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){}
  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{
   if(l.some(c=>c.visibilityState==='visible'))return;
-  return self.registration.showNotification(String(d.title||'oshpaz.tj').slice(0,80),{body:String(d.body||'').slice(0,160),icon:B+'icons/icon-192.png',tag:String(d.tag||'oshpaz'),renotify:true,data:{url:String(d.url||'./')}})}))});
+  return self.registration.showNotification(String(d.title||'ELVORA').slice(0,80),{body:String(d.body||'').slice(0,160),icon:B+'icons/icon-192.png',tag:String(d.tag||'oshpaz'),renotify:true,data:{url:String(d.url||'./')}})}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();let u;try{u=new URL((e.notification.data&&e.notification.data.url)||'./',B);if(u.origin!==new URL(B).origin)u=new URL(B)}catch(x){u=new URL(B)}
  const o=u.searchParams.get('o');
  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{const c=l.find(x=>x.url.startsWith(B))||l[0];if(c){if(o)c.postMessage({go:o});return c.focus()}return self.clients.openWindow(u.href)}))});

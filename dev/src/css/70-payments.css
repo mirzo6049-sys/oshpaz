@@ -9,5 +9,5 @@
 .spin{width:56px;height:56px;border-radius:50%;margin:36px auto 0;border:5px solid var(--soft);border-top-color:var(--acc);animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
 .note.tst{background:#fbeccb;color:#4b3500}
-.pn{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));max-width:456px;margin:0 auto;z-index:40;background:var(--bg);color:var(--ink);border-radius:22px;padding:16px 18px;box-shadow:0 14px 40px rgba(19,33,27,.24);display:flex;flex-direction:column;gap:6px;font-size:14px}
+.pn{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));max-width:456px;margin:0 auto;z-index:40;background:var(--bg);color:var(--ink);border-radius:22px;padding:16px 18px;box-shadow:0 14px 40px rgba(23,18,15,.24);display:flex;flex-direction:column;gap:6px;font-size:14px}
 .oc.hl{box-shadow:0 0 0 3px var(--acc)}
