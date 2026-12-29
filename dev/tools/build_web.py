@@ -130,21 +130,17 @@ rep_re(r'const BUILT=\{.*?\};\n',
        'const BUILT0=' + _json.dumps(_fb, ensure_ascii=False) + ';\n'
        'const BUILT={},FB={};{const m=' + _json.dumps(DISH_IDS, ensure_ascii=False) + ';for(const k in m){const u="' + UNS + '"+m[k]+"?w=640&h=640&fit=crop&q=75&auto=format";BUILT[k]=u;FB[u]=BUILT0[k]}BUILT["Курутоб"]="dish-kurutob.jpg"}\n'
        "document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'){const f=FB[t.src];if(f&&t.dataset.fb!=='1'){t.dataset.fb='1';t.src=f}}},true);\n")
-# 2) background photo; splash keeps the ORIGINAL "chef on a bike rides in" animation, its picture is served as a small separate file
+# 2) background photo; the splash is the logo drawn inline, so an old cached picture can never show up
 import io as _io
-_m = re.search(r'<div id="splash" onclick="this\.remove\(\)" aria-hidden="true"><img alt="" src="data:image/jpeg;base64,([A-Za-z0-9+/=]+)">', s)
-assert _m, 'splash not found'
 from PIL import Image as _Im
-_im = _Im.open(_io.BytesIO(_b64.b64decode(_m.group(1)))).convert('RGB'); _im.thumbnail((920, 1150), _Im.LANCZOS)
-os.makedirs(OUT, exist_ok=True); _im.save(os.path.join(OUT, 'splash.jpg'), 'JPEG', quality=82, optimize=True, progressive=True)
-rep_re(r'<div id="splash" onclick="this\.remove\(\)" aria-hidden="true"><img alt="" src="data:image/jpeg;base64,[A-Za-z0-9+/=]+">',
-       '<div id="splash" aria-hidden="true"><img alt="" src="splash.jpg" width="%d" height="%d" fetchpriority="high">' % _im.size)
+os.makedirs(OUT, exist_ok=True)
+rep('<div id="splash" onclick="this.remove()" aria-hidden="true">', '<div id="splash" aria-hidden="true">')
 _kb = _Im.open(os.path.join(ASSETS, 'kurutob-src.jpg')).convert('RGB'); _kb.thumbnail((840, 1120), _Im.LANCZOS)
 _kb.save(os.path.join(OUT, 'kurutob.jpg'), 'JPEG', quality=68, optimize=True, progressive=True)
 _Im.open(os.path.join(ASSETS, 'kurutob-src.jpg')).convert('RGB').crop((0, 142, 960, 1102)).resize((560, 560), _Im.LANCZOS).save(os.path.join(OUT, 'dish-kurutob.jpg'), 'JPEG', quality=66, optimize=True, progressive=True)
 rep("const PHOTO=(document.querySelector('#splash img')||{}).src||'';", "const PHOTO='kurutob.jpg';")
 rep("'.phb{background:url('+PHOTO+') 50% 53%/100% auto no-repeat}'", "'.phb{background:#efe3cf url('+PHOTO+') 50% 46%/cover no-repeat}'")
-s = s.replace('<head>', '<head><link rel="preload" as="image" href="splash.jpg"><link rel="preconnect" href="https://wdojgpjfxxbropuilnwj.supabase.co" crossorigin>', 1)
+s = s.replace('<head>', '<head><link rel="preconnect" href="https://wdojgpjfxxbropuilnwj.supabase.co" crossorigin>', 1)
 
 # ---------- phone codes arrive in Telegram (Telegram Gateway), not by SMS ----------
 rep("Код из SMS|Рамз аз SMS|Code from SMS", "Код из Telegram|Рамз аз Telegram|Code from Telegram")

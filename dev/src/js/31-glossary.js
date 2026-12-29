@@ -1,4 +1,6 @@
-const GL=`Анкету каждого специалиста мы проверяем сами|Анкетаи ҳар мутахассисро худамон месанҷем|We review every specialist's profile ourselves
+const GL=`Заказать это блюдо|Ин хӯрокро фармоиш додан|Order this dish
+Ещё готовит|Боз мепазад|Also cooks
+Анкету каждого специалиста мы проверяем сами|Анкетаи ҳар мутахассисро худамон месанҷем|We review every specialist's profile ourselves
 Быстрый выбор|Интихоби зуд|Quick choice
 Настройки|Танзимот|Settings
 Тёмная тема|Намуди торик|Dark theme

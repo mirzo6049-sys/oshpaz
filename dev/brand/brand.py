@@ -18,7 +18,7 @@ if __name__ == '__main__':
             g.screenshot(path=os.path.join(R, path), **k); g.close(); os.remove(f)
         for size, name, r, pad in ((192, 'icons/icon-192.png', 0, 0), (512, 'icons/icon-512.png', 0, 0), (180, 'icons/apple-touch-icon.png', 0, 0), (32, 'icons/favicon-32.png', 0, 0), (192, 'icons/icon-maskable-192.png', 0, 40), (512, 'icons/icon-maskable-512.png', 0, 40), (112, 'assets/logo.png', 0, 0)):
             shot(f'<div style="width:{size}px">{tile(r, pad)}</div>', size, size, name)
-        shot(f'<div style="width:720px;height:720px;background:{K};display:grid;place-items:center"><div style="width:600px">{tile(0)}</div></div>', 720, 720, 'dev/src/assets/splash.jpg', type='jpeg', quality=92)
+        shot(f'<div style="width:720px;height:720px;background:{K};display:grid;place-items:center"><div style="width:600px">{tile(0)}</div></div>', 720, 720, 'splash.jpg', type='jpeg', quality=92)
         sv = 'Повар · Уборка · Гид · Переводчик'
         shot(f'<div style="width:1200px;height:630px;background:{K};color:{W};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px"><div style="width:900px">{line(Y, W)}</div><div style="font-weight:700;font-size:44px">{sv}</div><div style="font-weight:600;font-size:28px;opacity:.7">Таджикистан</div></div>', 1200, 630, 'assets/img/og.jpg', type='jpeg', quality=90)
         shot(f'<div style="width:1024px;height:500px;background:{K};color:{W};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px"><div style="width:720px">{line(Y, W)}</div><div style="font-weight:700;font-size:36px">{sv}</div></div>', 1024, 500, 'icons/feature-graphic-1024x500.png')

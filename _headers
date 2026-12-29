@@ -29,10 +29,10 @@
   Cache-Control: no-cache
 
 /icons/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: no-cache
 
 /splash.jpg
-  Cache-Control: public, max-age=86400
+  Cache-Control: no-cache
 
 /cat-*
   Cache-Control: public, max-age=86400
