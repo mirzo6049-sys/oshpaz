@@ -809,4 +809,6 @@ TJS в час|TJS дар як соат|TJS per hour
 Готово. Мы сообщим вам|Тайёр. Мо ба шумо хабар медиҳем|Done. We will let you know
 Что входит|Чӣ дохил мешавад|What is included
 Ждут специалиста|Мутахассисро интизоранд|Waiting for a specialist
-Пока никто не ждёт.|Ҳоло касе интизор нест.|Nobody is waiting yet.`;
+Пока никто не ждёт.|Ҳоло касе интизор нест.|Nobody is waiting yet.
+Заказать в WhatsApp|Тавассути WhatsApp фармоиш додан|Order on WhatsApp
+Точную цену назначает специалист. Вы увидите её до заказа.|Нархи аниқро мутахассис муқаррар мекунад. Шумо онро пеш аз фармоиш мебинед.|The specialist sets the exact price. You see it before you order.`;

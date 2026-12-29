@@ -1,8 +1,11 @@
 /* No specialists yet? The client is not left at an empty page: a request in WhatsApp (works before sign-in) and "tell me when" (after sign-in) */
-let CNT=null;const SUPT='992933933902',INSTA='https://www.instagram.com/elvoratj/';
+let CNT=null,PRC=null;const SUPT='992933933902',INSTA='https://www.instagram.com/elvoratj/';
 const waU=t=>`https://wa.me/${SUPT}?text=${encodeURIComponent(t)}`;
 const askT=(cid,sid)=>{const s=svcG(sid),n=(s?L3(s):L3(catG(cid)));return LANG==='tg'?`Салом! Ба ман хизмат лозим аст: ${n}. Шаҳр ва рӯз: `:LANG==='en'?`Hello! I need a service: ${n}. City and day: `:`Здравствуйте! Мне нужна услуга: ${n}. Город и день: `};
 /* null: unknown (no connection), otherwise the number of verified specialists */
+/* prices for a guest: numbers from the server, no names. null: not known */
+const prc=s=>{const x=PRC&&PRC[s.id];return x&&+x.min>0?`<em class="prc">от ${nf(+x.min)} TJS <small>/ ${UP[s.unit]||UP.hour}</small></em>`:''};
+const waBtn=(cid,sid)=>`<a class="btn wa" href="${esc(waU(askT(cid,sid)))}" target="_blank" rel="noopener">${pic('chat',22)}<span>Заказать в WhatsApp</span></a>`;
 const cntOf=cid=>me()?Object.values(D.chefs).filter(x=>x.ver!==false&&!x.ban&&catOf(x)===cid).length:CNT?+CNT[cid]||0:null;
 const myWait=cid=>Object.values(D.wait||{}).find(w=>w.cid===ses&&w.cat===cid);
 function needBox(cid,sid){const w=me()&&myWait(cid);return`<div class="nb"><b class="d">Сейчас набираем специалистов</b><p>Напишите, что нужно и когда. Мы подберём человека и ответим вам лично.</p><a class="btn" href="${esc(waU(askT(cid,sid)))}" target="_blank" rel="noopener">Написать в WhatsApp</a>${w?`<div class="nbk"><span>Сообщим, как только появится специалист</span><button data-a="wtx" data-id="${esc(w.id)}">Отменить</button></div>`:me()?`<button class="btn alt" data-a="wt" data-id="${esc(cid)}" data-svc="${esc(sid||'')}">Сообщить, когда появится</button>`:`<button class="btn alt" data-a="login" data-id="${esc(cid)}" data-svc="${esc(sid||'')}">Сообщить, когда появится</button>`}</div>`}

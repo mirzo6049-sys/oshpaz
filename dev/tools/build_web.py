@@ -291,7 +291,7 @@ if(SBM&&window.OSH_SB.trip)TRIPAPI={
  async put(oid,p,spd){const n=x=>x==null||!isFinite(x)?null:x,{data,error}=await SB.rpc('osh_trip_put',{p_oid:oid,p_lat:p.lat,p_lng:p.lng,p_acc:n(p.acc),p_hdg:n(p.hdg),p_spd:n(spd)});if(error)throw error;return data},
  async stop(oid,here){const{error}=await SB.rpc('osh_trip_stop',{p_oid:oid,p_here:here});if(error)throw error},
  async pin(oid,la,ln){const{error}=await SB.rpc('osh_pin_set',{p_oid:oid,p_lat:la,p_lng:ln});if(error)throw error}};
-async function guestCat(){const[a,b,n]=await Promise.all([SB.from('osh_cats').select('id,doc'),SB.from('osh_svcs').select('id,doc'),SB.rpc('osh_counts')]);if(a.error||b.error||DB)return;CNT=n.error?null:n.data;D.cats=Object.fromEntries(a.data.map(r=>[r.id,r.doc]));D.svcs=Object.fromEntries(b.data.map(r=>[r.id,r.doc]));if(ready&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
+async function guestCat(){const[a,b,n,p]=await Promise.all([SB.from('osh_cats').select('id,doc'),SB.from('osh_svcs').select('id,doc'),SB.rpc('osh_counts'),SB.rpc('osh_prices')]);if(a.error||b.error||DB)return;CNT=n.error?null:n.data;PRC=p.error?null:p.data;D.cats=Object.fromEntries(a.data.map(r=>[r.id,r.doc]));D.svcs=Object.fromEntries(b.data.map(r=>[r.id,r.doc]));if(ready&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
 
 /* ===== push client: subscription is stored on the server; the public key comes from the database ===== */
 if(SBM)PUSHAPI=(()=>{
