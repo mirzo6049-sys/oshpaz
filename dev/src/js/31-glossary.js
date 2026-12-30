@@ -275,6 +275,12 @@ TJS в час|TJS дар як соат|TJS per hour
 Условия использования|Шартҳои истифода|Terms of use
 Удалить аккаунт|Нест кардани ҳисоб|Delete account
 Без кода. Выберите свой аккаунт, и вы внутри.|Бе рамз. Ҳисоби худро интихоб кунед ва ворид шудед.|No code. Pick your account and you are in.
+Откроется браузер. Выберите свой аккаунт, и вы внутри.|Браузер кушода мешавад. Ҳисоби худро интихоб кунед ва ворид шудед.|Your browser will open. Pick your account and you are in.
+Откройте сайт в браузере|Сайтро дар браузер кушоед|Open the site in your browser
+Google не разрешает вход внутри этого приложения.|Google дар дохили ин барнома иҷозати вуруд намедиҳад.|Google does not allow signing in inside this app.
+Нажмите ••• вверху справа|Дар боло аз рост ••• -ро пахш кунед|Tap ••• at the top right
+Выберите «Открыть в браузере»|«Кушодан дар браузер»-ро интихоб кунед|Choose “Open in browser”
+Нажмите «Войти через Google»|«Бо Google ворид шавед»-ро пахш кунед|Tap “Sign in with Google”
 или по почте|ё бо почта|or by e-mail
 Открываем Google|Google кушода мешавад|Opening Google
 Удалить аккаунт и данные?|Ҳисоб ва маълумотро нест мекунед?|Delete account and data?

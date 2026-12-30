@@ -59,7 +59,7 @@ rep("function banner(){return DB?''", "function banner(){return DB||SBM?''")
 
 # ---------- auth screen ----------
 rep_re(r'<div class="lb">Ваша почта</div><input class="fld" id="gm".*?по адресу почты\. Клиенты и специалисты входят одинаково\.</div>',
-       '${gOn()?`<button class="btn gbt" data-a="gsign">${GLOGO}<span>Войти через Google</span></button><div class="mut" style="margin:8px 0 0;text-align:center">Без кода. Выберите свой аккаунт, и вы внутри.</div><div class="orl"><span>или по почте</span></div>`:\'\'}'
+       '${gOn()?`<button class="btn gbt" data-a="gsign">${GLOGO}<span>Войти через Google</span></button><div class="mut" style="margin:8px 0 0;text-align:center">${gIn()?\'Откроется браузер. Выберите свой аккаунт, и вы внутри.\':\'Без кода. Выберите свой аккаунт, и вы внутри.\'}</div><div class="orl"><span>или по почте</span></div>`:\'\'}'
        '<div class="lb">Ваша почта</div><input class="fld" id="gm" type="email" inputmode="email" placeholder="name@example.com" maxlength="120" autocomplete="email">'
        '<button class="btn${gOn()?\' alt\':\'\'}" data-a="sendcode">Получить код</button><div class="mut" style="margin-top:12px">'
        'Код придёт на почту. Если письма нет, проверьте папку «Спам». Клиенты и специалисты входят одинаково.</div>')
@@ -254,9 +254,15 @@ async function sbVerify(){const t=val('cd').replace(/\s/g,'');if(!/^\d{4,10}$/.t
  if(error){A.err=sbErr(error);render();return}
  await sbAfter()}
 /* Google opens its own account chooser and comes back; where the person was going is kept for the way back.
-   Google refuses to open inside Instagram, Facebook, TikTok and other built-in browsers: there only the e-mail code is offered */
+   gOut leaves the built-in browser of Instagram and others: Safari or the phone's own browser opens the same screen and goes on to Google by itself */
+function gOut(){const q=new URLSearchParams({g:'1'});if(A.join)q.set('join',A.want||'');else if(A.want)q.set('want',A.want);if(A.wsv)q.set('svc',A.wsv);const p='/?'+q,h=location.host;
+ location.href=isIOS()?'x-safari-https://'+h+p:'intent://'+h+p+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+ setTimeout(()=>{if(!document.hidden)sheet(`<h2 class="d sh">Откройте сайт в браузере</h2><p class="shp">Google не разрешает вход внутри этого приложения.</p><ul class="shl"><li><span>Нажмите ••• вверху справа</span></li><li><span>Выберите «Открыть в браузере»</span></li><li><span>Нажмите «Войти через Google»</span></li></ul><button class="btn" data-a="closex">Понятно</button>`)},1800)}
+let G1=new URLSearchParams(location.search).get('g')==='1';
+function gClean(){const u=new URL(location.href);['g','want','svc'].forEach(k=>u.searchParams.delete(k));try{history.replaceState(history.state,'',u.pathname+u.search+u.hash)}catch(e){}}
+if(G1&&!ADM){const q=new URLSearchParams(location.search),ok=v=>/^[a-z][a-z0-9_]{1,30}$/.test(v||'')?v:'';if(!A.open)A={step:1,err:'',open:1,want:ok(q.get('want')),wsv:ok(q.get('svc')),join:false}}
 const gKeep=v=>{try{if(v===undefined){const x=JSON.parse(sessionStorage.getItem('pcgo')||'null');sessionStorage.removeItem('pcgo');return x}sessionStorage.setItem('pcgo',JSON.stringify(v))}catch(e){return null}};
-async function sbGoogle(){const b=$('[data-a=gsign]');if(b){if(b.disabled)return;b.disabled=true;b.lastElementChild.textContent='Открываем Google'}gKeep({want:A.want||'',wsv:A.wsv||'',join:!!A.join});const{error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error){A={...A,open:1,step:1,mode:'gm',err:'Не удалось войти через Google'};render()}}
+async function sbGoogle(){if(gIn()){gOut();return}const b=$('[data-a=gsign]');if(b){if(b.disabled)return;b.disabled=true;b.lastElementChild.textContent='Открываем Google'}gKeep({want:A.want||'',wsv:A.wsv||'',join:!!A.join});const{error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error){A={...A,open:1,step:1,mode:'gm',err:'Не удалось войти через Google'};render()}}
 async function sbDelAccount(id0){const id=id0||ses;
  if(Object.values(D.orders).some(o=>(o.cid===id||o.cphone===id)&&live(o))){$('#ov').innerHTML='';toast('Сначала завершите или отмените активные заказы');return}
  /* private files first: after the account is gone nobody may touch them */
@@ -316,7 +322,7 @@ async function sbInit(){attachPh();new MutationObserver(ms=>ms.forEach(r=>r.adde
  addEventListener('hashchange',()=>{ADM=location.hash==='#admin';$('#ov').innerHTML='';render();scrollTo(0,0)});
  render();guestCat().catch(()=>{});
  SB.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT')resetLocal();else if(ev==='SIGNED_IN'&&s)setTimeout(sbAfter,0)});
- try{const{data}=await SB.auth.getSession();if(data.session)await sbAfter();else{ready=true;render()}}catch(e){ready=true;render()}}
+ try{const{data}=await SB.auth.getSession();if(data.session){gClean();await sbAfter()}else{ready=true;render();if(G1&&!gIn()){gClean();sbGoogle()}}}catch(e){ready=true;render()}}
 """
 rep("\ninit();\n</script>", LAYER + "\nSBM?sbInit():init();\n</script>")
 rep("</body>", "<script>{const sp=document.getElementById('splash');if(sp)sp.addEventListener('click',()=>sp.remove())}if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body>")
