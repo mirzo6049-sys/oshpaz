@@ -66,7 +66,7 @@ rep_re(r'<div class="lb">Ваша почта</div><input class="fld" id="gm".*?�
 rep_re(r'<div class="note">\$\{gm\?\'Письмо пока не отправляется\. Демо-код для\':\'SMS-шлюз пока не подключён\. Демо-код для\'\} \$\{esc\(gm\?A\.email:A\.phone\)\}: <b>\$\{A\.code\}</b></div>',
        '<div class="note">${gm?\'Код отправлен на почту\':\'Код отправлен в Telegram на\'} <b>${gm?esc(A.email):\'+\'+esc(A.phone)}</b></div>')
 rep('id="cd" inputmode="numeric" maxlength="4" placeholder="0000"',
-    'id="cd" inputmode="numeric" maxlength="10" placeholder="00000000" autocomplete="one-time-code"')
+    'id="cd" inputmode="numeric" maxlength="10" placeholder="000000" autocomplete="one-time-code"')
 
 # ---------- handlers ----------
 rep("else if(a==='sendcode'){", "else if(a==='sendcode'){if(SBM){sbSend();return}")
