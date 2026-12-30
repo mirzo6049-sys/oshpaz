@@ -1,5 +1,5 @@
 /* native-app shell: compact sizes, yellow buttons, app bar, rows, bottom tabs. Loaded last on purpose */
-html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}button,a,label,nav,.top{touch-action:manipulation}button,nav,.top,.ct,.row{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}button,a,label,nav,.top{touch-action:manipulation}button,nav,.top,.ct,.row{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{font-size:15.5px;line-height:1.45}#app{padding:0 16px calc(96px + env(safe-area-inset-bottom,0px))}
 h1{font-size:26px;margin-top:14px}h2{font-size:20px;letter-spacing:-.03em}.sec{margin-top:30px}.lb{margin:22px 0 8px;font-size:15px}.mut{font-size:13.5px}
 /* app bar */
@@ -58,9 +58,16 @@ nav .in{padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:v
 .sv1>span{flex:1;min-width:0}.prc{font-style:normal;font-weight:700;white-space:nowrap;font-size:15px}.prc small{font-weight:500;color:var(--mut);font-size:13px;display:inline}.prg{margin-top:10px}.prg .prc{font-size:28px;font-family:var(--fd,Montserrat),sans-serif;font-weight:800}.prg .prc small{font-size:16px}.btn.wa{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
 /* steady screen: iPhone enlarges the page when a field has letters under 16px; pages never slide sideways or zoom by themselves */
 .fld,.flt .fld,input,select,textarea{font-size:16px!important}
-html{overscroll-behavior-x:none}body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-x:none}
-@media(pointer:coarse){html{touch-action:pan-x pan-y}html:has(#ov>*){overflow:hidden}.ov{overscroll-behavior:contain}.kb nav{visibility:hidden}.kb .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
+html,body{overscroll-behavior:none}body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* the bar is solid up to the very edge: nothing shows through under the clock or under the buttons of Instagram */
+.top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:140px;background:var(--bg);pointer-events:none}
+@media(pointer:coarse){html{touch-action:pan-x pan-y}html:not(.ig):has(#ov>*){overflow:hidden}.ov{overscroll-behavior:contain}.kb nav{visibility:hidden}.kb .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
 /* new data changes only the words: nothing slides in again. A page moves only when the person opens or closes it */
 body[data-v] #app>*{animation:none}
 #app.pgf>:not(.top){animation:pgf .22s cubic-bezier(.2,.8,.2,1)}#app.pgb>:not(.top){animation:pgb .2s cubic-bezier(.2,.8,.2,1)}
 @keyframes pgf{from{opacity:.2;transform:translateX(28px)}}@keyframes pgb{from{opacity:.3;transform:translateX(-18px)}}
+/* admin: the last odd tile takes the whole row; the table by category becomes short cards on a phone */
+@media(max-width:699px){.agrid>.astat:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:699px){.tbw{overflow:visible;padding:4px 14px}.tb,.tb tbody{display:block}.tb thead{display:none}.tb tr{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:2px 6px;padding:12px 0}.tb td,.tb td:first-child{padding:0;text-align:left;font-weight:700}.tb td:first-child{grid-column:1/-1;font-size:15.5px;margin-bottom:4px}.tb tbody tr:first-child{border-top:0}.tb td[data-l]::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px;font-weight:500}}
+/* Instagram on iPhone, see 85-native.js: an empty strip on top, and even a short page can scroll by its height */
+.ig #app{padding-top:var(--ig,0px);min-height:calc(100vh + var(--ig,0px) + 2px);box-sizing:border-box}@supports(height:100lvh){.ig #app{min-height:calc(100lvh + var(--ig,0px) + 2px)}}

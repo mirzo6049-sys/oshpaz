@@ -325,7 +325,13 @@ async function sbInit(){attachPh();new MutationObserver(ms=>ms.forEach(r=>r.adde
  try{const{data}=await SB.auth.getSession();if(data.session){gClean();await sbAfter()}else{ready=true;render();if(G1&&!gIn()){gClean();sbGoogle()}}}catch(e){ready=true;render()}}
 """
 rep("\ninit();\n</script>", LAYER + "\nSBM?sbInit():init();\n</script>")
-rep("</body>", "<script>{const sp=document.getElementById('splash');if(sp)sp.addEventListener('click',()=>sp.remove())}if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body>")
+rep("</body>", "<script>{const sp=document.getElementById('splash');if(sp)sp.addEventListener('click',()=>sp.remove())}if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><script>/*@UPD@*/</script></body>")
+# a phone that opened the saved copy moves to the new version by itself: at once if the person has only just opened the app, otherwise when it goes to the background
+VER = re.search(r"const V='([^']+)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sw.js'), encoding='utf8').read()).group(1)
+rep('/*@UPD@*/', """if('serviceWorker' in navigator&&navigator.serviceWorker.controller&&!/[?&](code|g|o|pay)=/.test(location.search)){const t0=Date.now(),me0='""" + VER + """';let dn=0;
+const free=()=>!document.querySelector('#ov').firstChild&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).nodeName||'')&&!A.open&&!TR;
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(dn)return;dn=1;fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(x=>{const m=/const V='([^']+)'/.exec(x);if(!m||m[1]===me0)return;let l='';try{l=sessionStorage.getItem('pcupd');sessionStorage.setItem('pcupd',m[1])}catch(e){return}if(l===m[1])return;
+if(Date.now()-t0<12e3&&free())location.reload();else document.addEventListener('visibilitychange',()=>{if(document.hidden&&free())location.reload()})}).catch(()=>{})})}""")
 
 
 # ---------- Content-Security-Policy: only own scripts (hash-pinned), Supabase and Unsplash ----------

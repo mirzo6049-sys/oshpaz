@@ -58,6 +58,9 @@ const GL=`Заказать это блюдо|Ин хӯрокро фармоиш 
 Эта версия приложения ещё не умеет передавать геолокацию. Откройте|Ин нусхаи барнома ҳоло геолокатсияро фиристода наметавонад. Кушоед:|This version of the app cannot share location yet. Open
 в браузере Chrome и нажмите «Я выехал» там.|дар браузери Chrome ва дар он ҷо «Ман баромадам»-ро пахш кунед.|in the Chrome browser and press “I am on my way” there.
 Понятно|Фаҳмо|Got it
+Люди|Одамон|People
+Готово|Тайёр|Done
+Уведомления не работают внутри Instagram. Откройте сайт в Safari и добавьте его на экран «Домой».|Огоҳиномаҳо дар дохили Instagram кор намекунанд. Сайтро дар Safari кушоед ва ба экрани «Домой» илова кунед.|Notifications do not work inside Instagram. Open the site in Safari and add it to the Home Screen.
 Чат откроется после предоплаты|Чат пас аз пешпардохт кушода мешавад|Chat opens after the prepayment
 Написать в ELVORA|Ба ELVORA нависед|Write to ELVORA
 Вы единственный админ. Этот аккаунт удалить нельзя|Шумо админи ягона ҳастед. Ин ҳисобро нест кардан мумкин нест|You are the only admin. This account cannot be deleted
