@@ -332,6 +332,11 @@ CSP = ("default-src 'self'; script-src 'self' https://challenges.cloudflare.com 
 s = s.replace('<head>', '<head><meta http-equiv="Content-Security-Policy" content="' + CSP + '">', 1)
 assert 'Content-Security-Policy' in s
 
+# «inset» is unknown to old WebViews: written out as four sides
+def _ins(m):
+    v = m.group(1).split(); v = (v * 4)[:4] if len(v) == 1 else v + v if len(v) == 2 else v + [v[1]] if len(v) == 3 else v
+    return 'top:%s;right:%s;bottom:%s;left:%s' % tuple(v)
+s = re.sub(r'(<style[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + re.sub(r'(?<![\w-])inset:([^;}()]+)(?=[;}])', _ins, m.group(2)) + m.group(3), s, flags=re.S)
 # old Android WebViews show a white screen when they meet newer syntax
 for _m in re.finditer(r'<script>(.*?)</script>', s, re.S):
     assert '??' not in _m.group(1) and not re.search(r'[\w)\]]\?\.[A-Za-z(\[]', _m.group(1)), 'syntax newer than Android 10 WebView'
