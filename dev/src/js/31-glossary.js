@@ -58,6 +58,9 @@ const GL=`Заказать это блюдо|Ин хӯрокро фармоиш 
 Эта версия приложения ещё не умеет передавать геолокацию. Откройте|Ин нусхаи барнома ҳоло геолокатсияро фиристода наметавонад. Кушоед:|This version of the app cannot share location yet. Open
 в браузере Chrome и нажмите «Я выехал» там.|дар браузери Chrome ва дар он ҷо «Ман баромадам»-ро пахш кунед.|in the Chrome browser and press “I am on my way” there.
 Понятно|Фаҳмо|Got it
+Чат откроется после предоплаты|Чат пас аз пешпардохт кушода мешавад|Chat opens after the prepayment
+Вопрос по заказу? Написать в ELVORA|Савол оид ба фармоиш? Ба ELVORA нависед|Question about the order? Write to ELVORA
+Вы единственный админ. Этот аккаунт удалить нельзя|Шумо админи ягона ҳастед. Ин ҳисобро нест кардан мумкин нест|You are the only admin. This account cannot be deleted
 Этот телефон не передаёт геолокацию|Ин телефон геолокатсияро намефиристад|This phone does not share location
 Клиент увидит, как вы едете|Мизоҷ мебинад, ки шумо меоед|The client will see you coming
 Видит только клиент этого заказа и только пока вы в пути|Танҳо мизоҷи ҳамин фармоиш мебинад ва танҳо ҳангоми роҳ|Only the client of this order sees it, and only while you are on the way
@@ -818,4 +821,6 @@ Google не разрешает вход внутри этого приложен
 Готово. Мы сообщим вам|Тайёр. Мо ба шумо хабар медиҳем|Done. We will let you know
 Что входит|Чӣ дохил мешавад|What is included
 Ждут специалиста|Мутахассисро интизоранд|Waiting for a specialist
-Пока никто не ждёт.|Ҳоло касе интизор нест.|Nobody is waiting yet.`;
+Пока никто не ждёт.|Ҳоло касе интизор нест.|Nobody is waiting yet.
+Заказать в WhatsApp|Тавассути WhatsApp фармоиш додан|Order on WhatsApp
+Точную цену назначает специалист. Вы увидите её до заказа.|Нархи аниқро мутахассис муқаррар мекунад. Шумо онро пеш аз фармоиш мебинед.|The specialist sets the exact price. You see it before you order.`;

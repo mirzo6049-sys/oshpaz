@@ -52,3 +52,7 @@ nav .in{padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:v
 /* Google sign-in: first and without a code */
 .btn.gbt{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#1f1f1f;border:1.5px solid #cfc8bd;margin-top:14px;min-height:56px}.btn.gbt svg{flex:none}
 .orl{display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:var(--mut);font-size:13px}.orl::before,.orl::after{content:"";flex:1;height:1px;background:var(--line,#e6dfd3)}
+
+.chl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px}
+/* prices for guests and the WhatsApp order button */
+.sv1>span{flex:1;min-width:0}.prc{font-style:normal;font-weight:700;white-space:nowrap;font-size:15px}.prc small{font-weight:500;color:var(--mut);font-size:13px;display:inline}.prb{margin-top:10px}.prb .prc{font-size:28px;font-family:var(--fd,Montserrat),sans-serif;font-weight:800}.prb .prc small{font-size:16px}.btn.wa{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
