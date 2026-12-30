@@ -49,3 +49,6 @@ nav .in{padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:v
 /* narrow phones: «Переводчик» in one line; old WebViews have no aspect-ratio */
 @media(max-width:359px){.ct b,.ct:first-child b,.ct:nth-child(even):last-child b{font-size:5.2vw}}
 @supports not (aspect-ratio:1){.ct{min-height:148px}}
+/* Google sign-in: first and without a code */
+.btn.gbt{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#1f1f1f;border:1.5px solid #cfc8bd;margin-top:14px;min-height:56px}.btn.gbt svg{flex:none}
+.orl{display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:var(--mut);font-size:13px}.orl::before,.orl::after{content:"";flex:1;height:1px;background:var(--line,#e6dfd3)}

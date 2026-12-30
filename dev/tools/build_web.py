@@ -59,9 +59,9 @@ rep("function banner(){return DB?''", "function banner(){return DB||SBM?''")
 
 # ---------- auth screen ----------
 rep_re(r'<div class="lb">Ваша почта</div><input class="fld" id="gm".*?по адресу почты\. Клиенты и специалисты входят одинаково\.</div>',
+       '${gOn()?`<button class="btn gbt" data-a="gsign">${GLOGO}<span>Войти через Google</span></button><div class="mut" style="margin:8px 0 0;text-align:center">Без кода. Выберите свой аккаунт, и вы внутри.</div><div class="orl"><span>или по почте</span></div>`:\'\'}'
        '<div class="lb">Ваша почта</div><input class="fld" id="gm" type="email" inputmode="email" placeholder="name@example.com" maxlength="120" autocomplete="email">'
-       '<button class="btn" data-a="sendcode">Получить код</button>${(window.OSH_SB&&OSH_SB.google)?`<div class="mut" style="margin:14px 0 4px;text-align:center">или</div>'
-       '<button class="btn alt" data-a="gsign">Войти через Google</button>`:\'\'}<div class="mut" style="margin-top:12px">'
+       '<button class="btn${gOn()?\' alt\':\'\'}" data-a="sendcode">Получить код</button><div class="mut" style="margin-top:12px">'
        'Код придёт на почту. Если письма нет, проверьте папку «Спам». Клиенты и специалисты входят одинаково.</div>')
 rep_re(r'<div class="note">\$\{gm\?\'Письмо пока не отправляется\. Демо-код для\':\'SMS-шлюз пока не подключён\. Демо-код для\'\} \$\{esc\(gm\?A\.email:A\.phone\)\}: <b>\$\{A\.code\}</b></div>',
        '<div class="note">${gm?\'Код отправлен на почту\':\'Код отправлен в Telegram на\'} <b>${gm?esc(A.email):\'+\'+esc(A.phone)}</b></div>')
@@ -212,14 +212,15 @@ const PHS=(()=>{let d=null;const open=()=>d||(d=new Promise((ok,no)=>{const r=in
 function snap(c,s){const m={},old=D[c];s.docs.forEach(d=>m[d.id]=d.data());D[c]=m;persist();attachPh();if(NT[c])notify(c,old,m);NT[c]=1;if(c==='msgs'&&$('#msgs'))chat(CH.oid);later()}
 async function startData(){if(DB)return;const d=mkDB();await d.loadAll();DB=d;['cats','svcs','accounts','chefs','orders','msgs','busy','dph','rvw','docs','files','addr','wait'].forEach(c=>DB.collection(c).onSnapshot(s=>snap(c,s)));DB.subscribe();DB.photos()}
 function resetLocal(){trEnd();mpClose();TRIPS={};if(DB){DB.close();DB=null}D={...EMPTY(),cats:D.cats,svcs:D.svcs};SBID=null;ses=null;NT={};A={step:1,err:''};SF=null;F=F0();tab='';CH={};ready=true;$('#ov').innerHTML='';render()}
-async function sbAfter(){if(sbBusy||SBID)return;sbBusy=true;
+const gName=u=>{const m=(u&&u.user_metadata)||{};return String(m.full_name||m.name||'').replace(/[<>]/g,'').trim().slice(0,40)};
+async function sbAfter(){if(sbBusy||SBID)return;sbBusy=true;const back=gKeep();if(back&&!A.want&&!A.join)A={...A,...back};
  try{const{data:{session}}=await SB.auth.getSession();if(!session){ready=true;render();return}
   const cf=PAYAPI.cfg().catch(()=>{}),dt=startData().then(()=>null,e=>e);let r;
   for(let i=0;;i++){r=await SB.rpc('osh_my_id');if(!r.error)break;if(i>2)throw r.error;await new Promise(w=>setTimeout(w,1200*(i+1)))}
   if(!r.data){const em=session.user&&session.user.email;await SB.auth.signOut();A={...A,step:1,open:1,mode:em?'gm':'ph',err:em?'Эта почта не подходит. Укажите другую':'Не удалось определить аккаунт'};ready=true;render();return}
   const id=r.data;SBID=id;const de=await dt;if(de)await startData();await cf;
   if(D.accounts[id]){joinOff();ses=id;if(A.join&&D.accounts[id].role==='chef'){A={step:1,err:''};tab='me'}else if(A.want)wantGo();else{A={step:1,err:''};tab=''}}
-  else{const g=!!session.user.email,gg=g?normG(session.user.email||''):null;ses=null;if(A.join)SF=sfNew(A.want||'');A={...A,open:1,step:3,err:'',mode:g?'gm':'ph',phone:id,tel:g?'':String(session.user.phone||'').replace(/\D/g,''),email:gg?gg.email:'',role:A.join?'chef':'client'}}
+  else{const g=!!session.user.email,gg=g?normG(session.user.email||''):null;ses=null;if(A.join)SF=sfNew(A.want||'');A={...A,open:1,step:3,err:'',mode:g?'gm':'ph',phone:id,tel:g?'':String(session.user.phone||'').replace(/\D/g,''),email:gg?gg.email:'',role:A.join?'chef':'client',name:A.name||gName(session.user)}}
   ready=true;render();payResume();payAuto();pushBoot();tripBoot()}
  catch(e){ready=true;A={...A,step:1,open:1,err:sbErr(e)};render()}
  finally{sbBusy=false}}
@@ -252,7 +253,10 @@ async function sbVerify(){const t=val('cd').replace(/\s/g,'');if(!/^\d{4,10}$/.t
  const{error}=await SB.auth.verifyOtp(A.mode==='gm'?{email:A.email,token:t,type:'email'}:{phone:'+'+A.phone,token:t,type:'sms'});
  if(error){A.err=sbErr(error);render();return}
  await sbAfter()}
-async function sbGoogle(){const{error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error){A={...A,open:1,step:1,mode:'gm',err:'Не удалось войти через Google'};render()}}
+/* Google opens its own account chooser and comes back; where the person was going is kept for the way back.
+   Google refuses to open inside Instagram, Facebook, TikTok and other built-in browsers: there only the e-mail code is offered */
+const gKeep=v=>{try{if(v===undefined){const x=JSON.parse(sessionStorage.getItem('pcgo')||'null');sessionStorage.removeItem('pcgo');return x}sessionStorage.setItem('pcgo',JSON.stringify(v))}catch(e){return null}};
+async function sbGoogle(){const b=$('[data-a=gsign]');if(b){if(b.disabled)return;b.disabled=true;b.lastElementChild.textContent='Открываем Google'}gKeep({want:A.want||'',wsv:A.wsv||'',join:!!A.join});const{error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error){A={...A,open:1,step:1,mode:'gm',err:'Не удалось войти через Google'};render()}}
 async function sbDelAccount(id0){const id=id0||ses;
  if(Object.values(D.orders).some(o=>(o.cid===id||o.cphone===id)&&live(o))){$('#ov').innerHTML='';toast('Сначала завершите или отмените активные заказы');return}
  /* private files first: after the account is gone nobody may touch them */
