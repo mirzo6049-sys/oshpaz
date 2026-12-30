@@ -10,6 +10,8 @@ const EMPTY=()=>Object.fromEntries(COL.map(c=>[c,{}]));
 let D=EMPTY(),PD='',NT={},DB=null,ready=false,isAdmin=false,ADM=location.hash==='#admin',admTab='ov',admCf='all',admOs='all',adminChecked=false,CH={},ses=null,tab='',A={step:1,err:''},B={},selDay='',F0=()=>({q:'',sp:'',svc:'',sort:'r',fav:0,d:'',city:'',lng:'',cat:''}),F=F0(),SF=null,AC='',ACS='',R={};
 try{const x=JSON.parse(localStorage.getItem('pc2')||'null');if(x)D=Object.assign(D,x.D||{});ses=localStorage.getItem('pc2s')}catch(e){}
 const $=s=>document.querySelector(s),nf=n=>{const[a,b]=String(Math.round(n*100)/100).split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(b?(LANG==='en'?'.':',')+b:'')};
+/* instead of the double question mark operator: Android 10 phones with an old WebView cannot read it */
+const nz=(v,d)=>v==null?d:v;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hs=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0),pc=c=>'p'+(hs(c.id)%4+1),bgc=c=>BG[hs(c.id)%6];
 const rec=p=>p<=2?2:p<=4?3:p<=8?4:p<=12?5:6;

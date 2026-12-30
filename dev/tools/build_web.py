@@ -233,9 +233,10 @@ async function tsToken(){const ts=await tsLoad();if(!ts)return null;let box=docu
    TSW=ts.render(box,{sitekey:TS_KEY,appearance:'interaction-only',language:LANG==='en'?'en':'ru',callback:t=>fin(t),'error-callback':()=>fin(null),'expired-callback':()=>fin(null),'timeout-callback':()=>fin(null)})}catch(_){fin(null)}
   setTimeout(()=>fin(null),25000)})}
 const tsOpt=ct=>ct?{captchaToken:ct}:{};
-let TSQ=null,TSQT=0;function tsPre(){if(tsSkip())return;TSQT=Date.now();TSQ=tsToken()}
+let TSQ=null,TSQT=0,TSD=0;function tsPre(){if(tsSkip())return;TSD=1;TSQT=Date.now();TSQ=tsToken()}
 async function tsGet(){if(!TSQ||Date.now()-TSQT>240000)tsPre();const q=TSQ;TSQ=null;return q?await q:null}
-addEventListener('load',()=>setTimeout(()=>{try{if(SB&&!ses)tsPre()}catch(_){}},1200));
+/* the check starts when the login screen opens and never covers the other screens */
+setInterval(()=>{try{const on=!ses&&A.open,b=document.getElementById('tsbox');if(b)b.style.display=on?'':'none';if(SB&&on&&A.step===1&&!TSD)tsPre()}catch(_){}},300);
 async function sbSend(){if(A.mode==='gm'||OSH_SB.phone===false){return sbSendMail()}const raw=val('ph'),p=norm(raw);if(!p){A.err='Введите 9 цифр номера после +992';render();if($('#ph'))$('#ph').value=raw;return}
  const b=$('[data-a=sendcode]');if(b){b.disabled=true;b.textContent='…'}
  const ct=await tsGet();const{error}=await SB.auth.signInWithOtp({phone:'+'+p,options:Object.assign({shouldCreateUser:true},tsOpt(ct))});
@@ -330,6 +331,10 @@ CSP = ("default-src 'self'; script-src 'self' https://challenges.cloudflare.com 
        "object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests")
 s = s.replace('<head>', '<head><meta http-equiv="Content-Security-Policy" content="' + CSP + '">', 1)
 assert 'Content-Security-Policy' in s
+
+# old Android WebViews show a white screen when they meet newer syntax
+for _m in re.finditer(r'<script>(.*?)</script>', s, re.S):
+    assert '??' not in _m.group(1) and not re.search(r'[\w)\]]\?\.[A-Za-z(\[]', _m.group(1)), 'syntax newer than Android 10 WebView'
 
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(s)

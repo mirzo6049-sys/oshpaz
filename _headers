@@ -10,7 +10,7 @@
 
 /downloads/*
   Content-Type: application/vnd.android.package-archive
-  Content-Disposition: attachment; filename="oshpaz.apk"
+  Content-Disposition: attachment; filename="elvora.apk"
   Cache-Control: no-cache
 
 /

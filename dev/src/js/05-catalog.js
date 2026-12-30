@@ -1,8 +1,8 @@
 /* catalogue: categories -> services. The database is the source (admin edits it); CATALOG is the built-in copy for the first paint and offline */
 const CATALOG=/*@CATALOG@*/;
 const byS=(a,b)=>(+a.sort||0)-(+b.sort||0)||String(a.id).localeCompare(String(b.id));
-const cats=all=>{const L=Object.values(D.cats);return(L.length?L:CATALOG.cats).filter(c=>all||+(c.on??1)).sort(byS)};
-const svcs=(cid,all)=>{const L=Object.values(D.svcs);return(L.length||Object.keys(D.cats).length?L:CATALOG.svcs).filter(s=>(!cid||s.cat===cid)&&(all||+(s.on??1))).sort(byS)};
+const cats=all=>{const L=Object.values(D.cats);return(L.length?L:CATALOG.cats).filter(c=>all||+(nz(c.on,1))).sort(byS)};
+const svcs=(cid,all)=>{const L=Object.values(D.svcs);return(L.length||Object.keys(D.cats).length?L:CATALOG.svcs).filter(s=>(!cid||s.cat===cid)&&(all||+(nz(s.on,1)))).sort(byS)};
 const catG=id=>cats(1).find(c=>c.id===(id||'chef'));
 const svcG=id=>id&&svcs('',1).find(s=>s.id===id);
 /* names from the database are already in the right language: data-nt keeps the phrase translator away from them and from people's own text */

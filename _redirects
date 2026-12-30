@@ -2,6 +2,8 @@
 /about https://oshpaz.framer.website/ 302
 /about.html https://oshpaz.framer.website/ 302
 /about/ https://oshpaz.framer.website/ 302
+# прежняя ссылка на приложение
+/downloads/oshpaz.apk /downloads/elvora.apk 302
 # короткие ссылки для специалистов: сразу вход и анкета
 /join /?join 302
 /join/ /?join 302
