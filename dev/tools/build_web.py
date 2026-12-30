@@ -59,7 +59,7 @@ rep("function banner(){return DB?''", "function banner(){return DB||SBM?''")
 
 # ---------- auth screen ----------
 rep_re(r'<div class="lb">Ваша почта</div><input class="fld" id="gm".*?по адресу почты\. Клиенты и специалисты входят одинаково\.</div>',
-       '${gOn()?`<button class="btn gbt" data-a="gsign">${GLOGO}<span>Войти через Google</span></button><div class="mut" style="margin:8px 0 0;text-align:center">${gIn()?\'Откроется браузер. Выберите свой аккаунт, и вы внутри.\':\'Без кода. Выберите свой аккаунт, и вы внутри.\'}</div><div class="orl"><span>или по почте</span></div>`:\'\'}'
+       '${gOn()?`<button class="btn gbt" data-a="gsign">${GLOGO}<span>Войти через Google</span></button><div class="mut" style="margin:8px 0 0;text-align:center">${gIn()?\'Откроется браузер. Выберите свой аккаунт, и вы внутри.\':\'Без кода. Выберите свой аккаунт, и вы внутри.\'}</div><div class="gor"><span>или по почте</span></div>`:\'\'}'
        '<div class="lb">Ваша почта</div><input class="fld" id="gm" type="email" inputmode="email" placeholder="name@example.com" maxlength="120" autocomplete="email">'
        '<button class="btn${gOn()?\' alt\':\'\'}" data-a="sendcode">Получить код</button><div class="mut" style="margin-top:12px">'
        'Код придёт на почту. Если письма нет, проверьте папку «Спам». Клиенты и специалисты входят одинаково.</div>')

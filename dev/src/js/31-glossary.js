@@ -59,7 +59,7 @@ const GL=`Заказать это блюдо|Ин хӯрокро фармоиш 
 в браузере Chrome и нажмите «Я выехал» там.|дар браузери Chrome ва дар он ҷо «Ман баромадам»-ро пахш кунед.|in the Chrome browser and press “I am on my way” there.
 Понятно|Фаҳмо|Got it
 Чат откроется после предоплаты|Чат пас аз пешпардохт кушода мешавад|Chat opens after the prepayment
-Вопрос по заказу? Написать в ELVORA|Савол оид ба фармоиш? Ба ELVORA нависед|Question about the order? Write to ELVORA
+Написать в ELVORA|Ба ELVORA нависед|Write to ELVORA
 Вы единственный админ. Этот аккаунт удалить нельзя|Шумо админи ягона ҳастед. Ин ҳисобро нест кардан мумкин нест|You are the only admin. This account cannot be deleted
 Этот телефон не передаёт геолокацию|Ин телефон геолокатсияро намефиристад|This phone does not share location
 Клиент увидит, как вы едете|Мизоҷ мебинад, ки шумо меоед|The client will see you coming

@@ -39,6 +39,7 @@
   "js/70-dom-sheet.js",
   "js/75-booking.js",
   "js/80-actions.js",
+  "js/85-native.js",
   "js/90-init.js"
  ]
 }

@@ -51,8 +51,16 @@ nav .in{padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:v
 @supports not (aspect-ratio:1){.ct{min-height:148px}}
 /* Google sign-in: first and without a code */
 .btn.gbt{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#1f1f1f;border:1.5px solid #cfc8bd;margin-top:14px;min-height:56px}.btn.gbt svg{flex:none}
-.orl{display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:var(--mut);font-size:13px}.orl::before,.orl::after{content:"";flex:1;height:1px;background:var(--line,#e6dfd3)}
+.gor{display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:var(--mut);font-size:13px}.gor::before,.gor::after{content:"";flex:1;height:1px;background:var(--line,#e6dfd3)}
 
 .chl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px}
 /* prices for guests and the WhatsApp order button */
-.sv1>span{flex:1;min-width:0}.prc{font-style:normal;font-weight:700;white-space:nowrap;font-size:15px}.prc small{font-weight:500;color:var(--mut);font-size:13px;display:inline}.prb{margin-top:10px}.prb .prc{font-size:28px;font-family:var(--fd,Montserrat),sans-serif;font-weight:800}.prb .prc small{font-size:16px}.btn.wa{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.sv1>span{flex:1;min-width:0}.prc{font-style:normal;font-weight:700;white-space:nowrap;font-size:15px}.prc small{font-weight:500;color:var(--mut);font-size:13px;display:inline}.prg{margin-top:10px}.prg .prc{font-size:28px;font-family:var(--fd,Montserrat),sans-serif;font-weight:800}.prg .prc small{font-size:16px}.btn.wa{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+/* steady screen: iPhone enlarges the page when a field has letters under 16px; pages never slide sideways or zoom by themselves */
+.fld,.flt .fld,input,select,textarea{font-size:16px!important}
+html{overscroll-behavior-x:none}body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-x:none}
+@media(pointer:coarse){html{touch-action:pan-x pan-y}html:has(#ov>*){overflow:hidden}.ov{overscroll-behavior:contain}.kb nav{visibility:hidden}.kb .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
+/* new data changes only the words: nothing slides in again. A page moves only when the person opens or closes it */
+body[data-v] #app>*{animation:none}
+#app.pgf>:not(.top){animation:pgf .22s cubic-bezier(.2,.8,.2,1)}#app.pgb>:not(.top){animation:pgb .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes pgf{from{opacity:.2;transform:translateX(28px)}}@keyframes pgb{from{opacity:.3;transform:translateX(-18px)}}
