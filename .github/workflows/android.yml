@@ -48,5 +48,5 @@ jobs:
           gh release delete android-latest --yes --cleanup-tag || true
           gh release create android-latest out/* \
             --title "Android build ${{ github.run_number }} (unsigned)" \
-            --notes "Unsigned WebView app for oshpaz.tj (APK + AAB). Signed before distribution." \
+            --notes "Unsigned WebView app for ELVORA (APK + AAB). Signed before distribution." \
             --prerelease

@@ -1,8 +1,10 @@
 package tj.oshpaz.app;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
@@ -13,6 +15,7 @@ import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.webkit.CookieManager;
+import android.webkit.GeolocationPermissions;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -32,17 +35,20 @@ public class MainActivity extends Activity {
     private static final String HOME = "https://oshpaz.pages.dev/?source=app";
     private static final String HOST = "oshpaz.pages.dev";
     private static final int FILE_REQ = 41;
+    private static final int GEO_REQ = 42;
 
     private WebView web;
     private ValueCallback<Uri[]> fileCb;
+    private GeolocationPermissions.Callback geoCb;
+    private String geoOrigin;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
-        web.setBackgroundColor(0xFFFCF9F0);
+        web.setBackgroundColor(0xFFFFFFFF);
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(0xFFFCF9F0);
+        root.setBackgroundColor(0xFFFFFFFF);
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
         if (Build.VERSION.SDK_INT >= 35) {
@@ -66,7 +72,7 @@ public class MainActivity extends Activity {
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(true);
-        s.setUserAgentString(s.getUserAgentString() + " OshpazApp/2");
+        s.setUserAgentString(s.getUserAgentString() + " OshpazApp/3");
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
 
@@ -102,6 +108,29 @@ public class MainActivity extends Activity {
         });
 
         web.setWebChromeClient(new WebChromeClient() {
+            /** "I am on my way" and the address pin: only our own site may ask, the phone asks its owner */
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
+                Uri o = Uri.parse(origin == null ? "" : origin);
+                if (!"https".equals(o.getScheme()) || !HOST.equals(o.getHost())) {
+                    cb.invoke(origin, false, false);
+                    return;
+                }
+                if (geoOk()) {
+                    cb.invoke(origin, true, false);
+                    return;
+                }
+                if (geoCb != null) geoCb.invoke(geoOrigin, false, false);
+                geoCb = cb;
+                geoOrigin = origin;
+                requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, GEO_REQ);
+            }
+
+            @Override
+            public void onGeolocationPermissionsHidePrompt() {
+                geoCb = null;
+            }
+
             @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (fileCb != null) fileCb.onReceiveValue(null);
@@ -126,6 +155,23 @@ public class MainActivity extends Activity {
 
         if (state != null) web.restoreState(state);
         if (state == null || web.getUrl() == null) open(getIntent());
+    }
+
+    private boolean geoOk() {
+        return Build.VERSION.SDK_INT < 23
+                || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] names, int[] res) {
+        if (req == GEO_REQ) {
+            GeolocationPermissions.Callback cb = geoCb;
+            geoCb = null;
+            if (cb != null) cb.invoke(geoOrigin, geoOk(), false);
+            return;
+        }
+        super.onRequestPermissionsResult(req, names, res);
     }
 
     /** true = handled outside the WebView */
@@ -174,12 +220,12 @@ public class MainActivity extends Activity {
 
     private void offline() {
         String html = "<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'>"
-                + "<body style='margin:0;font-family:sans-serif;background:#fcf9f0;color:#4a2f2a;display:flex;"
+                + "<body style='margin:0;font-family:sans-serif;background:#fff;color:#17120f;display:flex;"
                 + "align-items:center;justify-content:center;height:100vh;text-align:center'><div style='padding:24px'>"
-                + "<h2 style='margin:0 0 8px'>Нет интернета</h2><p style='margin:0 0 20px;color:#86665a'>"
+                + "<h2 style='margin:0 0 8px'>Нет интернета</h2><p style='margin:0 0 20px;color:#665d55'>"
                 + "Интернет нест · No internet connection</p>"
                 + "<a href='" + HOME + "' style='display:inline-block;padding:14px 28px;border-radius:999px;"
-                + "background:#4a2f2a;color:#fff;text-decoration:none;font-weight:700'>Повторить</a></div>";
+                + "background:#ffb612;color:#17120f;text-decoration:none;font-weight:700'>Повторить</a></div>";
         web.loadDataWithBaseURL("https://" + HOST + "/", html, "text/html", "utf-8", null);
     }
 
